@@ -1,10 +1,6 @@
 import { Input } from '@/components/ui/input';
 import { Search } from 'lucide-react';
-
-interface BorrowerFiltersProps {
-  search: string;
-  onSearchChange: (search: string) => void;
-}
+import type { BorrowerFiltersProps } from '@/types';
 
 export function BorrowerFilters({
   search,

@@ -7,13 +7,8 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { Search } from 'lucide-react';
+import type { LoanFiltersProps } from '@/types';
 
-interface LoanFiltersProps {
-  search: string;
-  statusFilter: string;
-  onSearchChange: (search: string) => void;
-  onStatusFilterChange: (status: string) => void;
-}
 
 export function LoanFilters({
   search,

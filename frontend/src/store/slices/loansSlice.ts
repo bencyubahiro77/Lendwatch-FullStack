@@ -1,6 +1,6 @@
 import { createSlice } from '@reduxjs/toolkit';
 import type { LoansState } from '@/types';
-import { fetchLoans, createLoan } from '@/store/actions/loansActions';
+import { fetchLoans, createLoan, updateLoan, deleteLoan } from '@/store/actions/loansActions';
 
 
 const initialState: LoansState = {
@@ -15,7 +15,7 @@ const initialState: LoansState = {
 const CACHE_DURATION = 5 * 60 * 1000;
 
 // Export actions for use in components
-export { fetchLoans, createLoan };
+export { fetchLoans, createLoan, updateLoan, deleteLoan };
 
 const loansSlice = createSlice({
   name: 'loans',
@@ -50,16 +50,43 @@ const loansSlice = createSlice({
     // Create loan
     builder
       .addCase(createLoan.pending, (state) => {
-        state.isLoading = true;
+        // Don't set isLoading here - let the form handle its own loading state
         state.error = null;
       })
-      .addCase(createLoan.fulfilled, (state, action) => {
-        state.isLoading = false;
-        state.loans.unshift(action.payload);
-        state.total += 1;
+      .addCase(createLoan.fulfilled, (state) => {
+        // Loan will be added when fetchLoans is called after creation
+        state.error = null;
       })
       .addCase(createLoan.rejected, (state, action) => {
-        state.isLoading = false;
+        state.error = action.payload as string;
+      });
+
+    // Update loan
+    builder
+      .addCase(updateLoan.pending, (state) => {
+        // Don't set isLoading here - let the form handle its own loading state
+        state.error = null;
+      })
+      .addCase(updateLoan.fulfilled, (state) => {
+        // Loan will be updated when fetchLoans is called after update
+        state.error = null;
+      })
+      .addCase(updateLoan.rejected, (state, action) => {
+        state.error = action.payload as string;
+      });
+
+    // Delete loan
+    builder
+      .addCase(deleteLoan.pending, (state) => {
+        // Don't set isLoading here - deleteDialog handles loading state
+        state.error = null;
+      })
+      .addCase(deleteLoan.fulfilled, (state, action) => {
+        // Remove the deleted loan immediately
+        state.loans = state.loans.filter((loan) => loan.id !== action.payload);
+        state.total -= 1;
+      })
+      .addCase(deleteLoan.rejected, (state, action) => {
         state.error = action.payload as string;
       });
   },

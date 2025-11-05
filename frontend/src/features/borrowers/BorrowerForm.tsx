@@ -1,24 +1,9 @@
-import { useState, useEffect } from 'react';
-import type { Borrower } from '@/types';
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-  DialogFooter,
-} from '@/components/ui/dialog';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
+import { useEffect } from 'react';
+import type { BorrowerFormProps } from '@/types';
+import { GenericFormDialog } from '@/components/shared/GenericFormDialog';
+import { FormField } from '@/components/shared/FormField';
+import { useFormValidation } from '@/hooks/useFormValidation';
 
-interface BorrowerFormProps {
-  open: boolean;
-  onClose: () => void;
-  onSubmit: (data: { name: string; phone: string }) => Promise<void>;
-  borrower?: Borrower | null;
-  loading?: boolean;
-}
 
 export function BorrowerForm({
   open,
@@ -27,40 +12,45 @@ export function BorrowerForm({
   borrower,
   loading = false,
 }: BorrowerFormProps) {
-  const [formData, setFormData] = useState({
-    name: '',
-    phone: '',
+  const { formData, errors, updateField, validate, setFormData } = useFormValidation({
+    initialData: {
+      name: '',
+      phone: '',
+    },
+    validationRules: [
+      {
+        field: 'name',
+        validate: (value) => {
+          if (!value?.trim()) return 'Name is required';
+          return undefined;
+        },
+      },
+      {
+        field: 'phone',
+        validate: (value) => {
+          if (!value?.trim()) return 'Phone is required';
+          if (!/^[0-9+\-\s()]+$/.test(value)) return 'Invalid phone number format';
+          return undefined;
+        },
+      },
+    ],
   });
-  const [errors, setErrors] = useState<{ name?: string; phone?: string }>({});
 
   useEffect(() => {
-    if (borrower) {
-      setFormData({
-        name: borrower.name,
-        phone: borrower.phone,
-      });
-    } else {
-      setFormData({ name: '', phone: '' });
+    if (open) {
+      if (borrower) {
+        setFormData({
+          name: borrower.name,
+          phone: borrower.phone,
+        });
+      } else {
+        setFormData({
+          name: '',
+          phone: '',
+        });
+      }
     }
-    setErrors({});
-  }, [borrower, open]);
-
-  const validate = () => {
-    const newErrors: { name?: string; phone?: string } = {};
-
-    if (!formData.name.trim()) {
-      newErrors.name = 'Name is required';
-    }
-
-    if (!formData.phone.trim()) {
-      newErrors.phone = 'Phone is required';
-    } else if (!/^[0-9+\-\s()]+$/.test(formData.phone)) {
-      newErrors.phone = 'Invalid phone number format';
-    }
-
-    setErrors(newErrors);
-    return Object.keys(newErrors).length === 0;
-  };
+  }, [open, borrower, setFormData]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -70,59 +60,35 @@ export function BorrowerForm({
   };
 
   return (
-    <Dialog open={open} onOpenChange={onClose}>
-      <DialogContent className="sm:max-w-[425px]">
-        <DialogHeader>
-          <DialogTitle>{borrower ? 'Edit Borrower' : 'Add Borrower'}</DialogTitle>
-          <DialogDescription>
-            {borrower
-              ? 'Update borrower information'
-              : 'Add a new borrower to your system'}
-          </DialogDescription>
-        </DialogHeader>
-        <form onSubmit={handleSubmit}>
-          <div className="space-y-4 py-4">
-            <div className="space-y-2">
-              <Label htmlFor="name">
-                Name <span className="text-red-500">*</span>
-              </Label>
-              <Input
-                id="name"
-                value={formData.name}
-                onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                placeholder="Enter borrower name"
-                className={errors.name ? 'border-red-500' : ''}
-              />
-              {errors.name && (
-                <p className="text-sm text-red-500">{errors.name}</p>
-              )}
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="phone">
-                Phone <span className="text-red-500">*</span>
-              </Label>
-              <Input
-                id="phone"
-                value={formData.phone}
-                onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                placeholder="Enter phone number"
-                className={errors.phone ? 'border-red-500' : ''}
-              />
-              {errors.phone && (
-                <p className="text-sm text-red-500">{errors.phone}</p>
-              )}
-            </div>
-          </div>
-          <DialogFooter>
-            <Button type="button" variant="outline" onClick={onClose} disabled={loading}>
-              Cancel
-            </Button>
-            <Button type="submit" disabled={loading}>
-              {loading ? 'Saving...' : borrower ? 'Update' : 'Create'}
-            </Button>
-          </DialogFooter>
-        </form>
-      </DialogContent>
-    </Dialog>
+    <GenericFormDialog
+      open={open}
+      onClose={onClose}
+      onSubmit={handleSubmit}
+      title={borrower ? 'Edit Borrower' : 'Add Borrower'}
+      description={borrower ? 'Update borrower information' : 'Add a new borrower to your system'}
+      loading={loading}
+      isEditing={!!borrower}
+      maxWidth="sm:max-w-[425px]"
+    >
+      <FormField
+        id="name"
+        label="Name"
+        value={formData.name}
+        onChange={(value) => updateField('name', value)}
+        error={errors.name}
+        placeholder="Enter borrower name"
+        required
+      />
+      <FormField
+        id="phone"
+        label="Phone"
+        type="tel"
+        value={formData.phone}
+        onChange={(value) => updateField('phone', value)}
+        error={errors.phone}
+        placeholder="Enter phone number"
+        required
+      />
+    </GenericFormDialog>
   );
 }

@@ -205,3 +205,16 @@ class LoanService:
         await loan.refresh_from_db()
         
         return LoanResponse.model_validate(loan)
+    
+    @staticmethod
+    async def delete_loan(user_id: int, loan_id: int) -> Dict[str, str]:
+        # Get loan and verify it belongs to user
+        loan = await Loan.get_or_none(id=loan_id, borrower__user_id=user_id).prefetch_related("borrower")
+        if not loan:
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail="Loan not found"
+            )
+        
+        await loan.delete()
+        return {"message": "Loan deleted successfully"}

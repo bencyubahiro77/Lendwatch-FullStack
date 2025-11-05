@@ -7,13 +7,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
+import type { UserFiltersProps } from '@/types';
 
-interface UserFiltersProps {
-  search: string;
-  roleFilter: string;
-  onSearchChange: (value: string) => void;
-  onRoleFilterChange: (value: string) => void;
-}
 
 export function UserFilters({
   search,

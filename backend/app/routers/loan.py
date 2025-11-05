@@ -69,3 +69,14 @@ async def update_loan(
     user_data = request.state.user
     user_id = user_data.get("user_id")
     return await LoanService.update_loan(user_id=user_id, loan_id=loan_id, loan_data=loan_data)
+
+@router.delete("/delete-loan/{loan_id}",
+   dependencies=[Depends(auth_middleware())]
+)
+async def delete_loan(
+    request: Request,
+    loan_id: int = Path(..., gt=0, description="Loan ID")
+):
+    user_data = request.state.user
+    user_id = user_data.get("user_id")
+    return await LoanService.delete_loan(user_id=user_id, loan_id=loan_id)

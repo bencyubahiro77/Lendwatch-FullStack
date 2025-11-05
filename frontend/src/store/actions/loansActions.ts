@@ -31,3 +31,29 @@ export const createLoan = createAsyncThunk(
     }
   }
 );
+
+// Update loan
+export const updateLoan = createAsyncThunk(
+  'loans/updateLoan',
+  async ({ id, loanData }: { id: string; loanData: Partial<Loan> }, { rejectWithValue }) => {
+    try {
+      const response = await axiosInstance.patch(API_ENDPOINTS.UPDATE_LOAN(id), loanData);
+      return response.data;
+    } catch (error: any) {
+      return rejectWithValue(error.response?.data?.detail || 'Failed to update loan');
+    }
+  }
+);
+
+// Delete loan
+export const deleteLoan = createAsyncThunk(
+  'loans/deleteLoan',
+  async (id: string, { rejectWithValue }) => {
+    try {
+      await axiosInstance.delete(API_ENDPOINTS.DELETE_LOAN(id));
+      return id;
+    } catch (error: any) {
+      return rejectWithValue(error.response?.data?.detail || 'Failed to delete loan');
+    }
+  }
+);

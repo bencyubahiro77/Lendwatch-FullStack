@@ -30,9 +30,7 @@ export default function SignupPage() {
     const result = await dispatch(register(formData));
     if (register.fulfilled.match(result)) {
       setSuccess(true);
-      setTimeout(() => {
-        navigate('/login');
-      }, 2000);
+      navigate('/login');
     }
   };
 
