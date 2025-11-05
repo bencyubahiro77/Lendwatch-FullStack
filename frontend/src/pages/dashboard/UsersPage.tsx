@@ -34,6 +34,7 @@ export default function UsersPage() {
     setDeleteDialogOpen,
     confirmDelete,
     isDeleting,
+    isSubmitting,
   } = useDataManagement<User>({
     fetchAction: fetchUsers,
     deleteAction: deleteUser,
@@ -117,7 +118,7 @@ export default function UsersPage() {
         }}
         onSubmit={handleFormSubmit}
         user={editingUser}
-        loading={isLoading}
+        loading={isSubmitting}
       />
       <DeleteConfirmDialog
         open={deleteDialogOpen}

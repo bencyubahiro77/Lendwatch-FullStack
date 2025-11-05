@@ -50,35 +50,29 @@ const usersSlice = createSlice({
     // Delete user
     builder
       .addCase(deleteUser.pending, (state) => {
-        state.isLoading = true;
+        // Don't set isLoading here - deleteDialog handles loading state
         state.error = null;
       })
       .addCase(deleteUser.fulfilled, (state, action) => {
-        state.isLoading = false;
-        state.users = state.users.filter((u) => u.id !== action.payload);
+        // Remove the deleted user immediately
+        state.users = state.users.filter((user) => user.id !== action.payload);
         state.total -= 1;
-        // Keep cache valid after delete
       })
       .addCase(deleteUser.rejected, (state, action) => {
-        state.isLoading = false;
         state.error = action.payload as string;
       });
 
     // Update user
     builder
       .addCase(updateUser.pending, (state) => {
-        state.isLoading = true;
+        // Don't set isLoading here - let the form handle its own loading state
         state.error = null;
       })
-      .addCase(updateUser.fulfilled, (state, action) => {
-        state.isLoading = false;
-        const index = state.users.findIndex((u) => u.id === action.payload.id);
-        if (index !== -1) {
-          state.users[index] = action.payload;
-        }
+      .addCase(updateUser.fulfilled, (state) => {
+        // User will be updated when fetchUsers is called after update
+        state.error = null;
       })
       .addCase(updateUser.rejected, (state, action) => {
-        state.isLoading = false;
         state.error = action.payload as string;
       });
   },

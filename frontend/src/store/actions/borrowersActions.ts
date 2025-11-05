@@ -25,9 +25,22 @@ export const createBorrower = createAsyncThunk(
   async (borrowerData: Partial<Borrower>, { rejectWithValue }) => {
     try {
       const response = await axiosInstance.post(API_ENDPOINTS.CREATE_BORROWER, borrowerData);
-      return response.data;
+      return response.data.borrower;
     } catch (error: any) {
       return rejectWithValue(error.response?.data?.detail || 'Failed to create borrower');
+    }
+  }
+);
+
+// Update borrower
+export const updateBorrower = createAsyncThunk(
+  'borrowers/updateBorrower',
+  async ({ id, borrowerData }: { id: string; borrowerData: Partial<Borrower> }, { rejectWithValue }) => {
+    try {
+      const response = await axiosInstance.patch(API_ENDPOINTS.UPDATE_BORROWER(id), borrowerData);
+      return response.data;
+    } catch (error: any) {
+      return rejectWithValue(error.response?.data?.detail || 'Failed to update borrower');
     }
   }
 );

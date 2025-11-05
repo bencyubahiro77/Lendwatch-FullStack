@@ -1,6 +1,6 @@
-from fastapi import APIRouter, Depends, Request, Query
+from fastapi import APIRouter, Depends, Request, Query, Path
 from app.middleware.protection import auth_middleware
-from app.schemas.borrower import BorrowerCreate
+from app.schemas.borrower import BorrowerCreate, BorrowerUpdate, BorrowerResponse
 from app.services.borrower_service import BorrowerService
 
 
@@ -37,6 +37,20 @@ async def get_borrowers(
         sort_order=sortOrder,
         search=search
     )
+
+@router.patch(
+    "/update-borrower/{borrower_id}",
+    response_model=BorrowerResponse,
+    dependencies=[Depends(auth_middleware())],
+)
+async def update_borrower(
+    request: Request,
+    borrower_id: int = Path(..., gt=0, description="Borrower ID"),
+    borrower_data: BorrowerUpdate = None
+):
+    user_data = request.state.user
+    user_id = user_data.get("user_id")
+    return await BorrowerService.update_borrower(user_id=user_id, borrower_id=borrower_id, borrower_data=borrower_data)
 
 @router.delete(
     "/delete-borrower/{borrower_id}",

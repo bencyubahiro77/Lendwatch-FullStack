@@ -1,5 +1,5 @@
 from app.db.models.borrower import Borrower
-from app.schemas.borrower import BorrowerCreate, BorrowerResponse
+from app.schemas.borrower import BorrowerCreate, BorrowerUpdate, BorrowerResponse
 from fastapi import HTTPException, status
 from typing import Dict, Any
 from tortoise.expressions import Q
@@ -67,6 +67,30 @@ class BorrowerService:
                 "hasPreviousPage": has_previous_page
             }
         }
+    
+    @staticmethod
+    async def update_borrower(
+        user_id: int, borrower_id: int, borrower_data: BorrowerUpdate
+    ) -> BorrowerResponse:
+        # Get borrower and verify it belongs to user
+        borrower = await Borrower.get_or_none(id=borrower_id, user_id=user_id)
+        if not borrower:
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail="Borrower not found"
+            )
+        
+        # Update fields if provided
+        if borrower_data.name is not None:
+            borrower.name = borrower_data.name
+        
+        if borrower_data.phone is not None:
+            borrower.phone = borrower_data.phone
+        
+        await borrower.save()
+        await borrower.refresh_from_db()
+        
+        return BorrowerResponse.model_validate(borrower)
     
     @staticmethod
     async def delete_borrower(user_id: int, borrower_id:int):

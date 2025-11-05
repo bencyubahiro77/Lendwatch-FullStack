@@ -43,6 +43,7 @@ export default function LoansPage() {
     setDeleteDialogOpen,
     confirmDelete,
     isDeleting,
+    isSubmitting,
   } = useDataManagement<Loan>({
     fetchAction: fetchLoans,
     createAction: createLoan,
@@ -128,7 +129,7 @@ export default function LoansPage() {
         onSubmit={handleFormSubmit}
         loan={editingLoan}
         borrowers={borrowers}
-        loading={isLoading}
+        loading={isSubmitting}
       />
       <DeleteConfirmDialog
         open={deleteDialogOpen}

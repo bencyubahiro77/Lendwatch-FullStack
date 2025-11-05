@@ -20,6 +20,7 @@ export function useDataManagement<T extends { id: string }>({
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
   const [itemToDelete, setItemToDelete] = useState<string | null>(null);
   const [isDeleting, setIsDeleting] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   // Fetch data if cache is invalid
   useEffect(() => {
@@ -96,6 +97,7 @@ export function useDataManagement<T extends { id: string }>({
   }, [dispatch, deleteAction, itemToDelete, toast, entityName]);
 
   const handleFormSubmit = useCallback(async (data: any) => {
+    setIsSubmitting(true);
     try {
       if (editingItem && updateAction) {
         // Different entities have different payload structures
@@ -158,6 +160,8 @@ export function useDataManagement<T extends { id: string }>({
         description: error.message || 'Operation failed',
         variant: "destructive",
       });
+    } finally {
+      setIsSubmitting(false);
     }
   }, [dispatch, editingItem, updateAction, createAction, fetchAction, toast, entityName]);
 
@@ -175,6 +179,7 @@ export function useDataManagement<T extends { id: string }>({
     setDeleteDialogOpen,
     confirmDelete,
     isDeleting,
+    isSubmitting,
   };
 }
 

@@ -6,7 +6,7 @@ import { DeleteConfirmDialog } from '@/components/shared/DeleteConfirmDialog';
 import { PageHeader } from '@/components/shared/PageHeader';
 import { DataTableContainer } from '@/components/shared/DataTableContainer';
 import { useAppSelector } from '@/store/hooks';
-import { fetchBorrowers, createBorrower, deleteBorrower, isCacheValid, invalidateCache } from '@/store/slices/borrowersSlice';
+import { fetchBorrowers, createBorrower, updateBorrower, deleteBorrower, isCacheValid, invalidateCache } from '@/store/slices/borrowersSlice';
 import { useDataManagement } from '@/hooks/useDataManagement';
 import { usePagination } from '@/hooks/usePagination';
 import { useSort } from '@/hooks/useSort';
@@ -34,10 +34,12 @@ export default function BorrowersPage() {
     setDeleteDialogOpen,
     confirmDelete,
     isDeleting,
+    isSubmitting,
   } = useDataManagement<Borrower>({
     fetchAction: fetchBorrowers,
-    deleteAction: deleteBorrower,
     createAction: createBorrower,
+    updateAction: updateBorrower,
+    deleteAction: deleteBorrower,
     isCacheValid,
     invalidateCache,
     lastFetched,
@@ -111,7 +113,7 @@ export default function BorrowersPage() {
         }}
         onSubmit={handleFormSubmit}
         borrower={editingBorrower}
-        loading={isLoading}
+        loading={isSubmitting}
       />
       <DeleteConfirmDialog
         open={deleteDialogOpen}

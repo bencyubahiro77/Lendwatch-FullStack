@@ -74,4 +74,5 @@ export interface UseDataManagementReturn<T> {
   setDeleteDialogOpen: (open: boolean) => void;
   confirmDelete: () => Promise<void>;
   isDeleting: boolean;
+  isSubmitting: boolean;
 }

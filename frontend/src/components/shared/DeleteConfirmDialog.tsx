@@ -12,7 +12,7 @@ import { AlertTriangle } from 'lucide-react';
 export interface DeleteConfirmDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  onConfirm: () => void;
+  onConfirm: () => void | Promise<void>;
   title?: string;
   description?: string;
   itemName?: string;
@@ -32,9 +32,9 @@ export function DeleteConfirmDialog({
     ? `This will permanently delete "${itemName}". This action cannot be undone.`
     : 'This action cannot be undone. This will permanently delete the item from the system.';
 
-  const handleConfirm = () => {
-    onConfirm();
-    onOpenChange(false);
+  const handleConfirm = async () => {
+    await onConfirm();
+    // Dialog will be closed by the parent after successful deletion
   };
 
   return (

@@ -1,6 +1,6 @@
 import { createSlice } from '@reduxjs/toolkit';
 import type { BorrowersState } from '@/types';
-import { fetchBorrowers, createBorrower, deleteBorrower } from '@/store/actions/borrowersActions';
+import { fetchBorrowers, createBorrower, updateBorrower, deleteBorrower } from '@/store/actions/borrowersActions';
 
 const initialState: BorrowersState = {
   borrowers: [],
@@ -14,7 +14,7 @@ const initialState: BorrowersState = {
 const CACHE_DURATION = 5 * 60 * 1000;
 
 // Export actions for use in components
-export { fetchBorrowers, createBorrower, deleteBorrower };
+export { fetchBorrowers, createBorrower, updateBorrower, deleteBorrower };
 
 const borrowersSlice = createSlice({
   name: 'borrowers',
@@ -49,32 +49,43 @@ const borrowersSlice = createSlice({
     // Create borrower
     builder
       .addCase(createBorrower.pending, (state) => {
-        state.isLoading = true;
+        // Don't set isLoading here - let the form handle its own loading state
         state.error = null;
       })
-      .addCase(createBorrower.fulfilled, (state, action) => {
-        state.isLoading = false;
-        state.borrowers.unshift(action.payload);
-        state.total += 1;
+      .addCase(createBorrower.fulfilled, (state) => {
+        // Borrower will be added when fetchBorrowers is called after creation
+        state.error = null;
       })
       .addCase(createBorrower.rejected, (state, action) => {
-        state.isLoading = false;
+        state.error = action.payload as string;
+      });
+
+    // Update borrower
+    builder
+      .addCase(updateBorrower.pending, (state) => {
+        // Don't set isLoading here - let the form handle its own loading state
+        state.error = null;
+      })
+      .addCase(updateBorrower.fulfilled, (state) => {
+        // Borrower will be updated when fetchBorrowers is called after update
+        state.error = null;
+      })
+      .addCase(updateBorrower.rejected, (state, action) => {
         state.error = action.payload as string;
       });
 
     // Delete borrower
     builder
       .addCase(deleteBorrower.pending, (state) => {
-        state.isLoading = true;
+        // Don't set isLoading here - deleteDialog handles loading state
         state.error = null;
       })
       .addCase(deleteBorrower.fulfilled, (state, action) => {
-        state.isLoading = false;
-        state.borrowers = state.borrowers.filter((b) => b.id !== action.payload);
+        // Remove the deleted borrower immediately
+        state.borrowers = state.borrowers.filter((borrower) => borrower.id !== action.payload);
         state.total -= 1;
       })
       .addCase(deleteBorrower.rejected, (state, action) => {
-        state.isLoading = false;
         state.error = action.payload as string;
       });
   },
