@@ -54,9 +54,9 @@ export default function DashboardLayout() {
           <div className="flex items-center justify-between p-4 border-b border-border">
             <Link to="/dashboard" className="flex items-center space-x-3">
               <div className="p-2 bg-primary rounded-lg">
-                <Layers className="h-6 w-6 text-primary-foreground" />
+                <Layers className="h-5 w-5 text-primary-foreground" />
               </div>
-                <span className="text-xl font-bold text-foreground">Lend Watch</span>
+                <span className="text-lg font-bold text-foreground">Credora</span>
             </Link>
             <button
               onClick={() => setSidebarOpen(false)}
@@ -80,23 +80,23 @@ export default function DashboardLayout() {
                   key={item.path}
                   to={item.path}
                   onClick={() => setSidebarOpen(false)}
-                  className={`flex items-center space-x-3 px-4 py-3 rounded-lg transition-all duration-200 group ${
+                  className={`flex items-center space-x-2.5 px-3 py-2.5 rounded-lg transition-all duration-200 group ${
                     isActive
                       ? 'bg-primary text-white'
                       : 'text-muted-foreground hover:bg-secondary hover:text-foreground'
                   }`}
                 >
-                  <Icon className={`h-5 w-5 ${
+                  <Icon className={`h-4 w-4 ${
                     isActive ? 'text-white' : 'group-hover:text-foreground'
                   }`} />
-                  <span className="font-medium">{item.label}</span>
+                  <span className="text-sm font-medium">{item.label}</span>
                 </Link>
               );
             })}
           </nav>
 
-          <div className="p-4 border-t border-border">
-            <div className="flex items-center space-x-3 mb-3">
+          <div className="p-3 border-t border-border">
+            <div className="flex items-center space-x-2.5 mb-2.5">
               <Avatar>
                 <AvatarFallback className="bg-primary text-white">
                   {user?.full_name ? getInitials(user.full_name) : 'U'}
@@ -112,7 +112,8 @@ export default function DashboardLayout() {
             <div className="space-y-1">
               <Button
                 variant="ghost"
-                className="w-full justify-start text-muted-foreground hover:text-foreground hover:bg-secondary"
+                size="sm"
+                className="w-full justify-start text-muted-foreground hover:text-foreground hover:bg-secondary text-sm"
                 onClick={handleLogout}
               >
                 <LogOut className="h-4 w-4 mr-2" />
@@ -125,7 +126,7 @@ export default function DashboardLayout() {
 
       <div className="lg:pl-64">
         <header className="bg-card border-b border-border sticky top-0 z-30">
-          <div className="flex items-center justify-end px-4 py-4">
+          <div className="flex items-center justify-end px-4 py-3">
             <button
               onClick={() => setSidebarOpen(true)}
               className="lg:hidden text-foreground"
@@ -150,7 +151,7 @@ export default function DashboardLayout() {
           </div>
         </header>
 
-        <main className="p-6">
+        <main className="p-4 md:p-6">
           <Outlet />
         </main>
       </div>

@@ -54,7 +54,7 @@ export default function SignupPage() {
         <div className="text-center mb-8">
           <div className="flex items-center justify-center space-x-2 mb-4">
             <Wallet className="h-10 w-10 text-primary" />
-            <span className="text-3xl font-bold text-primary">LendWatch</span>
+            <span className="text-3xl font-bold text-primary">Credora</span>
           </div>
           <h1 className="text-2xl font-semibold text-gray-900">Create Your Account</h1>
           <p className="text-gray-600 mt-2">Start managing your loans today</p>

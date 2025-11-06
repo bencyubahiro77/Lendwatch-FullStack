@@ -40,7 +40,7 @@ export default function LoginPage() {
         <div className="text-center mb-8">
           <div className="flex items-center justify-center space-x-2 mb-4">
             <Wallet className="h-10 w-10 text-primary" />
-            <span className="text-3xl font-bold text-primary">Lend Watch</span>
+            <span className="text-3xl font-bold text-primary">Credora</span>
           </div>
           <p className="text-gray-600 mt-2">Sign in to your account to continue</p>
         </div>
