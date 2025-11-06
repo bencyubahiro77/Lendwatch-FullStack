@@ -10,9 +10,6 @@ export function useFormValidation<T extends Record<string, any>>({
   const [errors, setErrors] = useState<Partial<Record<keyof T, string>>>({});
   const [touched, setTouched] = useState<Partial<Record<keyof T, boolean>>>({});
 
-  // Remove automatic reset on initialData change
-  // Parent components should manually call setFormData when needed
-
   const updateField = (field: keyof T, value: any) => {
     const newFormData = { ...formData, [field]: value };
     setFormData(newFormData);

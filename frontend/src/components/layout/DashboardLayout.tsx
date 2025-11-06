@@ -82,7 +82,7 @@ export default function DashboardLayout() {
                   onClick={() => setSidebarOpen(false)}
                   className={`flex items-center space-x-3 px-4 py-3 rounded-lg transition-all duration-200 group ${
                     isActive
-                      ? 'bg-primary text-white shadow-lg'
+                      ? 'bg-primary text-white'
                       : 'text-muted-foreground hover:bg-secondary hover:text-foreground'
                   }`}
                 >

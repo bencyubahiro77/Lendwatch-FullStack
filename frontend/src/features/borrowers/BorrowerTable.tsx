@@ -36,10 +36,7 @@ export function BorrowerTable({
             ? new Date(borrower.created_at).toLocaleString('en-US', {
                 month: 'short',
                 day: 'numeric',
-                year: 'numeric',
-                hour: '2-digit',
-                minute: '2-digit',
-                hour12: true,
+                year: 'numeric'
               })
             : 'N/A'}
         </span>

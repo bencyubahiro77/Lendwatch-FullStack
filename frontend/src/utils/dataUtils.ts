@@ -1,11 +1,3 @@
-/**
- * Generic utility functions for data filtering and sorting
- * These functions can be reused across different entities
- */
-
-/**
- * Generic sort function for arrays
- */
 export function sortData<T>(
   data: T[],
   sortField: string,
@@ -35,10 +27,6 @@ export function sortData<T>(
   });
 }
 
-/**
- * Generic search filter function
- * Searches through specified fields of each item
- */
 export function filterBySearch<T>(
   data: T[],
   searchTerm: string,
@@ -68,9 +56,7 @@ export function filterBySearch<T>(
   });
 }
 
-/**
- * Generic filter by field value
- */
+
 export function filterByField<T>(
   data: T[],
   field: keyof T,
@@ -84,9 +70,7 @@ export function filterByField<T>(
   return data.filter((item) => item[field] === filterValue);
 }
 
-/**
- * Combine multiple filters
- */
+
 export function applyFilters<T>(
   data: T[],
   filters: Array<(data: T[]) => T[]>
@@ -94,9 +78,6 @@ export function applyFilters<T>(
   return filters.reduce((filteredData, filter) => filter(filteredData), data);
 }
 
-/**
- * Paginate data
- */
 export function paginateData<T>(
   data: T[],
   page: number,

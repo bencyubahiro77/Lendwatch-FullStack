@@ -20,7 +20,6 @@ export function GenericDataTable<T>({
   loading = false,
   onSort,
   sortField,
-  sortOrder = 'asc',
   emptyMessage = 'No data found',
   loadingMessage = 'Loading...',
   getItemId,

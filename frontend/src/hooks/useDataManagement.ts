@@ -39,7 +39,6 @@ export function useDataManagement<T extends { id: string }>({
         variant: "success",
       });
     } catch (error: any) {
-      console.error('Failed to refresh:', error);
       toast({
         title: "Error",
         description: error.message || `Failed to refresh ${entityName}s`,
@@ -85,7 +84,6 @@ export function useDataManagement<T extends { id: string }>({
       setDeleteDialogOpen(false);
       setItemToDelete(null);
     } catch (error: any) {
-      console.error('Failed to delete:', error);
       toast({
         title: "Error",
         description: error.message || `Failed to delete ${entityName}`,

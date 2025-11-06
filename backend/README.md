@@ -33,7 +33,7 @@ A simple FastAPI application to track loans and borrowers. This project helps yo
     ```bash
     python -m venv venv
     source venv/bin/activate   # Linux/macOS
-    .\.venv\Scripts\activate     # Windows
+    venv\Scripts\activate     # Windows
     ```
 
 
