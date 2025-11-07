@@ -3,9 +3,7 @@ import {
   HeroSection,
   TrustSection,
   FeaturesSection,
-  TestimonialsSection,
   FAQSection,
-  CTASection,
   Footer
 } from '@/components/landing';
 
@@ -16,7 +14,6 @@ export default function LandingPage() {
       <HeroSection />
       <TrustSection />
       <FeaturesSection />
-      <TestimonialsSection />
       <FAQSection />
       <Footer />
     </div>

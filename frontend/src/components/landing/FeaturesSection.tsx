@@ -37,7 +37,7 @@ const features = [
 
 export function FeaturesSection() {
   return (
-    <section className="py-20 md:py-32 bg-primary/5 dark:bg-primary/5">
+    <section className="py-8 md:py-16 bg-primary/5 dark:bg-primary/5">
       <div className="container mx-auto px-6 md:px-8 lg:px-12">
         <AnimatedSection className="text-center mb-16">
           <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold mb-4">

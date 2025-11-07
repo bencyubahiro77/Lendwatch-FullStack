@@ -32,16 +32,14 @@ export function FAQSection() {
           <AnimatedSection className="text-center mb-16">
             <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold mb-4">
               Frequently
-              <br />
-              <span className="text-primary">Asked Questions</span>
+              <span className="text-primary"> Asked Questions</span>
             </h2>
             <p className="text-base text-muted-foreground">
               Everything you need to know about Credora
             </p>
           </AnimatedSection>
           
-          <div className="grid lg:grid-cols-3 gap-8 mb-12">
-            {/* FAQ List */}
+          <div className="gap-8 mb-12">
             <div className="lg:col-span-2">
               <div className="bg-card/50 backdrop-blur-sm rounded-2xl border border-border/50 p-6 md:p-8">
                 {faqs.map((faq, index) => (
@@ -54,68 +52,7 @@ export function FAQSection() {
                 ))}
               </div>
             </div>
-
-            {/* Side content */}
-            <div className="space-y-6">
-              {/* Quick Links Card */}
-              <AnimatedSection delay={0.2}>
-                <div className="bg-card/50 backdrop-blur-sm rounded-xl border border-border/50 p-6">
-                  <h3 className="font-semibold mb-4 flex items-center gap-2">
-                    <svg className="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
-                    </svg>
-                    Quick Start
-                  </h3>
-                  <ul className="space-y-3 text-sm">
-                    <li>
-                      <a href="#" className="text-muted-foreground hover:text-primary transition-colors flex items-center gap-2">
-                        <span className="w-1.5 h-1.5 rounded-full bg-primary" />
-                        Getting Started Guide
-                      </a>
-                    </li>
-                    <li>
-                      <a href="#" className="text-muted-foreground hover:text-primary transition-colors flex items-center gap-2">
-                        <span className="w-1.5 h-1.5 rounded-full bg-primary" />
-                        Video Tutorials
-                      </a>
-                    </li>
-                    <li>
-                      <a href="#" className="text-muted-foreground hover:text-primary transition-colors flex items-center gap-2">
-                        <span className="w-1.5 h-1.5 rounded-full bg-primary" />
-                        API Documentation
-                      </a>
-                    </li>
-                    <li>
-                      <a href="#" className="text-muted-foreground hover:text-primary transition-colors flex items-center gap-2">
-                        <span className="w-1.5 h-1.5 rounded-full bg-primary" />
-                        Integration Help
-                      </a>
-                    </li>
-                  </ul>
-                </div>
-              </AnimatedSection>
-
-              {/* Stats Card */}
-              <AnimatedSection delay={0.3}>
-                <div className="bg-gradient-to-br from-primary/10 via-primary/5 to-transparent rounded-xl border border-primary/20 p-6">
-                  <h3 className="font-semibold mb-4">By the Numbers</h3>
-                  <div className="space-y-4">
-                    <div>
-                      <div className="text-2xl font-bold text-primary">1,000+</div>
-                      <div className="text-xs text-muted-foreground">Active Users</div>
-                    </div>
-                    <div>
-                      <div className="text-2xl font-bold text-primary">$2M+</div>
-                      <div className="text-xs text-muted-foreground">Loans Managed</div>
-                    </div>
-                    <div>
-                      <div className="text-2xl font-bold text-primary">99.9%</div>
-                      <div className="text-xs text-muted-foreground">Uptime</div>
-                    </div>
-                  </div>
-                </div>
-              </AnimatedSection>
-            </div>
+            
           </div>
 
           {/* Still have questions CTA */}

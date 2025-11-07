@@ -12,19 +12,19 @@ interface FeatureCardProps {
 export function FeatureCard({ icon: Icon, title, description, delay = 0 }: FeatureCardProps) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={{ opacity: 0, y: 20, scale: 0.95 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
       viewport={{ once: true }}
-      transition={{ duration: 0.5, delay }}
-      whileHover={{ y: -5 }}
+      transition={{ duration: 0.5, delay, ease: 'easeOut' }}
+      whileHover={{ y: -4, scale: 1.02 }}
     >
-      <Card className="h-full border-2 hover:border-primary/50 transition-all duration-300 bg-card/50 backdrop-blur-sm">
-        <CardHeader className="space-y-4 text-center">
-          <div className="w-12 h-12 mx-auto rounded-2xl bg-primary/10 dark:bg-primary/20 flex items-center justify-center">
-            <Icon className="h-6 w-6 text-primary" />
+      <Card className="h-full border border-transparent hover:border-primary/40 transition-shadow duration-300 shadow-sm hover:shadow-lg bg-card/60 backdrop-blur-md rounded-3xl">
+        <CardHeader className="space-y-3 text-center">
+          <div className="w-14 h-14 mx-auto rounded-3xl bg-primary/10 dark:bg-primary/20 flex items-center justify-center shadow-inner">
+            <Icon className="h-7 w-7 text-primary" />
           </div>
-          <CardTitle className="text-lg">{title}</CardTitle>
-          <CardDescription className="text-sm leading-relaxed">
+          <CardTitle className="text-lg font-semibold">{title}</CardTitle>
+          <CardDescription className="text-sm text-muted-foreground leading-relaxed">
             {description}
           </CardDescription>
         </CardHeader>
