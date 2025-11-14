@@ -1,14 +1,14 @@
 import { lazy, Suspense } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
-import ProtectedRoute from './components/ProtectedRoute';
-import AuthChecker from './components/AuthChecker';
+import ProtectedRoute from './utils/ProtectedRoute';
+import AuthChecker from './utils/AuthChecker';
 import { Toaster } from './components/ui/toaster';
 
 // Lazy load pages for better performance
 const LandingPage = lazy(() => import('./pages/LandingPage'));
 const LoginPage = lazy(() => import('./pages/LoginPage'));
 const SignupPage = lazy(() => import('./pages/SignupPage'));
-const DashboardLayout = lazy(() => import('./components/layout/DashboardLayout'));
+const DashboardLayout = lazy(() => import('./features/DashboardLayout'));
 const BorrowersPage = lazy(() => import('./pages/dashboard/BorrowersPage'));
 const LoansPage = lazy(() => import('./pages/dashboard/LoansPage'));
 const UsersPage = lazy(() => import('./pages/dashboard/UsersPage'));

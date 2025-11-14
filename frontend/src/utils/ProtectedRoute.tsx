@@ -1,10 +1,10 @@
 import { Navigate } from 'react-router-dom';
 import { useAppSelector } from '@/store/hooks';
-import type { ProtectedRouteProps } from '@/types/index';
+import type { AuthState, ProtectedRouteProps } from '@/types/index';
 
 
 export default function ProtectedRoute({ children, requireAdmin = false }: ProtectedRouteProps) {
-  const { isAuthenticated, user } = useAppSelector((state) => state.auth);
+  const { isAuthenticated, user } = useAppSelector<AuthState>((state) => state.auth);
 
   // Check if user is authenticated
   if (!isAuthenticated) {
