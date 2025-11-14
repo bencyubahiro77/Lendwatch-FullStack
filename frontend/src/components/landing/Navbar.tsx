@@ -1,12 +1,12 @@
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
-import { Wallet, Moon, Sun } from 'lucide-react';
-import { useTheme } from '@/context/ThemeContext';
+import { Wallet} from 'lucide-react';
+import DarkMode from '@/utils/darkmode';
+
 
 export function Navbar() {
   const navigate = useNavigate();
-  const { theme, toggleTheme } = useTheme();
 
   return (
     <nav className="border-b border-border/40 bg-background/80 backdrop-blur-md sticky top-0 z-50">
@@ -29,18 +29,7 @@ export function Navbar() {
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.5 }}
           >
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={toggleTheme}
-              className="rounded-full"
-            >
-              {theme === 'dark' ? (
-                <Sun className="h-5 w-5" />
-              ) : (
-                <Moon className="h-5 w-5" />
-              )}
-            </Button>
+            <DarkMode />
             <Button variant="ghost" onClick={() => navigate('/login')}>
               Login
             </Button>

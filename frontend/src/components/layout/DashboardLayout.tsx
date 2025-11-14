@@ -1,18 +1,17 @@
 import { useState } from 'react';
 import { Link, useNavigate, useLocation, Outlet } from 'react-router-dom';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
-import { useTheme } from '@/context/ThemeContext';
 import { logout } from '@/store/slices/authSlice';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
-import { Wallet, Users, CreditCard, LogOut, Menu, X, LayoutDashboard, Sun, Moon, Layers } from 'lucide-react';
+import { Wallet, Users, CreditCard, LogOut, Menu, X, LayoutDashboard,Layers } from 'lucide-react';
+import DarkMode from '@/utils/darkmode';
 
 export default function DashboardLayout() {
   const navigate = useNavigate();
   const location = useLocation();
   const dispatch = useAppDispatch();
   const { user } = useAppSelector((state) => state.auth);
-  const { theme, toggleTheme } = useTheme();
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   const handleLogout = async () => {
@@ -135,18 +134,7 @@ export default function DashboardLayout() {
             </button>
             <div className="flex-1 lg:hidden" />
             <div className="flex items-center space-x-4">
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={toggleTheme}
-                className="h-9 w-9 p-0"
-              >
-                {theme === 'dark' ? (
-                  <Sun className="h-5 w-5" />
-                ) : (
-                  <Moon className="h-5 w-5" />
-                )}
-              </Button>
+             <DarkMode />
             </div>
           </div>
         </header>

@@ -6,7 +6,8 @@ from app.core.security import decode_Access_token
 def auth_middleware(required_role: str = None, allow_self: bool = False):
     async def verify_token(request: Request):
         auth_header = request.headers.get("Authorization")
-
+        
+        # first check if the Authorization header is present and starts with "Bearer "
         if not auth_header or not auth_header.startswith("Bearer "):
             raise HTTPException(
                 status_code=status.HTTP_401_UNAUTHORIZED,

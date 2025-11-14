@@ -87,8 +87,8 @@ export function Footer() {
               Secure Platform
             </span>
             <span>•</span>
-            <a href="mailto:hello@lendwatch.com" className="hover:text-primary transition-colors">
-              hello@lendwatch.com
+            <a href="bencyubahiro77@gmail.com" className="hover:text-primary transition-colors">
+              bencyubahiro77@gmail.com
             </a>
           </div>
         </div>
