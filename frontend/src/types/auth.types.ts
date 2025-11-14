@@ -33,3 +33,9 @@ export interface ProtectedRouteProps {
   children: React.ReactNode;
   requireAdmin?: boolean;
 }
+
+export interface OTPInputProps {
+  value: string;
+  onChange: (value: string) => void;
+  maxLength?: number;
+}

@@ -8,6 +8,7 @@ import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Wallet, ArrowLeft } from 'lucide-react';
 import DarkMode from '@/utils/darkmode';
+import OTPInput from '@/components/shared/OTPInput';
 
 export default function LoginPage() {
   const navigate = useNavigate();
@@ -95,6 +96,9 @@ export default function LoginPage() {
                       disabled={isLoading}
                     />
                   </div>
+                  <CardDescription className='font-medium cursor-pointer text-primary hover:underline'>
+                    Forgot Password?
+                  </CardDescription>
                   <Button type="submit" className="w-full" disabled={isLoading}>
                     {isLoading ? 'Sending...' : 'Log In'}
                   </Button>
@@ -103,16 +107,7 @@ export default function LoginPage() {
                 <form onSubmit={handleLogin} className="space-y-4">
                   <div className="space-y-2">
                     <Label htmlFor="otp">One-Time Password</Label>
-                    <Input
-                      id="otp"
-                      type="text"
-                      placeholder="Enter 6-digit code"
-                      value={otp}
-                      onChange={(e) => setOtp(e.target.value)}
-                      required
-                      disabled={isLoading}
-                      maxLength={6}
-                    />
+                    <OTPInput value={otp} onChange={setOtp} />
                   </div>
                   <Button type="submit" className="w-full" disabled={isLoading}>
                     {isLoading ? 'Verifying...' : 'Sign In'}
@@ -134,7 +129,7 @@ export default function LoginPage() {
                 </form>
               )}
 
-              <div className="mt-6 text-center text-sm">
+              <div className="mt-6 text-sm">
                 <span className="text-gray-600">Don't have an account? </span>
                 <button
                   onClick={() => navigate('/signup')}

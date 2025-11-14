@@ -1,4 +1,4 @@
-import { Wallet, Shield } from 'lucide-react';
+import { Wallet } from 'lucide-react';
 
 const currentYear = new Date().getFullYear();
 
@@ -77,20 +77,10 @@ export function Footer() {
           </div>
         </div>
         
-        <div className="pt-8 border-t border-border/40 flex flex-col md:flex-row justify-between items-center gap-4">
+        <div className="pt-8 border-t border-border/40 flex flex-col text-center justify-between items-center ">
           <p className="text-sm text-muted-foreground">
             &copy; {currentYear} Credora. All rights reserved.
           </p>
-          <div className="flex items-center gap-4 text-sm text-muted-foreground">
-            <span className="flex items-center gap-2">
-              <Shield className="h-4 w-4 text-primary" />
-              Secure Platform
-            </span>
-            <span>•</span>
-            <a href="bencyubahiro77@gmail.com" className="hover:text-primary transition-colors">
-              bencyubahiro77@gmail.com
-            </a>
-          </div>
         </div>
       </div>
     </footer>

@@ -12,6 +12,7 @@ const DashboardLayout = lazy(() => import('./components/layout/DashboardLayout')
 const BorrowersPage = lazy(() => import('./pages/dashboard/BorrowersPage'));
 const LoansPage = lazy(() => import('./pages/dashboard/LoansPage'));
 const UsersPage = lazy(() => import('./pages/dashboard/UsersPage'));
+const DashboardPage = lazy(() => import('./pages/dashboard/DashboardPage'));
 
 // Loading component
 const LoadingSpinner = () => (
@@ -40,7 +41,7 @@ function App() {
               </ProtectedRoute>
             }
           >
-            <Route index element={<Navigate to="/dashboard/borrowers" replace />} />
+            <Route path="" element={<DashboardPage />} />
             <Route path="borrowers" element={<BorrowersPage />} />
             <Route path="loans" element={<LoansPage />} />
             <Route

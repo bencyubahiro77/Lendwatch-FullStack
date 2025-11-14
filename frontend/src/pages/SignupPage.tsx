@@ -100,7 +100,7 @@ export default function SignupPage() {
                     id="email"
                     name="email"
                     type="email"
-                    placeholder="Enter Your email"
+                    placeholder="Enter Your Email"
                     value={formData.email}
                     onChange={handleChange}
                     required
@@ -114,7 +114,7 @@ export default function SignupPage() {
                     id="password"
                     name="password"
                     type="password"
-                    placeholder="Enter Your password"
+                    placeholder="Enter Your Password"
                     value={formData.password}
                     onChange={handleChange}
                     required
@@ -128,7 +128,7 @@ export default function SignupPage() {
                 </Button>
               </form>
 
-              <div className="mt-6 text-center text-sm">
+              <div className="mt-6 text-sm">
                 <span className="text-gray-600">Already have an account? </span>
                 <button
                   onClick={() => navigate('/login')}
