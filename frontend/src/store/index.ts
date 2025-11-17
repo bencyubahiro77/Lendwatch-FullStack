@@ -3,6 +3,7 @@ import authReducer from './slices/authSlice';
 import borrowersReducer from './slices/borrowersSlice';
 import loansReducer from './slices/loansSlice';
 import usersReducer from './slices/usersSlice';
+import dashboardReducer from './slices/dashboardSlice';
 
 export const store = configureStore({
   reducer: {
@@ -10,6 +11,7 @@ export const store = configureStore({
     borrowers: borrowersReducer,
     loans: loansReducer,
     users: usersReducer,
+    dashboard: dashboardReducer,
   },
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware({

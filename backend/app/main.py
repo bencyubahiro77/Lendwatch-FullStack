@@ -9,6 +9,7 @@ from app.routers.auth import router as auth_router
 from app.routers.user import router as user_router
 from app.routers.borrower import router as borrower_router
 from app.routers.loan import router as loan_router
+from app.routers.dashboard import router as dashboard_router
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -29,6 +30,7 @@ setup_openapi(app)
 
 # Routers
 app.include_router(auth_router, prefix="/auth", tags=["auth"])
+app.include_router(dashboard_router, prefix="/dashboard", tags=["dashboard"])
 app.include_router(user_router, prefix="/user", tags=["user"])
 app.include_router(borrower_router, prefix="/borrower", tags=["borrower"])
 app.include_router(loan_router, prefix="/loan", tags=["loan"])

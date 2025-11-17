@@ -28,6 +28,9 @@ export const API_ENDPOINTS = {
   GET_LOANS: '/loan/get-my-loans',
   UPDATE_LOAN: (id: string) => `/loan/update-loan/${id}`,
   DELETE_LOAN: (id: string) => `/loan/delete-loan/${id}`,
+
+  // Dashboard
+  GET_DASHBOARD_SUMMARY: '/dashboard/summary',
   
   // System
   HEALTH: '/health',
