@@ -10,14 +10,17 @@ class DashboardService:
         total_borrowers = await Borrower.filter(user_id=user_id).count()
         
         # Calculate total loan amount (excluding PAID loans)
-        total_amount_result = await Loan.filter(
+        amount_rows = await Loan.filter(
             borrower__user_id=user_id,
-            status__not=LoanStatus.PAID
-        ).annotate(
-            total=Sum("amount")
-        ).values("total")
-        
-        total_loan_amount = round(float(total_amount_result[0]["total"] or 0.0), 2) if total_amount_result and total_amount_result[0]["total"] else 0.0
+        ).exclude(
+            status=LoanStatus.PAID
+        ).values("amount")
+
+        total_loan_amount_raw = sum(
+            float(row["amount"]) for row in amount_rows
+            if row["amount"] is not None
+        )
+        total_loan_amount = round(total_loan_amount_raw, 2)
         
         # Count active loans (PENDING or OVERDUE)
         total_active_loans = await Loan.filter(
