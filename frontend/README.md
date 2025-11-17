@@ -1,4 +1,4 @@
-# LendWatch Frontend
+# Credora Frontend
 
 A modern, responsive React application for managing loans and borrowers with AI-powered insights.
 
@@ -40,7 +40,7 @@ A modern, responsive React application for managing loans and borrowers with AI-
 1. Clone the repository
 ```bash
 git clone <repository-url>
-cd LendWatchFE
+cd CredoraFE
 ```
 
 2. Install dependencies
@@ -82,7 +82,7 @@ npm run preview
 ## Project Structure
 
 ```
-LendWatchFE/
+CredoraFE/
 ├── src/
 │   ├── components/          # Reusable components
 │   │   ├── layout/         # Layout components (Dashboard, Sidebar)
@@ -164,7 +164,7 @@ LendWatchFE/
 
 ## API Integration
 
-The frontend integrates with the LendWatch Backend API. Ensure the backend is running before starting the frontend.
+The frontend integrates with the Credora Backend API. Ensure the backend is running before starting the frontend.
 
 ### API Endpoints Used
 
@@ -195,7 +195,7 @@ The frontend integrates with the LendWatch Backend API. Ensure the backend is ru
 
 ## License
 
-This project is part of the LendWatch application suite.
+This project is part of the Credora application suite.
 
 ## Author
 

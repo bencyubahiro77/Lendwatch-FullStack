@@ -11,12 +11,12 @@ class AuthService:
         user = await User.get_or_none(email=email)
         if not user:
             raise HTTPException(
-                status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid credentials"
+                status_code=status.HTTP_401_UNAUTHORIZED, detail="Incorrect Email or Password"
             )
 
         if not verify_password(password, user.password):
             raise HTTPException(
-                status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid credentials"
+                status_code=status.HTTP_401_UNAUTHORIZED, detail="Incorrect Email or Password"
             )
 
         return await generate_and_send_otp(email, OTPPurpose.LOGIN)

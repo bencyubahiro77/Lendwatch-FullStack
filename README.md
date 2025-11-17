@@ -1,4 +1,4 @@
-# LendWatch
+# Credora
 
 A full-stack lending management application.
 

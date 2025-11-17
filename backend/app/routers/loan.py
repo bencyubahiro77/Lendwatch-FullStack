@@ -1,82 +1,65 @@
 from fastapi import APIRouter, Depends, Request, Query, Path
 from app.schemas.loan import LoanCreate, LoanResponse, LoanUpdate, BorrowerLoansResponse
-from app.services.loan_service import LoanService
 from app.middleware.protection import auth_middleware
-
+from app.controllers.loan import LoanController
 
 router = APIRouter()
 
-@router.post("/create-loan",
-   response_model= LoanResponse,
-   dependencies=[Depends(auth_middleware())]            
+@router.post(
+    "/create-loan",
+    response_model=LoanResponse,
+    dependencies=[Depends(auth_middleware())]
 )
-async def create_loan(load_data: LoanCreate, request: Request):
-    user_data = request.state.user
-    user_id = user_data.get("user_id")
-    return await LoanService.create_loan(user_id=user_id, loan_data=load_data)
+async def create_loan(request: Request, load_data: LoanCreate):
+    return await LoanController.create_loan(request, load_data)
 
-@router.get("/get-my-loans",
-   dependencies=[Depends(auth_middleware())]            
+
+@router.get(
+    "/get-my-loans",
+    dependencies=[Depends(auth_middleware())]
 )
 async def get_all_loans(
     request: Request,
-    page: int = Query(1, ge=1, description="Page number (starts at 1)"),
-    limit: int = Query(10, ge=1, le=100, description="Number of items per page"),
-    sortBy: str = Query("created_at", description="Field to sort by (created_at, due_date, amount, status, id)"),
-    sortOrder: str = Query("desc", pattern="^(asc|desc)$", description="Sort order (asc or desc)"),
-    search: str = Query(None, description="Search by borrower name"),
-    filterStatus: str = Query(None, description="Filter by loan status (PENDING, PAID, OVERDUE, or ALL)"),
-    borrowerId: int = Query(None, description="Filter by borrower ID"),
-    minAmount: float = Query(None, ge=0, description="Minimum loan amount"),
-    maxAmount: float = Query(None, ge=0, description="Maximum loan amount")
+    page: int = Query(1, ge=1),
+    limit: int = Query(10, ge=1, le=100),
+    sortBy: str = Query("created_at"),
+    sortOrder: str = Query("desc", pattern="^(asc|desc)$"),
+    search: str = Query(None),
+    filterStatus: str = Query(None),
+    borrowerId: int = Query(None),
+    minAmount: float = Query(None, ge=0),
+    maxAmount: float = Query(None, ge=0)
 ):
-    user_data = request.state.user
-    user_id = user_data.get("user_id")
-    return await LoanService.get_loans(
-        user_id=user_id,
-        page=page,
-        limit=limit,
-        sort_by=sortBy,
-        sort_order=sortOrder,
-        search=search,
-        filter_status=filterStatus,
-        borrower_id=borrowerId,
-        min_amount=minAmount,
-        max_amount=maxAmount
+    return await LoanController.get_all_loans(
+        request, page, limit, sortBy, sortOrder, search,
+        filterStatus, borrowerId, minAmount, maxAmount
     )
 
-@router.get("/borrower/{borrower_id}/loans",
-   response_model=BorrowerLoansResponse,
-   dependencies=[Depends(auth_middleware())]
+@router.get(
+    "/borrower/{borrower_id}/loans",
+    response_model=BorrowerLoansResponse,
+    dependencies=[Depends(auth_middleware())]
 )
-async def get_borrower_loans(
-    request: Request,
-    borrower_id: int = Path(..., gt=0, description="Borrower ID")
-):
-    user_data = request.state.user
-    user_id = user_data.get("user_id")
-    return await LoanService.get_borrower_loans(user_id=user_id, borrower_id=borrower_id)
+async def get_borrower_loans(request: Request, borrower_id: int = Path(..., gt=0)):
+    return await LoanController.get_borrower_loans(request, borrower_id)
 
-@router.patch("/update-loan/{loan_id}",
-   response_model=LoanResponse,
-   dependencies=[Depends(auth_middleware())]
+
+@router.patch(
+    "/update-loan/{loan_id}",
+    response_model=LoanResponse,
+    dependencies=[Depends(auth_middleware())]
 )
 async def update_loan(
     request: Request,
-    loan_id: int = Path(..., gt=0, description="Loan ID"),
+    loan_id: int = Path(..., gt=0),
     loan_data: LoanUpdate = None
 ):
-    user_data = request.state.user
-    user_id = user_data.get("user_id")
-    return await LoanService.update_loan(user_id=user_id, loan_id=loan_id, loan_data=loan_data)
+    return await LoanController.update_loan(request, loan_id, loan_data)
 
-@router.delete("/delete-loan/{loan_id}",
-   dependencies=[Depends(auth_middleware())]
+
+@router.delete(
+    "/delete-loan/{loan_id}",
+    dependencies=[Depends(auth_middleware())]
 )
-async def delete_loan(
-    request: Request,
-    loan_id: int = Path(..., gt=0, description="Loan ID")
-):
-    user_data = request.state.user
-    user_id = user_data.get("user_id")
-    return await LoanService.delete_loan(user_id=user_id, loan_id=loan_id)
+async def delete_loan(request: Request, loan_id: int = Path(..., gt=0)):
+    return await LoanController.delete_loan(request, loan_id)
