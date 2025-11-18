@@ -16,7 +16,7 @@ export function usePagination({
   // Reset to page 1 when dependencies change
   useEffect(() => {
     setCurrentPage(1);
-  }, [itemsPerPage, ...dependencies]);
+  }, [itemsPerPage, dependencies]);
 
   const resetToFirstPage = () => setCurrentPage(1);
 

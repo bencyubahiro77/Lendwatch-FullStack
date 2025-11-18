@@ -49,7 +49,7 @@ export interface UseFormValidationReturn<T> {
 }
 
 // useDataManagement hook types
-export interface UseDataManagementProps<T> {
+export interface UseDataManagementProps {
   fetchAction: any; // AsyncThunk type
   deleteAction?: any;
   updateAction?: any;

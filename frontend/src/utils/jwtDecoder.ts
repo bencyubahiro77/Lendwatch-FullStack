@@ -27,7 +27,7 @@ export function isTokenExpired(token: string): boolean {
 
     const expirationTime = decoded.exp * 1000;
     return Date.now() >= expirationTime;
-  } catch (error) {
+  } catch {
     return true;
   }
 }

@@ -12,7 +12,7 @@ export function useDataManagement<T extends { id: string }>({
   invalidateCache,
   lastFetched,
   entityName,
-}: UseDataManagementProps<T>): UseDataManagementReturn<T> {
+}: UseDataManagementProps): UseDataManagementReturn<T> {
   const dispatch = useAppDispatch();
   const { toast } = useToast();
   const [formOpen, setFormOpen] = useState(false);

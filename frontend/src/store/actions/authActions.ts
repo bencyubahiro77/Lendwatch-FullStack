@@ -94,7 +94,7 @@ export const checkAuth = createAsyncThunk(
       
       const user: User = JSON.parse(userStr);
       return { user, access_token: token };
-    } catch (error: any) {
+    } catch {
       // Clear localStorage on any error
       localStorage.removeItem('access_token');
       localStorage.removeItem('user');
