@@ -2,6 +2,7 @@ import { createAsyncThunk } from '@reduxjs/toolkit';
 import axiosInstance from '@/config/axios';
 import { API_ENDPOINTS } from '@/config/api';
 import type { Loan, PaginationParams } from '@/types';
+import { dashboardSummary } from '@/store/actions/dashboardAction';
 
 // Fetch loans
 export const fetchLoans = createAsyncThunk(
@@ -22,9 +23,10 @@ export const fetchLoans = createAsyncThunk(
 // Create loan
 export const createLoan = createAsyncThunk(
   'loans/createLoan',
-  async (loanData: Partial<Loan>, { rejectWithValue }) => {
+  async (loanData: Partial<Loan>, { rejectWithValue, dispatch }) => {
     try {
       const response = await axiosInstance.post(API_ENDPOINTS.CREATE_LOAN, loanData);
+      dispatch(dashboardSummary());
       return response.data;
     } catch (error: any) {
       return rejectWithValue(error.response?.data?.detail || 'Failed to create loan');
@@ -35,9 +37,10 @@ export const createLoan = createAsyncThunk(
 // Update loan
 export const updateLoan = createAsyncThunk(
   'loans/updateLoan',
-  async ({ id, loanData }: { id: string; loanData: Partial<Loan> }, { rejectWithValue }) => {
+  async ({ id, loanData }: { id: string; loanData: Partial<Loan> }, { rejectWithValue, dispatch }) => {
     try {
       const response = await axiosInstance.patch(API_ENDPOINTS.UPDATE_LOAN(id), loanData);
+      dispatch(dashboardSummary());
       return response.data;
     } catch (error: any) {
       return rejectWithValue(error.response?.data?.detail || 'Failed to update loan');
@@ -48,9 +51,10 @@ export const updateLoan = createAsyncThunk(
 // Delete loan
 export const deleteLoan = createAsyncThunk(
   'loans/deleteLoan',
-  async (id: string, { rejectWithValue }) => {
+  async (id: string, { rejectWithValue, dispatch }) => {
     try {
       await axiosInstance.delete(API_ENDPOINTS.DELETE_LOAN(id));
+      dispatch(dashboardSummary());
       return id;
     } catch (error: any) {
       return rejectWithValue(error.response?.data?.detail || 'Failed to delete loan');

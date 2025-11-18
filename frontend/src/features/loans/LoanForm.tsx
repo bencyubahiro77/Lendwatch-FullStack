@@ -51,7 +51,7 @@ export function LoanForm({
     if (open) {
       if (loan) {
         setFormData({
-          borrower_id: loan.borrower_id || (loan.borrower as any)?.id || '',
+          borrower_id: String(loan.borrower_id || (loan.borrower as any)?.id || ''),
           amount: loan.amount?.toString() || '',
           due_date: loan.due_date || '',
           status: (loan.status || 'pending') as LoanStatus,
@@ -80,8 +80,8 @@ export function LoanForm({
   };
 
   const borrowerOptions = borrowers.map((b) => ({
-    value: b.id,
-    label: b.name,
+    value: String(b.id),
+    label: b.name.charAt(0).toUpperCase() + b.name.slice(1),
   }));
 
   return (

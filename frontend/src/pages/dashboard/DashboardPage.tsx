@@ -9,8 +9,10 @@ export default function DashboardPage() {
     const { summary, loading, error } = useAppSelector((state) => state.dashboard);
 
     useEffect(() => {
-        dispatch(dashboardSummary());
-    }, [dispatch]);
+        if(!summary){
+            dispatch(dashboardSummary());
+        }
+    }, [dispatch, summary]);
 
     const stats = [
         {
