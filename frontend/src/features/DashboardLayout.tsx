@@ -4,7 +4,7 @@ import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { logout } from '@/store/slices/authSlice';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
-import { Wallet, Users, CreditCard, LogOut, Menu, X, LayoutDashboard, Layers, ChevronLeft, ChevronRight,User } from 'lucide-react';
+import { Wallet, Users, CreditCard, LogOut, Menu, X, LayoutDashboard, Layers, ChevronLeft, ChevronRight,User,MessageCircle,Settings } from 'lucide-react';
 import DarkMode from '@/utils/darkmode';
 
 export default function DashboardLayout() {
@@ -25,6 +25,8 @@ export default function DashboardLayout() {
     ...(user?.is_admin ? [{ icon: Users, label: 'Users', path: '/dashboard/users' }] : []),
     { icon: CreditCard, label: 'Borrowers', path: '/dashboard/borrowers' },
     { icon: Wallet, label: 'Loans', path: '/dashboard/loans' },
+    { icon: MessageCircle, label: 'Chat', path: '/dashboard/chat' },
+    { icon: Settings, label: 'Settings', path: '/dashboard/settings' },
   ];
 
   const getInitials = (name: string) => {

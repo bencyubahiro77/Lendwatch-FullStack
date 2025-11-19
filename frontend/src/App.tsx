@@ -13,6 +13,8 @@ const BorrowersPage = lazy(() => import('./pages/dashboard/BorrowersPage'));
 const LoansPage = lazy(() => import('./pages/dashboard/LoansPage'));
 const UsersPage = lazy(() => import('./pages/dashboard/UsersPage'));
 const DashboardPage = lazy(() => import('./pages/dashboard/DashboardPage'));
+const ChatPage = lazy(() => import('./pages/dashboard/ChatPage'));
+const SettingsPage = lazy(() => import('./pages/dashboard/SettingPage'));
 
 // Loading component
 const LoadingSpinner = () => (
@@ -52,6 +54,8 @@ function App() {
                 </ProtectedRoute>
               }
             />
+            <Route path="chat" element={<ChatPage />} />
+            <Route path="settings" element={<SettingsPage />} />
           </Route>
 
           {/* Catch all */}
