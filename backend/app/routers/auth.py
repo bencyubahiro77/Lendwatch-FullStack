@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Request
+from fastapi import APIRouter, Request, Depends
 from app.schemas.user import (
     UserLogin,
     LoginResponse,
@@ -8,6 +8,9 @@ from app.schemas.user import (
     ResetTokenResponse,
 )
 from app.controllers.auth import AuthController
+from app.db.models.user import User
+from app.schemas.user import UserRead
+from app.utils.auth import get_current_user
 
 router = APIRouter()
 
@@ -21,6 +24,10 @@ async def request_login_otp(user: UserLogin, request: Request):
 @router.post("/login", response_model=LoginResponse)
 async def login(data: OTPVerify, request: Request):
     return await AuthController.login(data, request)
+
+@router.get("/me", response_model=UserRead)
+async def get_me(current_user: User = Depends(get_current_user)):
+    return UserRead.model_validate(current_user)    
 
 # ============= Password Reset routes =============
 

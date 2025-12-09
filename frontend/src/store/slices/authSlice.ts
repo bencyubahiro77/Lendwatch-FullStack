@@ -1,30 +1,13 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
 import type { User, AuthState } from '@/types';
-import { requestLoginOTP, login, register, logout, checkAuth } from '@/store/actions/authActions';
+import { requestLoginOTP, login, register, logout, checkAuth, fetchCurrentUser } from '@/store/actions/authActions';
 
-// Initialize state from localStorage if available
+// Initialize state
 const getInitialState = (): AuthState => {
-  try {
-    const userStr = localStorage.getItem('user');
-    const isAuthenticated = localStorage.getItem('isAuthenticated') === 'true';
-    
-    if (userStr && isAuthenticated) {
-      const user: User = JSON.parse(userStr);
-      return {
-        user,
-        isAuthenticated,
-        isLoading: false,
-        error: null,
-      };
-    }
-  } catch (error) {
-    console.error('Failed to restore auth state from localStorage:', error);
-  }
-  
   return {
     user: null,
     isAuthenticated: false,
-    isLoading: false,
+    isLoading: false, 
     error: null,
   };
 };
@@ -32,7 +15,7 @@ const getInitialState = (): AuthState => {
 const initialState: AuthState = getInitialState();
 
 // Export actions for use in components
-export { requestLoginOTP, login, register, logout, checkAuth };
+export { requestLoginOTP, login, register, logout, checkAuth, fetchCurrentUser };
 
 const authSlice = createSlice({
   name: 'auth',
@@ -44,9 +27,6 @@ const authSlice = createSlice({
     setUser: (state, action: PayloadAction<User>) => {
       state.user = action.payload;
       state.isAuthenticated = true;
-      // Persist to localStorage
-      localStorage.setItem('user', JSON.stringify(action.payload));
-      localStorage.setItem('isAuthenticated', 'true');
     },
   },
   extraReducers: (builder) => {
