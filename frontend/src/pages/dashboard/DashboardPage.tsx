@@ -1,18 +1,26 @@
 import { useEffect } from 'react';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { dashboardSummary } from '@/store/actions/dashboardAction';
-import { Users, CreditCard, DollarSign, AlertCircle } from 'lucide-react';
+import { Users, CreditCard, DollarSign, AlertCircle, TrendingUp, Calendar } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import {
+    BarChart,
+    Bar,
+    XAxis,
+    YAxis,
+    Tooltip,
+    ResponsiveContainer,
+    CartesianGrid
+} from 'recharts';
 
 export default function DashboardPage() {
     const dispatch = useAppDispatch();
     const { summary, loading, error } = useAppSelector((state) => state.dashboard);
 
     useEffect(() => {
-        if(!summary){
-            dispatch(dashboardSummary());
-        }
-    }, [dispatch, summary]);
+        dispatch(dashboardSummary());
+    }, [dispatch]);
 
     const stats = [
         {
@@ -56,36 +64,174 @@ export default function DashboardPage() {
         );
     }
 
+    if (loading && !summary) {
+        return (
+            <div className="space-y-8">
+                <div className="flex items-center justify-between">
+                    <Skeleton className="h-10 w-48" />
+                </div>
+                <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+                    {[1, 2, 3, 4].map((i) => (
+                        <Skeleton key={i} className="h-32 rounded-xl" />
+                    ))}
+                </div>
+                <div className="grid gap-6 lg:grid-cols-3">
+                    <Skeleton className="lg:col-span-2 h-[400px] rounded-xl" />
+                    <Skeleton className="h-[400px] rounded-xl" />
+                </div>
+            </div>
+        );
+    }
+
     return (
         <div className="space-y-8">
             <h2 className="text-3xl font-bold tracking-tight">Dashboard</h2>
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
                 {stats.map((stat, index) => (
-                    <div
-                        key={index}
-                        className="group relative bg-card border rounded-xl p-6 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 overflow-hidden"
-                    >
-                        {loading ? (
-                            <div className="flex flex-col items-center justify-center space-y-4">
-                                <Skeleton className="h-10 w-10 rounded-lg" />
-                                <Skeleton className="h-4 w-24 rounded" /> 
-                                <Skeleton className="h-8 w-32 rounded" /> 
-                            </div>
-                        ) : (
-                            <div className="relative space-y-4">
-                                <div className="flex items-center gap-3">
-                                    <div className={`${stat.bgColor} p-3 rounded-lg group-hover:scale-110 transition-transform duration-300 flex`}>
-                                        <stat.icon className={`w-5 h-5 ${stat.color}`} />
-                                    </div>
-                                    <p className="text-sm font-medium text-muted-foreground ">
+                    <Card key={index} className="hover:shadow-md transition-shadow">
+                        <CardContent className="p-6">
+                            <div className="flex items-center gap-4">
+                                <div className={`${stat.bgColor} p-3 rounded-lg`}>
+                                    <stat.icon className={`w-6 h-6 ${stat.color}`} />
+                                </div>
+                                <div>
+                                    <p className="text-sm font-medium text-muted-foreground">
                                         {stat.title}
                                     </p>
+                                    <h3 className="text-2xl font-bold tracking-tight mt-1">
+                                        {stat.value}
+                                    </h3>
                                 </div>
-                                <p className="text-3xl font-bold tracking-tight space-y-2 pl-3">{stat.value}</p>
                             </div>
-                        )}
-                    </div>
+                        </CardContent>
+                    </Card>
                 ))}
+            </div>
+
+            <div className="grid gap-6 lg:grid-cols-3">
+                <Card className="lg:col-span-2">
+                    <CardHeader>
+                        <CardTitle className="flex items-center gap-2">
+                            <TrendingUp className="h-5 w-5" />
+                            Loan Activity
+                        </CardTitle>
+                        <CardDescription>
+                            Loan amounts issued over the last 30 days
+                        </CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                        <div className="h-[350px] w-full mt-4">
+                            {summary?.recent_activity && summary.recent_activity.some(d => d.amount > 0) ? (
+                                <ResponsiveContainer width="100%" height="100%">
+                                    <BarChart data={summary.recent_activity}>
+                                        <CartesianGrid strokeDasharray="3 3" opacity={0.3} />
+                                        <XAxis
+                                            dataKey="date"
+                                            tickFormatter={(value) => new Date(value).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}
+                                            fontSize={12}
+                                            tickLine={false}
+                                            axisLine={false}
+                                        />
+                                        <YAxis
+                                            fontSize={12}
+                                            tickLine={false}
+                                            axisLine={false}
+                                            tickFormatter={(value) => `$${value}`}
+                                        />
+                                        <Tooltip
+                                            formatter={(value: number) => [`$${value.toLocaleString()}`, 'Amount']}
+                                            labelFormatter={(label) => new Date(label).toLocaleDateString(undefined, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}
+                                            cursor={{ fill: 'transparent' }}
+                                        />
+                                        <Bar
+                                            dataKey="amount"
+                                            fill="hsl(var(--primary))"
+                                            radius={[4, 4, 0, 0]}
+                                        />
+                                    </BarChart>
+                                </ResponsiveContainer>
+                            ) : (
+                                <div className="h-full flex flex-col items-center justify-center text-muted-foreground space-y-2">
+                                    <TrendingUp className="h-10 w-10 opacity-20" />
+                                    <p>No loan activity in the last 30 days</p>
+                                </div>
+                            )}
+                        </div>
+                    </CardContent>
+                </Card>
+
+                <div className="space-y-6">
+                    <Card>
+                        <CardHeader>
+                            <CardTitle className="text-lg">Top Borrowers</CardTitle>
+                            <CardDescription>Most active borrowers by loan count</CardDescription>
+                        </CardHeader>
+                        <CardContent>
+                            <div className="space-y-4">
+                                {summary?.top_borrowers && summary.top_borrowers.length > 0 ? (
+                                    summary.top_borrowers.map((borrower, index) => (
+                                        <div key={index} className="flex items-center justify-between">
+                                            <div className="flex items-center gap-3">
+                                                <div className="bg-primary/10 w-8 h-8 rounded-full flex items-center justify-center text-primary font-bold text-xs">
+                                                    {index + 1}
+                                                </div>
+                                                <span className="font-medium text-sm">{borrower.name}</span>
+                                            </div>
+                                            <span className="text-sm text-muted-foreground font-medium">
+                                                {borrower.value} loans
+                                            </span>
+                                        </div>
+                                    ))
+                                ) : (
+                                    <div className="text-center py-8 text-muted-foreground text-sm">
+                                        No borrowers found
+                                    </div>
+                                )}
+                            </div>
+                        </CardContent>
+                    </Card>
+
+                    <Card>
+                        <CardHeader>
+                            <CardTitle className="text-lg flex items-center gap-2">
+                                <Calendar className="h-4 w-4" />
+                                Upcoming Loans
+                            </CardTitle>
+                            <CardDescription>Next due payments</CardDescription>
+                        </CardHeader>
+                        <CardContent>
+                            <div className="space-y-4">
+                                {summary?.upcoming_loans && summary.upcoming_loans.length > 0 ? (
+                                    summary.upcoming_loans.map((loan, index) => (
+                                        <div key={index} className="flex items-center justify-between border-b last:border-0 pb-3 last:pb-0">
+                                            <div>
+                                                <p className="font-medium text-sm">{loan.borrower}</p>
+                                                <p className="text-xs text-muted-foreground">
+                                                    Due {new Date(loan.due_date).toLocaleDateString()}
+                                                </p>
+                                            </div>
+                                            <div className="text-right">
+                                                <p className="font-bold text-sm">
+                                                    ${loan.amount.toLocaleString()}
+                                                </p>
+                                                <span className={`text-[10px] px-2 py-0.5 rounded-full inline-block mt-1 ${loan.status === 'overdue'
+                                                        ? 'bg-red-100 text-red-700 dark:bg-red-900/30'
+                                                        : 'bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30'
+                                                    }`}>
+                                                    {loan.status.toUpperCase()}
+                                                </span>
+                                            </div>
+                                        </div>
+                                    ))
+                                ) : (
+                                    <div className="text-center py-8 text-muted-foreground text-sm">
+                                        No upcoming loans
+                                    </div>
+                                )}
+                            </div>
+                        </CardContent>
+                    </Card>
+                </div>
             </div>
         </div>
     );
