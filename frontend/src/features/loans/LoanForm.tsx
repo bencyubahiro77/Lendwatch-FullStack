@@ -84,6 +84,15 @@ export function LoanForm({
     label: b.name.charAt(0).toUpperCase() + b.name.slice(1),
   }));
 
+  const currentStatus = loan?.status || 'pending';
+  const statusOptions = [{ value: 'paid', label: 'Paid' }];
+  if (currentStatus !== 'paid') {
+    statusOptions.unshift({
+      value: currentStatus,
+      label: currentStatus.charAt(0).toUpperCase() + currentStatus.slice(1),
+    });
+  }
+
   return (
     <GenericFormDialog
       open={open}
@@ -134,11 +143,7 @@ export function LoanForm({
           type="select"
           value={formData.status}
           onChange={(value) => updateField('status', value as LoanStatus)}
-          selectOptions={[
-            { value: 'pending', label: 'Pending' },
-            { value: 'paid', label: 'Paid' },
-            { value: 'overdue', label: 'Overdue' },
-          ]}
+          selectOptions={statusOptions}
         />
       )}
     </GenericFormDialog>

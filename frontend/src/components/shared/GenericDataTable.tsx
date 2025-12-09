@@ -25,12 +25,12 @@ export function GenericDataTable<T>({
   getItemId,
   showActions = true,
   customActions,
+  disableRowActions,
 }: GenericDataTableProps<T>) {
   const SortIcon = ({ field }: { field: string }) => (
     <ArrowUpDown
-      className={`ml-2 h-4 w-4 inline-block ${
-        sortField === field ? 'text-primary' : 'text-muted-foreground opacity-50'
-      }`}
+      className={`ml-2 h-4 w-4 inline-block ${sortField === field ? 'text-primary' : 'text-muted-foreground opacity-50'
+        }`}
     />
   );
 
@@ -57,7 +57,7 @@ export function GenericDataTable<T>({
             </TableHead>
           ))}
           {showActions && (
-            <TableHead className="text-right text-muted-foreground font-medium">
+            <TableHead className="text-right text-muted-foreground text-sm">
               Actions
             </TableHead>
           )}
@@ -83,49 +83,51 @@ export function GenericDataTable<T>({
           data.map((item) => {
             const itemId = getItemId(item);
             return (
-              <TableRow 
-                key={itemId} 
+              <TableRow
+                key={itemId}
                 className="border-b border-border hover:bg-secondary/50 transition-colors"
               >
                 {columns.map((column) => (
-                  <TableCell 
+                  <TableCell
                     key={`${itemId}-${column.key}`}
                     className={column.className || 'text-foreground'}
                   >
-                    {column.render 
-                      ? column.render(item) 
+                    {column.render
+                      ? column.render(item)
                       : String((item as any)[column.key] || 'N/A')}
                   </TableCell>
                 ))}
                 {showActions && (
                   <TableCell className="text-right">
-                    {customActions ? (
-                      customActions(item)
-                    ) : (
-                      <div className="flex justify-end gap-1">
-                        {onEdit && (
-                          <Button
-                            variant="ghost"
-                            size="sm"
-                            onClick={() => onEdit(item)}
-                            className="h-8 w-8 p-0 hover:bg-primary/10 hover:text-primary"
-                            title="Edit"
-                          >
-                            <Edit className="h-4 w-4" />
-                          </Button>
-                        )}
-                        {onDelete && (
-                          <Button
-                            variant="ghost"
-                            size="sm"
-                            onClick={() => onDelete(itemId)}
-                            className="h-8 w-8 p-0 hover:bg-destructive/10 hover:text-destructive"
-                            title="Delete"
-                          >
-                            <Trash2 className="h-4 w-4" />
-                          </Button>
-                        )}
-                      </div>
+                    {disableRowActions?.(item) ? null : (
+                      customActions ? (
+                        customActions(item)
+                      ) : (
+                        <div className="flex justify-end gap-1">
+                          {onEdit && (
+                            <Button
+                              variant="ghost"
+                              size="sm"
+                              onClick={() => onEdit(item)}
+                              className="h-8 w-8 p-0 hover:bg-primary/10 hover:text-primary"
+                              title="Edit"
+                            >
+                              <Edit className="h-4 w-4" />
+                            </Button>
+                          )}
+                          {onDelete && (
+                            <Button
+                              variant="ghost"
+                              size="sm"
+                              onClick={() => onDelete(itemId)}
+                              className="h-8 w-8 p-0 hover:bg-destructive/10 hover:text-destructive"
+                              title="Delete"
+                            >
+                              <Trash2 className="h-4 w-4" />
+                            </Button>
+                          )}
+                        </div>
+                      )
                     )}
                   </TableCell>
                 )}
