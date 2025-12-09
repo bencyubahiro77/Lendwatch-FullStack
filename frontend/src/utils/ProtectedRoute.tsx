@@ -11,17 +11,9 @@ export default function ProtectedRoute({ children, requireAdmin = false }: Prote
     return <Navigate to="/login" replace />;
   }
 
-  // Check role from localStorage for role-based access control
+  // Check role-based access control
   if (requireAdmin) {
-    const storedUser = localStorage.getItem('user');
-    if (storedUser) {
-      const userData = JSON.parse(storedUser);
-      // Check if user has Admin role
-      if (userData.role !== 'Admin') {
-        return <Navigate to="/dashboard" replace />;
-      }
-    } else if (!user?.is_admin) {
-      // Fallback to Redux state if localStorage is not available
+    if (!user || user.role !== 'Admin') {
       return <Navigate to="/dashboard" replace />;
     }
   }

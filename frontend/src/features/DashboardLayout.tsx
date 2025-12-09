@@ -4,7 +4,7 @@ import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { logout } from '@/store/slices/authSlice';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
-import { Wallet, Users, CreditCard, LogOut, Menu, X, LayoutDashboard, Layers, ChevronLeft, ChevronRight,User,MessageCircle,Settings } from 'lucide-react';
+import { Wallet, Users, CreditCard, LogOut, Menu, X, LayoutDashboard, Layers, ChevronLeft, ChevronRight, User, MessageCircle, Settings } from 'lucide-react';
 import DarkMode from '@/utils/darkmode';
 
 export default function DashboardLayout() {
@@ -22,7 +22,7 @@ export default function DashboardLayout() {
 
   const navItems = [
     { icon: LayoutDashboard, label: 'Dashboard', path: '/dashboard' },
-    ...(user?.is_admin ? [{ icon: Users, label: 'Users', path: '/dashboard/users' }] : []),
+    ...(user?.role === 'Admin' ? [{ icon: Users, label: 'Users', path: '/dashboard/users' }] : []),
     { icon: CreditCard, label: 'Borrowers', path: '/dashboard/borrowers' },
     { icon: Wallet, label: 'Loans', path: '/dashboard/loans' },
     { icon: MessageCircle, label: 'Chat', path: '/dashboard/chat' },
@@ -49,7 +49,7 @@ export default function DashboardLayout() {
 
       <aside
         className={`fixed top-0 left-0 z-50 h-full bg-white dark:bg-[#0a1628] border-r border-border transform transition-all duration-300 ease-in-out lg:translate-x-0 ${sidebarOpen ? 'translate-x-0' : '-translate-x-full'
-        } ${collapsed ? 'lg:w-20' : 'lg:w-64'} w-64`}
+          } ${collapsed ? 'lg:w-20' : 'lg:w-64'} w-64`}
       >
         <div className="flex flex-col h-full">
           <div className="flex items-center justify-between p-4 border-b border-border">
@@ -105,52 +105,52 @@ export default function DashboardLayout() {
             })}
           </nav>
 
-          <div className="p-3 border-t border-border">            
+          <div className="p-3 border-t border-border">
             {!collapsed ? (
-            <>
-              <div className="flex items-center space-x-2.5 mb-2.5">
-                <Avatar>
-                  <AvatarFallback className="bg-primary text-white">
+              <>
+                <div className="flex items-center space-x-2.5 mb-2.5">
+                  <Avatar>
+                    <AvatarFallback className="bg-primary text-white">
+                      {user?.full_name ? getInitials(user.full_name) : <User />}
+                    </AvatarFallback>
+                  </Avatar>
+                  <div className="flex-1 min-w-0">
+                    <p className="text-sm font-medium text-foreground truncate">
+                      {user?.full_name || 'User'}
+                    </p>
+                    <p className="text-xs text-muted-foreground truncate">{user?.email}</p>
+                  </div>
+                </div>
+                <div className="space-y-1">
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    className="w-full justify-start text-muted-foreground hover:text-foreground hover:bg-secondary text-sm"
+                    onClick={handleLogout}
+                  >
+                    <LogOut className="h-4 w-4 mr-2" />
+                    Logout
+                  </Button>
+                </div>
+              </>
+            ) : (
+              <div className="flex flex-col items-center space-y-2">
+                <Avatar className="h-8 w-8">
+                  <AvatarFallback className="bg-primary text-white text-xs">
                     {user?.full_name ? getInitials(user.full_name) : <User />}
                   </AvatarFallback>
                 </Avatar>
-                <div className="flex-1 min-w-0">
-                  <p className="text-sm font-medium text-foreground truncate">
-                    {user?.full_name || 'User'}
-                  </p>
-                  <p className="text-xs text-muted-foreground truncate">{user?.email}</p>
-                </div>
-              </div>
-              <div className="space-y-1">
                 <Button
                   variant="ghost"
                   size="sm"
-                  className="w-full justify-start text-muted-foreground hover:text-foreground hover:bg-secondary text-sm"
+                  className="w-full flex justify-center text-muted-foreground hover:text-foreground hover:bg-secondary p-2"
                   onClick={handleLogout}
+                  title="Logout"
                 >
-                  <LogOut className="h-4 w-4 mr-2" />
-                  Logout
+                  <LogOut className="h-4 w-4" />
                 </Button>
               </div>
-            </>
-          ) : (
-            <div className="flex flex-col items-center space-y-2">
-              <Avatar className="h-8 w-8">
-                <AvatarFallback className="bg-primary text-white text-xs">
-                  {user?.full_name ? getInitials(user.full_name) : <User />}
-                </AvatarFallback>
-              </Avatar>
-              <Button
-                variant="ghost"
-                size="sm"
-                className="w-full flex justify-center text-muted-foreground hover:text-foreground hover:bg-secondary p-2"
-                onClick={handleLogout}
-                title="Logout"
-              >
-                <LogOut className="h-4 w-4" />
-              </Button>
-            </div>
-          )}
+            )}
           </div>
         </div>
       </aside>

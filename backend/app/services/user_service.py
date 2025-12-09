@@ -6,6 +6,9 @@ from app.utils.validator import validate_password
 from typing import Dict, Any
 from app.schemas.user import UserUpdate, UserResponse, UserRead
 from tortoise.expressions import Q
+import asyncio
+from app.utils.email_sender import send_welcome_email
+from fastapi.responses import JSONResponse
 
 
 class UserService:
@@ -34,7 +37,15 @@ class UserService:
             password=hashed,
             role=role
         )
-        return UserRead.model_validate(user)
+
+        asyncio.create_task(send_welcome_email(email, full_name))
+        return JSONResponse(
+        status_code=status.HTTP_201_CREATED,
+        content={
+            "message": "User registered successfully",
+            "user": UserRead.model_validate(user).dict()
+        }
+    )
 
     @staticmethod
     async def get_all_users(
