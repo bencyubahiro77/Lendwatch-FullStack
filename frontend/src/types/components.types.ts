@@ -59,6 +59,7 @@ export interface GenericDataTableProps<T> {
   getItemId: (item: T) => string;
   showActions?: boolean;
   customActions?: (item: T) => ReactNode;
+  disableRowActions?: (item: T) => boolean;
 }
 
 // PageHeader types

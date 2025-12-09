@@ -176,6 +176,13 @@ class LoanService:
                 detail="Loan not found"
             )
         
+        # Check if loan is already paid
+        if loan.status == LoanStatus.PAID:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="Cannot update a loan that is already paid."
+            )
+        
         # If changing status to PENDING or OVERDUE, check active loans limit
         if loan_data.status and loan_data.status in ["pending", "overdue"]:
             if loan.status == LoanStatus.PAID: 
@@ -197,8 +204,17 @@ class LoanService:
         
         if loan_data.due_date is not None:
             loan.due_date = loan_data.due_date
-        
-        if loan_data.status is not None:
+            
+        if loan_data.status == LoanStatus.PAID:
+            loan.status = LoanStatus.PAID
+        elif loan_data.due_date is not None:
+            # AUTO-UPDATE STATUS BASED ON NEW DATE 
+            today = date.today()
+            if loan_data.due_date > today:
+                loan.status = LoanStatus.PENDING
+            elif loan_data.due_date <= today:
+                loan.status = LoanStatus.OVERDUE    
+        elif loan_data.status is not None:
             loan.status = loan_data.status
         
         await loan.save()

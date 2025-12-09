@@ -39,10 +39,10 @@ export function LoanTable({
         <span>
           {loan.due_date
             ? new Date(loan.due_date).toLocaleString('en-US', {
-                month: 'short',
-                day: 'numeric',
-                year: 'numeric',
-              })
+              month: 'short',
+              day: 'numeric',
+              year: 'numeric',
+            })
             : 'N/A'}
         </span>
       ),
@@ -75,6 +75,7 @@ export function LoanTable({
       sortOrder={sortOrder}
       emptyMessage="No loans found"
       getItemId={(loan) => loan.id}
+      disableRowActions={(loan) => loan.status === 'paid'}
     />
   );
 }

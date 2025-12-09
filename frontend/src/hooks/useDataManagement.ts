@@ -41,7 +41,7 @@ export function useDataManagement<T extends { id: string }>({
     } catch (error: any) {
       toast({
         title: "Error",
-        description: error.message || `Failed to refresh ${entityName}s`,
+        description: typeof error === 'string' ? error : (error.message || `Failed to refresh ${entityName}s`),
         variant: "destructive",
       });
     }
@@ -86,7 +86,7 @@ export function useDataManagement<T extends { id: string }>({
     } catch (error: any) {
       toast({
         title: "Error",
-        description: error.message || `Failed to delete ${entityName}`,
+        description: typeof error === 'string' ? error : (error.message || `Failed to delete ${entityName}`),
         variant: "destructive",
       });
     } finally {
@@ -105,41 +105,41 @@ export function useDataManagement<T extends { id: string }>({
           updatePayload = data;
         } else {
           // Need to wrap based on entity type
-          const dataKey = entityName === 'user' ? 'userData' 
+          const dataKey = entityName === 'user' ? 'userData'
             : entityName === 'borrower' ? 'borrowerData'
-            : entityName === 'loan' ? 'loanData'
-            : 'data';
+              : entityName === 'loan' ? 'loanData'
+                : 'data';
           updatePayload = { id: editingItem.id, [dataKey]: data };
         }
         await dispatch(updateAction(updatePayload)).unwrap();
-        
+
         // Close form first
         setFormOpen(false);
         setEditingItem(null);
-        
+
         // Then show success and refetch data
         toast({
           title: "Success",
           description: `${capitalizeFirst(entityName)} updated successfully`,
           variant: "success",
         });
-        
+
         // Refetch latest data
         await dispatch(fetchAction({})).unwrap();
       } else if (createAction) {
         await dispatch(createAction(data)).unwrap();
-        
+
         // Close form first
         setFormOpen(false);
         setEditingItem(null);
-        
+
         // Then show success and refetch data
         toast({
           title: "Success",
           description: `${capitalizeFirst(entityName)} created successfully`,
           variant: "success",
         });
-        
+
         // Refetch latest data
         await dispatch(fetchAction({})).unwrap();
       } else {
@@ -152,10 +152,9 @@ export function useDataManagement<T extends { id: string }>({
         setEditingItem(null);
       }
     } catch (error: any) {
-      console.error('Operation failed:', error);
       toast({
         title: "Error",
-        description: error.message || 'Operation failed',
+        description: typeof error === 'string' ? error : (error.message || 'Operation failed'),
         variant: "destructive",
       });
     } finally {
