@@ -36,12 +36,14 @@ export function FormField({
       </Label>
 
       {type === 'select' ? (
-        <Select 
-          value={String(value)} 
+        <Select
+          value={String(value)}
           onValueChange={onChange}
           disabled={disabled}
         >
-          <SelectTrigger className={`${hasError ? 'border-red-500' : ''} ${className}`}>
+          <SelectTrigger
+            className={`${hasError ? 'border-red-500' : ''} ${className}`}
+          >
             <SelectValue placeholder={selectPlaceholder} />
           </SelectTrigger>
           <SelectContent>
@@ -52,6 +54,21 @@ export function FormField({
             ))}
           </SelectContent>
         </Select>
+      ) : type === 'date' ? (
+        <div className="relative">
+          <Input
+            id={id}
+            type="date"
+            value={value}
+            onChange={(e) => onChange(e.target.value)}
+            placeholder={placeholder}
+            disabled={disabled}
+            className={`${hasError ? 'border-red-500' : ''} pr-10 ${className}`}
+            min={min}
+            max={max}
+            step={step}
+          />
+        </div>
       ) : (
         <Input
           id={id}
@@ -67,9 +84,7 @@ export function FormField({
         />
       )}
 
-      {error && (
-        <p className="text-sm text-red-500">{error}</p>
-      )}
+      {error && <p className="text-sm text-red-500">{error}</p>}
     </div>
   );
 }

@@ -114,7 +114,7 @@ export function LoanForm({
         onChange={(value) => updateField('amount', value)}
         error={errors.amount}
         placeholder="Enter loan amount"
-        step="0.01"
+        step="10"
         required
       />
       <FormField
@@ -125,6 +125,7 @@ export function LoanForm({
         onChange={(value) => updateField('due_date', value)}
         error={errors.due_date}
         required
+        min={new Date().toISOString().split("T")[0]}
       />
       {loan && (
         <FormField
