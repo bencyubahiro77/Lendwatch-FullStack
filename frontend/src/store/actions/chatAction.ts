@@ -22,6 +22,7 @@ export const sendChatMessage = createAsyncThunk<
                     'Content-Type': 'application/json',
                     ...(token && { 'Authorization': `Bearer ${token}` }),
                 },
+                credentials: 'include',
                 body: JSON.stringify({ user_message: message }),
             })
 
