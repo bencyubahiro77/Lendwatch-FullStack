@@ -31,6 +31,9 @@ export const API_ENDPOINTS = {
 
   // Dashboard
   GET_DASHBOARD_SUMMARY: '/dashboard/summary',
+
+  // Ai
+  CHAT: '/ai/chat',
   
   // System
   HEALTH: '/health',

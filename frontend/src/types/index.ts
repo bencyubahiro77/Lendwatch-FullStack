@@ -21,3 +21,6 @@ export * from './hooks.types';
 
 // Component types
 export * from './components.types';
+
+// Chat types
+export * from './chat.types';
