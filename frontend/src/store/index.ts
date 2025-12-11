@@ -4,6 +4,7 @@ import borrowersReducer from './slices/borrowersSlice';
 import loansReducer from './slices/loansSlice';
 import usersReducer from './slices/usersSlice';
 import dashboardReducer from './slices/dashboardSlice';
+import chatReducer from './slices/chatSlice';
 
 export const store = configureStore({
   reducer: {
@@ -12,6 +13,7 @@ export const store = configureStore({
     loans: loansReducer,
     users: usersReducer,
     dashboard: dashboardReducer,
+    chat: chatReducer,
   },
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware({
