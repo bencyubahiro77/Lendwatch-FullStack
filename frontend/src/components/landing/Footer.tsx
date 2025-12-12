@@ -1,4 +1,4 @@
-import { Wallet } from 'lucide-react';
+import { Layers } from 'lucide-react';
 
 const currentYear = new Date().getFullYear();
 
@@ -28,7 +28,7 @@ export function Footer() {
           <div className="space-y-4">
             <div className="flex items-center space-x-2">
               <div className="bg-primary/10 dark:bg-primary/20 p-2 rounded-xl">
-                <Wallet className="h-5 w-5 text-primary" />
+                <Layers className="h-5 w-5 text-primary" />
               </div>
               <span className="text-xl font-bold">Credora</span>
             </div>
