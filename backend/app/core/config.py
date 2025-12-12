@@ -52,6 +52,8 @@ class Settings(BaseSettings):
 
     # AI
     GEMINI_API_KEY: Optional[str] = None
+    API_BASE_URL: str
+
 
     class Config:
         env_file = ".env"
