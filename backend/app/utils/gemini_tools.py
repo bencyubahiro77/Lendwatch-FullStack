@@ -17,11 +17,12 @@ async def tool_get_borrowers(token: str):
             res.raise_for_status()
             data = res.json()
 
-            # Return the full response so AI can answer detailed questions
             return data
     except Exception as e:
         print(f"[ERROR] Failed to get borrowers: {e}")
-        raise
+        return {
+            "error": "Unable to fetch borrower data at the moment. Please try again."
+        }
 
 
 # Define the tool declaration for Gemini
@@ -52,7 +53,7 @@ async def tool_get_loans(token: str):
             return data
     except Exception as e:
         print(f"[ERROR] Failed to get loans: {e}")
-        raise
+        return {"error": "Unable to fetch loan data at the moment. Please try again."}
 
 
 # Define the loans tool declaration for Gemini
@@ -81,7 +82,7 @@ async def tool_get_users(token: str):
             return data
     except Exception as e:
         print(f"[ERROR] Failed to get users: {e}")
-        raise
+        return {"error": "Unable to fetch user data at the moment. Please try again."}
 
 
 # Define the users tool declaration for Gemini
