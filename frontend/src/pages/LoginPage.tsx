@@ -3,12 +3,13 @@ import { useNavigate } from 'react-router-dom';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { requestLoginOTP, login, clearError } from '@/store/slices/authSlice';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Wallet, ArrowLeft } from 'lucide-react';
+import { Layers, ArrowLeft } from 'lucide-react';
 import DarkMode from '@/utils/darkmode';
 import OTPInput from '@/components/shared/OTPInput';
+import { useFormValidation } from '@/hooks/useFormValidation';
+import { FormField } from '@/components/shared/FormField';
+import { PasswordInput } from '@/components/shared/PasswordInput';
 
 export default function LoginPage() {
   const navigate = useNavigate();
@@ -16,28 +17,59 @@ export default function LoginPage() {
   const { isLoading, error } = useAppSelector((state) => state.auth);
 
   const [step, setStep] = useState<'email' | 'otp'>('email');
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
   const [otp, setOtp] = useState('');
+
+  const { formData, errors, updateField, validate } = useFormValidation({
+    initialData: {
+      email: '',
+      password: '',
+    },
+    validationRules: [
+      {
+        field: 'email',
+        validate: (value) => {
+          if (!value?.trim()) return 'Email is required';
+          const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+          if (!emailRegex.test(value)) return 'Please enter a valid email address';
+          return undefined;
+        },
+      },
+      {
+        field: 'password',
+        validate: (value) => {
+          if (!value) return 'Password is required';
+          return undefined;
+        },
+      },
+    ],
+  });
 
   const handleRequestOTP = async (e: React.FormEvent) => {
     e.preventDefault();
-    const result = await dispatch(requestLoginOTP({ email, password }));
-    if (requestLoginOTP.fulfilled.match(result)) {
-      setStep('otp');
+    if (validate()) {
+      const result = await dispatch(requestLoginOTP({
+        email: formData.email,
+        password: formData.password
+      }));
+      if (requestLoginOTP.fulfilled.match(result)) {
+        setStep('otp');
+      }
     }
   };
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
-    const result = await dispatch(login({ email, otp }));
+    if (!otp || otp.length < 6) {
+      return;
+    }
+    const result = await dispatch(login({ email: formData.email, otp }));
     if (login.fulfilled.match(result)) {
       navigate('/dashboard');
     }
   };
 
   return (
-    <div className='min-h-screen container from-blue-50 to-white p-4 flex flex-col'>
+    <div className='min-h-screen from-blue-50 to-white p-4 flex flex-col'>
       <div className='flex justify-between mb-4'>
         <Button variant="outline" onClick={() => navigate('/')}>
           <ArrowLeft className="mr-2 h-4 w-4" />
@@ -49,7 +81,7 @@ export default function LoginPage() {
         <div className="w-full max-w-md">
           <div className="text-center mb-8">
             <div className="flex items-center justify-center space-x-2 mb-4">
-              <Wallet className="h-10 w-10 text-primary" />
+              <Layers className="h-10 w-10 text-primary" />
               <span className="text-3xl font-bold text-primary">Credora</span>
             </div>
           </div>
@@ -60,42 +92,42 @@ export default function LoginPage() {
               <CardDescription>
                 {step === 'email'
                   ? 'Enter your credentials to receive a one-time password'
-                  : `We sent a code to ${email}`}
+                  : `We sent a code to ${formData.email}`}
               </CardDescription>
             </CardHeader>
             <CardContent>
               {error && (
-                <div className="bg-red-50 text-red-600 p-3 rounded-md mb-4 text-sm">
+                <div className="bg-red-50 dark:bg-red-950/20 border border-red-200 dark:border-red-800 text-red-600 dark:text-red-400 p-3 rounded-md mb-4 text-sm">
                   {error}
                 </div>
               )}
 
               {step === 'email' ? (
                 <form onSubmit={handleRequestOTP} className="space-y-4">
-                  <div className="space-y-2">
-                    <Label htmlFor="email">Email</Label>
-                    <Input
-                      id="email"
-                      type="email"
-                      placeholder="Enter Your Email"
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      required
-                      disabled={isLoading}
-                    />
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="password">Password</Label>
-                    <Input
-                      id="password"
-                      type="password"
-                      placeholder="Enter Your Password"
-                      value={password}
-                      onChange={(e) => setPassword(e.target.value)}
-                      required
-                      disabled={isLoading}
-                    />
-                  </div>
+                  <FormField
+                    id="email"
+                    label="Email"
+                    type="email"
+                    value={formData.email}
+                    onChange={(value) => updateField('email', value)}
+                    error={errors.email}
+                    placeholder="Enter your email"
+                    required
+                    disabled={isLoading}
+                  />
+
+                  <PasswordInput
+                    id="password"
+                    label="Password"
+                    value={formData.password}
+                    onChange={(value) => updateField('password', value)}
+                    error={errors.password}
+                    placeholder="Enter your password"
+                    required
+                    disabled={isLoading}
+                    showStrength={false}
+                  />
+
                   <CardDescription className='font-medium cursor-pointer text-primary hover:underline'>
                     Forgot Password?
                   </CardDescription>
@@ -106,10 +138,9 @@ export default function LoginPage() {
               ) : (
                 <form onSubmit={handleLogin} className="space-y-4">
                   <div className="space-y-2">
-                    <Label htmlFor="otp">One-Time Password</Label>
                     <OTPInput value={otp} onChange={setOtp} />
                   </div>
-                  <Button type="submit" className="w-full" disabled={isLoading}>
+                  <Button type="submit" className="w-full" disabled={isLoading || otp.length < 6}>
                     {isLoading ? 'Verifying...' : 'Sign In'}
                   </Button>
                   <Button
@@ -119,7 +150,6 @@ export default function LoginPage() {
                     onClick={() => {
                       setStep('email');
                       setOtp('');
-                      setPassword('');
                       dispatch(clearError());
                     }}
                   >
@@ -129,8 +159,8 @@ export default function LoginPage() {
                 </form>
               )}
 
-              <div className="mt-6 text-sm">
-                <span className="text-gray-600">Don't have an account? </span>
+              <div className="mt-6 text-sm text-center">
+                <span className="text-muted-foreground">Don't have an account? </span>
                 <button
                   onClick={() => navigate('/signup')}
                   className="text-primary font-medium hover:underline"

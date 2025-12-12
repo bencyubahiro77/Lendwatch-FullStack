@@ -3,46 +3,72 @@ import { useNavigate } from 'react-router-dom';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { register } from '@/store/slices/authSlice';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Wallet, CheckCircle, ArrowLeft } from 'lucide-react';
+import { Layers, CheckCircle, ArrowLeft } from 'lucide-react';
 import DarkMode from '@/utils/darkmode';
+import { useFormValidation } from '@/hooks/useFormValidation';
+import { FormField } from '@/components/shared/FormField';
+import { PasswordInput } from '@/components/shared/PasswordInput';
+import { getPasswordError } from '@/utils/passwordValidation';
+
 
 export default function SignupPage() {
   const navigate = useNavigate();
   const dispatch = useAppDispatch();
   const { isLoading, error } = useAppSelector((state) => state.auth);
-
-  const [formData, setFormData] = useState({
-    email: '',
-    password: '',
-    full_name: '',
-    phone_number: '',
-  });
   const [success, setSuccess] = useState(false);
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
-  };
+  const { formData, errors, updateField, validate } = useFormValidation({
+    initialData: {
+      email: '',
+      password: '',
+      full_name: '',
+      phone_number: '',
+    },
+    validationRules: [
+      {
+        field: 'full_name',
+        validate: (value) => {
+          if (!value?.trim()) return 'Full name is required';
+          if (value.trim().length < 2) return 'Name must be at least 2 characters';
+          return undefined;
+        },
+      },
+      {
+        field: 'email',
+        validate: (value) => {
+          if (!value?.trim()) return 'Email is required';
+          const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+          if (!emailRegex.test(value)) return 'Please enter a valid email address';
+          return undefined;
+        },
+      },
+      {
+        field: 'password',
+        validate: (value) => getPasswordError(value),
+      },
+    ],
+  });
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const result = await dispatch(register(formData));
-    if (register.fulfilled.match(result)) {
-      setSuccess(true);
-      navigate('/login');
+    if (validate()) {
+      const result = await dispatch(register(formData));
+      if (register.fulfilled.match(result)) {
+        setSuccess(true);
+        setTimeout(() => navigate('/login'), 1500);
+      }
     }
   };
 
   if (success) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-blue-50 to-white flex items-center justify-center p-4">
+      <div className="min-h-screen bg-gradient-to-br from-blue-50 to-white dark:from-background dark:to-background flex items-center justify-center p-4">
         <Card className="w-full max-w-md">
           <CardContent className="pt-6 text-center">
             <CheckCircle className="h-16 w-16 text-green-500 mx-auto mb-4" />
-            <h2 className="text-2xl font-bold text-gray-900 mb-2">Account Created!</h2>
-            <p className="text-gray-600">Redirecting to login page...</p>
+            <h2 className="text-2xl font-bold text-foreground mb-2">Account Created!</h2>
+            <p className="text-muted-foreground">Redirecting to login page...</p>
           </CardContent>
         </Card>
       </div>
@@ -50,7 +76,7 @@ export default function SignupPage() {
   }
 
   return (
-    <div className='min-h-screen container from-blue-50 to-white p-4 flex flex-col'>
+    <div className='min-h-screen from-blue-50 to-white p-4 flex flex-col'>
       <div className='flex justify-between mb-4'>
         <Button variant="outline" onClick={() => navigate('/')}>
           <ArrowLeft className="mr-2 h-4 w-4" />
@@ -62,7 +88,7 @@ export default function SignupPage() {
         <div className="w-full max-w-md">
           <div className="text-center mb-8">
             <div className="flex items-center justify-center space-x-2 mb-4">
-              <Wallet className="h-10 w-10 text-primary" />
+              <Layers className="h-10 w-10 text-primary" />
               <span className="text-3xl font-bold text-primary">Credora</span>
             </div>
           </div>
@@ -74,62 +100,55 @@ export default function SignupPage() {
             </CardHeader>
             <CardContent>
               {error && (
-                <div className="bg-red-50 text-red-600 p-3 rounded-md mb-4 text-sm">
+                <div className="bg-red-50 dark:bg-red-950/20 border border-red-200 dark:border-red-800 text-red-600 dark:text-red-400 p-3 rounded-md mb-4 text-sm">
                   {error}
                 </div>
               )}
 
               <form onSubmit={handleSubmit} className="space-y-4">
-                <div className="space-y-2">
-                  <Label htmlFor="full_name">Full Name</Label>
-                  <Input
-                    id="full_name"
-                    name="full_name"
-                    type="text"
-                    placeholder="Enter Your Full name"
-                    value={formData.full_name}
-                    onChange={handleChange}
-                    required
-                    disabled={isLoading}
-                  />
-                </div>
+                <FormField
+                  id="full_name"
+                  label="Full Name"
+                  value={formData.full_name}
+                  onChange={(value) => updateField('full_name', value)}
+                  error={errors.full_name}
+                  placeholder="Enter your full name"
+                  required
+                  disabled={isLoading}
+                />
 
-                <div className="space-y-2">
-                  <Label htmlFor="email">Email</Label>
-                  <Input
-                    id="email"
-                    name="email"
-                    type="email"
-                    placeholder="Enter Your Email"
-                    value={formData.email}
-                    onChange={handleChange}
-                    required
-                    disabled={isLoading}
-                  />
-                </div>
+                <FormField
+                  id="email"
+                  label="Email"
+                  type="email"
+                  value={formData.email}
+                  onChange={(value) => updateField('email', value)}
+                  error={errors.email}
+                  placeholder="Enter your email"
+                  required
+                  disabled={isLoading}
+                />
 
-                <div className="space-y-2">
-                  <Label htmlFor="password">Password</Label>
-                  <Input
-                    id="password"
-                    name="password"
-                    type="password"
-                    placeholder="Enter Your Password"
-                    value={formData.password}
-                    onChange={handleChange}
-                    required
-                    disabled={isLoading}
-                    minLength={6}
-                  />
-                </div>
+                <PasswordInput
+                  id="password"
+                  label="Password"
+                  value={formData.password}
+                  onChange={(value) => updateField('password', value)}
+                  error={errors.password}
+                  placeholder="Enter your password"
+                  required
+                  disabled={isLoading}
+                  showStrength={true}
+                />
+
 
                 <Button type="submit" className="w-full" disabled={isLoading}>
                   {isLoading ? 'Creating Account...' : 'Create Account'}
                 </Button>
               </form>
 
-              <div className="mt-6 text-sm">
-                <span className="text-gray-600">Already have an account? </span>
+              <div className="mt-6 text-sm text-center">
+                <span className="text-muted-foreground">Already have an account? </span>
                 <button
                   onClick={() => navigate('/login')}
                   className="text-primary font-medium hover:underline"
