@@ -1,7 +1,7 @@
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
-import { Wallet} from 'lucide-react';
+import { Layers} from 'lucide-react';
 import DarkMode from '@/utils/darkmode';
 
 
@@ -19,7 +19,7 @@ export function Navbar() {
             transition={{ duration: 0.5 }}
           >
             <div className="bg-primary/10 dark:bg-primary/20 p-2 rounded-xl">
-              <Wallet className="h-6 w-6 text-primary" />
+              <Layers className="h-6 w-6 text-primary" />
             </div>
             <span className="text-2xl font-bold text-foreground">Credora</span>
           </motion.div>
