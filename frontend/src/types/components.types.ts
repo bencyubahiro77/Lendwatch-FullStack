@@ -1,7 +1,5 @@
 import type { ReactNode } from 'react';
 
-// Shared component types for better organization and debugging
-
 // GenericFormDialog types
 export interface GenericFormDialogProps {
   open: boolean;
@@ -21,7 +19,7 @@ export interface GenericFormDialogProps {
 export interface FormFieldProps {
   id: string;
   label: string;
-  type?: 'text' | 'email' | 'number' | 'date' | 'tel' | 'select';
+  type?: 'text' | 'email' | 'password' | 'number' | 'date' | 'tel' | 'select';
   value: string | number;
   onChange: (value: any) => void;
   error?: string;

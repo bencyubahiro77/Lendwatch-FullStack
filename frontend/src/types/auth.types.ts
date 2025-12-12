@@ -39,3 +39,17 @@ export interface OTPInputProps {
   onChange: (value: string) => void;
   maxLength?: number;
 }
+
+export interface PasswordInputProps {
+    id: string;
+    label: string;
+    value: string;
+    onChange: (value: string) => void;
+    error?: string;
+    placeholder?: string;
+    required?: boolean;
+    disabled?: boolean;
+    className?: string;
+    showStrength?: boolean;
+}
+
