@@ -98,9 +98,16 @@ async def get_gemini_response(
 
                         # Stream the final response
                         for chunk in final_response_stream:
-                            for chunk_part in chunk.candidates[0].content.parts:
-                                if hasattr(chunk_part, "text") and chunk_part.text:
-                                    yield chunk_part.text
+                            # Safety check: ensure candidates and parts exist
+                            if (
+                                chunk.candidates
+                                and len(chunk.candidates) > 0
+                                and chunk.candidates[0].content
+                                and chunk.candidates[0].content.parts
+                            ):
+                                for chunk_part in chunk.candidates[0].content.parts:
+                                    if hasattr(chunk_part, "text") and chunk_part.text:
+                                        yield chunk_part.text
                         return
 
                 # If it's regular text response (no function call needed)
@@ -114,4 +121,30 @@ async def get_gemini_response(
     except Exception as e:
         import traceback
 
-        yield f"[ERROR: {e}]\n{traceback.format_exc()}"
+        # Check for specific error types and provide user-friendly messages
+        error_str = str(e)
+
+        # Log the full error for debugging (server-side only)
+        print(f"[GEMINI SERVICE ERROR] {error_str}\n{traceback.format_exc()}")
+
+        # Rate limit error - check both in exception string and nested dict
+        if (
+            "429" in error_str
+            or "RESOURCE_EXHAUSTED" in error_str
+            or "quota" in error_str.lower()
+        ):
+            yield "I'm currently experiencing high demand. Please try again in a few moments. 🕐"
+
+        # Authentication/Permission errors
+        elif (
+            "401" in error_str or "403" in error_str or "PERMISSION_DENIED" in error_str
+        ):
+            yield "I don't have permission to access that information. Please contact support if this persists."
+
+        # API connection errors
+        elif "connection" in error_str.lower() or "timeout" in error_str.lower():
+            yield "I'm having trouble connecting to my services. Please try again in a moment."
+
+        # Generic fallback
+        else:
+            yield "I encountered an unexpected issue. Please try rephrasing your question or contact support if this continues."
