@@ -1,7 +1,14 @@
 from typing import AsyncGenerator
 from google import genai
 from google.genai.types import Content, Part, FunctionCall, FunctionResponse
-from app.utils.gemini_tools import tool_get_borrowers, get_borrowers_tool
+from app.utils.gemini_tools import (
+    tool_get_borrowers,
+    get_borrowers_tool,
+    tool_get_loans,
+    get_loans_tool,
+    tool_get_users,
+    get_users_tool,
+)
 from app.utils.config_env import settings
 import json
 
@@ -9,23 +16,34 @@ client = genai.Client(api_key=settings.gemini_key)
 
 
 async def get_gemini_response(
-    user_message: str, token: str
+    user_message: str, token: str, user_role: str = None
 ) -> AsyncGenerator[str, None]:
     try:
+        # Determine if user is admin
+        is_admin = user_role == "admin"
+
         # System instruction to guide the AI
         system_instruction = """You are a helpful assistant for a lending application called Credora. 
-When users ask questions about their borrowers (names, phone numbers, count, details), you MUST use the get_borrowers tool to fetch the current data before answering.
-Always use the tool to get real data rather than making assumptions or asking for more information."""
+            When users ask questions about their borrowers (names, phone numbers, count, details), you MUST use the get_borrowers tool to fetch the current data before answering.
+            When users ask about loans (amounts owed, due dates, loan status, debt), you MUST use the get_loans tool to fetch the current data before answering.
+            When ADMIN users ask about users (total users, user count, user names, roles), you MUST use the get_users tool.
+            For NON-ADMIN users asking about users/user data, respond: "You don't have access to user information. Only administrators can view user data."
+            Always use the appropriate tools to get real data rather than making assumptions or asking for more information."""
 
         # Initialize conversation history
         conversation_history = [Content(role="user", parts=[Part(text=user_message)])]
+
+        # Build tools list based on role
+        tools = [get_borrowers_tool, get_loans_tool]
+        if is_admin:
+            tools.append(get_users_tool)
 
         # First call to Gemini with tools
         response = client.models.generate_content(
             model="gemini-2.5-flash-lite",
             contents=conversation_history,
             config={
-                "tools": [get_borrowers_tool],
+                "tools": tools,
                 "temperature": 0.7,
                 "system_instruction": system_instruction,
             },
@@ -34,14 +52,9 @@ Always use the tool to get real data rather than making assumptions or asking fo
         # Check if the model wants to call a function
         if response.candidates[0].content.parts:
             for part in response.candidates[0].content.parts:
-                print(
-                    f"[DEBUG] Part type: {type(part)}, has function_call: {hasattr(part, 'function_call')}, has text: {hasattr(part, 'text')}"
-                )
-
                 # If it's a function call
                 if hasattr(part, "function_call") and part.function_call:
                     function_call = part.function_call
-                    print(f"[DEBUG] AI wants to call function: {function_call.name}")
 
                     # Add the assistant's function call to history
                     conversation_history.append(
@@ -49,19 +62,23 @@ Always use the tool to get real data rather than making assumptions or asking fo
                     )
 
                     # Execute the function
+                    function_result = None
                     if function_call.name == "get_borrowers":
-                        print(f"[DEBUG] Executing get_borrowers...")
                         function_result = await tool_get_borrowers(token=token)
-                        print(f"[DEBUG] Function result: {function_result}")
+                    elif function_call.name == "get_loans":
+                        function_result = await tool_get_loans(token=token)
+                    elif function_call.name == "get_users":
+                        function_result = await tool_get_users(token=token)
 
-                        # Add function response to history
+                    # Add function response to history
+                    if function_result is not None:
                         conversation_history.append(
                             Content(
                                 role="user",
                                 parts=[
                                     Part(
                                         function_response=FunctionResponse(
-                                            name="get_borrowers",
+                                            name=function_call.name,
                                             response={"result": function_result},
                                         )
                                     )
@@ -74,7 +91,7 @@ Always use the tool to get real data rather than making assumptions or asking fo
                             model="gemini-2.5-flash-lite",
                             contents=conversation_history,
                             config={
-                                "tools": [get_borrowers_tool],
+                                "tools": tools,
                                 "temperature": 0.7,
                             },
                         )
