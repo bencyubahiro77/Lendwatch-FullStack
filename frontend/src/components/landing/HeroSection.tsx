@@ -7,11 +7,11 @@ export function HeroSection() {
   const navigate = useNavigate();
 
   return (
-    <section className="bg-gradient-to-b from-primary/5 to-background dark:from-primary/10 dark:to-background px-4 sm:px-6 md:px-8 lg:px-12 py-8 md:py-12 lg:py-16">
+    <section className="bg-gradient-to-b from-primary/5 to-background dark:from-primary/10 dark:to-background px-6 sm:px-8 md:px-8 lg:px-12 py-8 md:py-12 lg:py-16">
       <div className="container mx-auto max-w-7xl">
         <div className="grid lg:grid-cols-2 gap-8 md:gap-12">
           <motion.div
-            className="space-y-6 self-start text-center lg:text-left flex flex-col items-center lg:items-start" 
+            className="space-y-6 self-start text-center lg:text-left flex flex-col items-center lg:items-start"
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6 }}

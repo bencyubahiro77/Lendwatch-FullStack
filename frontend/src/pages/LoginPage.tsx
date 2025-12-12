@@ -69,7 +69,7 @@ export default function LoginPage() {
   };
 
   return (
-    <div className='min-h-screen from-blue-50 to-white p-4 flex flex-col'>
+    <div className='min-h-screen from-blue-50 to-white p-6 flex flex-col'>
       <div className='flex justify-between mb-4'>
         <Button variant="outline" onClick={() => navigate('/')}>
           <ArrowLeft className="mr-2 h-4 w-4" />
