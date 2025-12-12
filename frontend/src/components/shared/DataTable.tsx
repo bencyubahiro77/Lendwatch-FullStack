@@ -64,7 +64,7 @@ export function DataTable<TData>({
   });
 
   return (
-    <div className="bg-white rounded-lg shadow">
+    <div className="bg-white dark:bg-card rounded-lg shadow">
       {/* Search Bar */}
       <div className="p-4 border-b">
         <div className="relative">
@@ -78,8 +78,8 @@ export function DataTable<TData>({
         </div>
       </div>
 
-      {/* Table */}
-      <div className="overflow-x-auto">
+      {/* Desktop Table View */}
+      <div className="hidden md:block overflow-x-auto">
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (
@@ -98,7 +98,10 @@ export function DataTable<TData>({
             {isLoading ? (
               <TableRow>
                 <TableCell colSpan={columns.length} className="text-center py-8">
-                  Loading...
+                  <div className="flex items-center justify-center gap-2">
+                    <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-primary"></div>
+                    Loading...
+                  </div>
                 </TableCell>
               </TableRow>
             ) : table.getRowModel().rows?.length ? (
@@ -122,9 +125,44 @@ export function DataTable<TData>({
         </Table>
       </div>
 
-      {/* Pagination */}
-      <div className="flex items-center justify-between px-4 py-4 border-t">
-        <div className="text-sm text-gray-700">
+      {/* Mobile Card View */}
+      <div className="md:hidden p-4 space-y-4">
+        {isLoading ? (
+          <div className="flex items-center justify-center gap-2 py-8 text-muted-foreground">
+            <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-primary"></div>
+            Loading...
+          </div>
+        ) : table.getRowModel().rows?.length ? (
+          table.getRowModel().rows.map((row) => (
+            <div
+              key={row.id}
+              className="bg-card border border-border rounded-lg p-4 space-y-3 shadow-sm"
+            >
+              {row.getVisibleCells().map((cell) => {
+                const header = cell.column.columnDef.header as string;
+                return (
+                  <div key={cell.id} className="flex items-start gap-3">
+                    <span className="text-sm font-medium text-muted-foreground/80 min-w-[100px] flex-shrink-0">
+                      {typeof header === 'string' ? header : cell.column.id}:
+                    </span>
+                    <span className="text-sm text-muted-foreground flex-1">
+                      {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+          ))
+        ) : (
+          <div className="text-center py-8 text-muted-foreground">
+            No results found.
+          </div>
+        )}
+      </div>
+
+      {/* Pagination - Responsive */}
+      <div className="flex flex-col sm:flex-row items-center justify-between gap-4 px-4 py-4 border-t">
+        <div className="text-sm text-gray-700 dark:text-gray-300 order-2 sm:order-1">
           Showing{' '}
           {table.getState().pagination.pageIndex * table.getState().pagination.pageSize + 1} to{' '}
           {Math.min(
@@ -133,16 +171,17 @@ export function DataTable<TData>({
           )}{' '}
           of {data.length} results
         </div>
-        <div className="flex items-center space-x-2">
+        <div className="flex items-center space-x-2 order-1 sm:order-2">
           <Button
             variant="outline"
             size="sm"
             onClick={() => table.previousPage()}
             disabled={!table.getCanPreviousPage()}
+            className="min-h-[44px] min-w-[44px]"
           >
             <ChevronLeft className="h-4 w-4" />
           </Button>
-          <span className="text-sm">
+          <span className="text-sm px-2">
             Page {table.getState().pagination.pageIndex + 1} of {table.getPageCount() || 1}
           </span>
           <Button
@@ -150,6 +189,7 @@ export function DataTable<TData>({
             size="sm"
             onClick={() => table.nextPage()}
             disabled={!table.getCanNextPage()}
+            className="min-h-[44px] min-w-[44px]"
           >
             <ChevronRight className="h-4 w-4" />
           </Button>

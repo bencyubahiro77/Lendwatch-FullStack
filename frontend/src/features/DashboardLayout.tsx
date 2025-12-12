@@ -172,7 +172,9 @@ export default function DashboardLayout() {
         </header>
 
         <main className="p-4 md:p-6">
-          <Outlet />
+          <div className="max-w-7xl mx-auto">
+            <Outlet />
+          </div>
         </main>
       </div>
     </div>
