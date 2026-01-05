@@ -33,16 +33,6 @@ class AuthController:
 
         return {"access_token": token}
 
-    async def get_current_user_info(user_id: str):
-        user = await User.get_or_none(id=user_id)
-
-        if not user:
-            raise HTTPException(
-                status_code=status.HTTP_404_NOT_FOUND, detail="User not found"
-            )
-
-        return UserRead.model_validate(user)
-
     @staticmethod
     async def request_password_reset_otp(reset_request, request: Request):
         await rate_limiter(request, max_requests=3, window_seconds=300)
