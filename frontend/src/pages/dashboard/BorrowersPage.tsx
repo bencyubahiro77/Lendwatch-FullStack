@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { BorrowerTable } from '@/features/borrowers/BorrowerTable';
 import { BorrowerForm } from '@/features/borrowers/BorrowerForm';
 import { BorrowerFilters } from '@/features/borrowers/BorrowerFilters';
@@ -8,18 +7,29 @@ import { DataTableContainer } from '@/components/shared/DataTableContainer';
 import { useAppSelector } from '@/store/hooks';
 import { fetchBorrowers, createBorrower, updateBorrower, deleteBorrower, isCacheValid, invalidateCache } from '@/store/slices/borrowersSlice';
 import { useDataManagement } from '@/hooks/useDataManagement';
-import { usePagination } from '@/hooks/usePagination';
-import { useSort } from '@/hooks/useSort';
+import { useTableParams } from '@/hooks/useTableParams';
 import { sortData, filterBySearch } from '@/utils/dataUtils';
 import type { Borrower } from '@/types';
 
 export default function BorrowersPage() {
   const { borrowers, isLoading, lastFetched } = useAppSelector((state) => state.borrowers);
-  
-  // Local state for filters
-  const [search, setSearch] = useState('');
 
-  // Custom hooks for data management
+  const {
+    page,
+    limit,
+    search,
+    sortBy,
+    sortOrder,
+    setPage,
+    setLimit,
+    setSearch,
+    handleSort
+  } = useTableParams({
+    initialSortBy: 'created_at',
+    initialSortOrder: 'desc',
+    initialLimit: 10
+  });
+
   const {
     formOpen,
     editingItem: editingBorrower,
@@ -46,26 +56,17 @@ export default function BorrowersPage() {
     entityName: 'borrower',
   });
 
-  // Sorting hook
-  const { sortField, sortOrder, handleSort } = useSort('created_at', 'desc');
-
   // Apply filters and sorting
   const filteredBorrowers = filterBySearch(borrowers, search, ['name', 'phone']);
-  const sortedBorrowers = sortData(filteredBorrowers, sortField, sortOrder);
+  const sortedBorrowers = sortData(filteredBorrowers, sortBy, sortOrder);
 
-  // Pagination hook
-  const {
-    currentPage,
-    itemsPerPage,
-    totalPages,
-    startIndex,
-    endIndex,
-    setCurrentPage,
-    setItemsPerPage,
-  } = usePagination({
-    totalItems: sortedBorrowers.length,
-    dependencies: [search],
-  });
+  // Pagination calculation
+  const totalItems = sortedBorrowers.length;
+  const totalPages = Math.ceil(totalItems / limit);
+  // Ensure current page is valid
+  const safePage = Math.min(Math.max(1, page), Math.max(1, totalPages));
+  const startIndex = (safePage - 1) * limit;
+  const endIndex = startIndex + limit;
 
   const paginatedBorrowers = sortedBorrowers.slice(startIndex, endIndex);
 
@@ -77,8 +78,8 @@ export default function BorrowersPage() {
         onCreateClick={handleCreateClick}
         createButtonText="Add Borrower"
         isLoading={isLoading}
-        itemsPerPage={itemsPerPage}
-        onItemsPerPageChange={setItemsPerPage}
+        itemsPerPage={limit}
+        onItemsPerPageChange={setLimit}
       >
         <BorrowerFilters
           search={search}
@@ -87,11 +88,11 @@ export default function BorrowersPage() {
       </PageHeader>
 
       <DataTableContainer
-        currentPage={currentPage}
+        currentPage={safePage}
         totalPages={totalPages}
-        totalItems={sortedBorrowers.length}
-        itemsPerPage={itemsPerPage}
-        onPageChange={setCurrentPage}
+        totalItems={totalItems}
+        itemsPerPage={limit}
+        onPageChange={setPage}
         isLoading={isLoading}
       >
         <BorrowerTable
@@ -100,7 +101,7 @@ export default function BorrowersPage() {
           onDelete={handleDelete}
           loading={isLoading}
           onSort={handleSort}
-          sortField={sortField}
+          sortField={sortBy}
           sortOrder={sortOrder}
         />
       </DataTableContainer>

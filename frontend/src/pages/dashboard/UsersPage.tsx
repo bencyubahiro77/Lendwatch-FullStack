@@ -1,4 +1,4 @@
-import { useState } from 'react';
+
 import { UserTable } from '@/features/users/UserTable';
 import { UserForm } from '@/features/users/UserForm';
 import { UserFilters } from '@/features/users/UserFilters';
@@ -8,17 +8,33 @@ import { DataTableContainer } from '@/components/shared/DataTableContainer';
 import { useAppSelector } from '@/store/hooks';
 import { fetchUsers, deleteUser, updateUser, isCacheValid, invalidateCache } from '@/store/slices/usersSlice';
 import { useDataManagement } from '@/hooks/useDataManagement';
-import { usePagination } from '@/hooks/usePagination';
-import { useSort } from '@/hooks/useSort';
+import { useTableParams } from '@/hooks/useTableParams';
 import { sortData, filterBySearch, filterByField, applyFilters } from '@/utils/dataUtils';
 import type { User } from '@/types';
 
 export default function UsersPage() {
   const { users, isLoading, lastFetched } = useAppSelector((state) => state.users);
-  
-  // Local state for filters
-  const [search, setSearch] = useState('');
-  const [roleFilter, setRoleFilter] = useState('all');
+
+  const {
+    page,
+    limit,
+    search,
+    sortBy,
+    sortOrder,
+    setPage,
+    setLimit,
+    setSearch,
+    handleSort,
+    getFilter,
+    setFilter
+  } = useTableParams({
+    initialSortBy: 'created_at',
+    initialSortOrder: 'desc',
+    initialLimit: 10
+  });
+
+  const roleFilter = getFilter('role') || 'all';
+  const handleRoleFilterChange = (val: string) => setFilter('role', val === 'all' ? null : val);
 
   // Custom hooks for data management
   const {
@@ -45,30 +61,21 @@ export default function UsersPage() {
     entityName: 'user',
   });
 
-  // Sorting hook
-  const { sortField, sortOrder, handleSort } = useSort('created_at', 'desc');
-
   // Apply filters and sorting
   const processedUsers = applyFilters(users, [
     (data) => filterBySearch(data, search, ['full_name', 'email', 'phone_number']),
     (data) => filterByField(data, 'role', roleFilter),
   ]);
-  
-  const sortedUsers = sortData(processedUsers, sortField, sortOrder);
 
-  // Pagination hook
-  const {
-    currentPage,
-    itemsPerPage,
-    totalPages,
-    startIndex,
-    endIndex,
-    setCurrentPage,
-    setItemsPerPage,
-  } = usePagination({
-    totalItems: sortedUsers.length,
-    dependencies: [search, roleFilter],
-  });
+  const sortedUsers = sortData(processedUsers, sortBy, sortOrder);
+
+  // Pagination calculation
+  const totalItems = sortedUsers.length;
+  const totalPages = Math.ceil(totalItems / limit);
+  // Ensure current page is valid
+  const safePage = Math.min(Math.max(1, page), Math.max(1, totalPages));
+  const startIndex = (safePage - 1) * limit;
+  const endIndex = startIndex + limit;
 
   const paginatedUsers = sortedUsers.slice(startIndex, endIndex);
 
@@ -79,24 +86,24 @@ export default function UsersPage() {
         description="Manage all registered users"
         onRefresh={handleRefresh}
         isLoading={isLoading}
-        itemsPerPage={itemsPerPage}
-        onItemsPerPageChange={setItemsPerPage}
+        itemsPerPage={limit}
+        onItemsPerPageChange={setLimit}
         showCreateButton={false}
       >
         <UserFilters
           search={search}
           roleFilter={roleFilter}
           onSearchChange={setSearch}
-          onRoleFilterChange={setRoleFilter}
+          onRoleFilterChange={handleRoleFilterChange}
         />
       </PageHeader>
 
       <DataTableContainer
-        currentPage={currentPage}
+        currentPage={safePage}
         totalPages={totalPages}
-        totalItems={sortedUsers.length}
-        itemsPerPage={itemsPerPage}
-        onPageChange={setCurrentPage}
+        totalItems={totalItems}
+        itemsPerPage={limit}
+        onPageChange={setPage}
         isLoading={isLoading}
       >
         <UserTable
@@ -105,7 +112,7 @@ export default function UsersPage() {
           onDelete={handleDelete}
           loading={isLoading}
           onSort={handleSort}
-          sortField={sortField}
+          sortField={sortBy}
           sortOrder={sortOrder}
         />
       </DataTableContainer>
