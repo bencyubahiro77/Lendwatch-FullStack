@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useEffect } from 'react';
 import { LoanTable } from '@/features/loans/LoanTable';
 import { LoanForm } from '@/features/loans/LoanForm';
 import { LoanFilters } from '@/features/loans/LoanFilters';
@@ -9,8 +9,7 @@ import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { fetchLoans, createLoan, updateLoan, deleteLoan, isCacheValid as isLoansCacheValid, invalidateCache as invalidateLoansCache } from '@/store/slices/loansSlice';
 import { fetchBorrowers, isCacheValid as isBorrowersCacheValid } from '@/store/slices/borrowersSlice';
 import { useDataManagement } from '@/hooks/useDataManagement';
-import { usePagination } from '@/hooks/usePagination';
-import { useSort } from '@/hooks/useSort';
+import { useTableParams } from '@/hooks/useTableParams';
 import { sortData, filterBySearch, filterByField, applyFilters } from '@/utils/dataUtils';
 import type { Loan } from '@/types';
 
@@ -19,10 +18,27 @@ export default function LoansPage() {
   const { loans, isLoading, lastFetched: loansLastFetched } = useAppSelector((state) => state.loans);
   const { borrowers, lastFetched: borrowersLastFetched } = useAppSelector((state) => state.borrowers);
 
-  const [search, setSearch] = useState('');
-  const [statusFilter, setStatusFilter] = useState('all');
+  const {
+    page,
+    limit,
+    search,
+    sortBy,
+    sortOrder,
+    setPage,
+    setLimit,
+    setSearch,
+    handleSort,
+    getFilter,
+    setFilter
+  } = useTableParams({
+    initialSortBy: 'created_at',
+    initialSortOrder: 'desc',
+    initialLimit: 10
+  });
 
-  // Fetch borrowers if needed (for dropdown in form)
+  const statusFilter = getFilter('status') || 'all';
+  const handleStatusFilterChange = (val: string) => setFilter('status', val === 'all' ? null : val);
+
   useEffect(() => {
     if (!isBorrowersCacheValid(borrowersLastFetched)) {
       dispatch(fetchBorrowers({}));
@@ -55,30 +71,21 @@ export default function LoansPage() {
     entityName: 'loan',
   });
 
-  // Sorting hook
-  const { sortField, sortOrder, handleSort } = useSort('created_at', 'desc');
-
   // Apply filters and sorting
   const processedLoans = applyFilters(loans, [
     (data) => filterBySearch(data, search, ['borrower.name', 'amount']),
     (data) => filterByField(data, 'status', statusFilter),
   ]);
-  
-  const sortedLoans = sortData(processedLoans, sortField, sortOrder, ['created_at', 'due_date']);
 
-  // Pagination hook
-  const {
-    currentPage,
-    itemsPerPage,
-    totalPages,
-    startIndex,
-    endIndex,
-    setCurrentPage,
-    setItemsPerPage,
-  } = usePagination({
-    totalItems: sortedLoans.length,
-    dependencies: [search, statusFilter],
-  });
+  const sortedLoans = sortData(processedLoans, sortBy, sortOrder, ['created_at', 'due_date']);
+
+  // Pagination calculation
+  const totalItems = sortedLoans.length;
+  const totalPages = Math.ceil(totalItems / limit);
+  // Ensure current page is valid
+  const safePage = Math.min(Math.max(1, page), Math.max(1, totalPages));
+  const startIndex = (safePage - 1) * limit;
+  const endIndex = startIndex + limit;
 
   const paginatedLoans = sortedLoans.slice(startIndex, endIndex);
 
@@ -90,23 +97,23 @@ export default function LoansPage() {
         onCreateClick={handleCreateClick}
         createButtonText="Add Loan"
         isLoading={isLoading}
-        itemsPerPage={itemsPerPage}
-        onItemsPerPageChange={setItemsPerPage}
+        itemsPerPage={limit}
+        onItemsPerPageChange={setLimit}
       >
         <LoanFilters
           search={search}
           statusFilter={statusFilter}
           onSearchChange={setSearch}
-          onStatusFilterChange={setStatusFilter}
+          onStatusFilterChange={handleStatusFilterChange}
         />
       </PageHeader>
 
       <DataTableContainer
-        currentPage={currentPage}
+        currentPage={safePage}
         totalPages={totalPages}
-        totalItems={sortedLoans.length}
-        itemsPerPage={itemsPerPage}
-        onPageChange={setCurrentPage}
+        totalItems={totalItems}
+        itemsPerPage={limit}
+        onPageChange={setPage}
         isLoading={isLoading}
       >
         <LoanTable
@@ -115,7 +122,7 @@ export default function LoansPage() {
           onDelete={handleDelete}
           loading={isLoading}
           onSort={handleSort}
-          sortField={sortField}
+          sortField={sortBy}
           sortOrder={sortOrder}
         />
       </DataTableContainer>

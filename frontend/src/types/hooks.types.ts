@@ -1,28 +1,6 @@
-export interface UseSortReturn {
-  sortField: string;
-  sortOrder: 'asc' | 'desc';
-  handleSort: (field: string) => void;
-  setSortField: (field: string) => void;
-  setSortOrder: (order: 'asc' | 'desc') => void;
-}
 
-// usePagination hook types
-export interface UsePaginationProps {
-  totalItems: number;
-  initialItemsPerPage?: number;
-  dependencies?: any[];
-}
 
-export interface UsePaginationReturn {
-  currentPage: number;
-  itemsPerPage: number;
-  totalPages: number;
-  startIndex: number;
-  endIndex: number;
-  setCurrentPage: (page: number) => void;
-  setItemsPerPage: (items: number) => void;
-  resetToFirstPage: () => void;
-}
+
 
 // useFormValidation hook types
 export interface ValidationRule<T = any> {
@@ -76,3 +54,12 @@ export interface UseDataManagementReturn<T> {
   isDeleting: boolean;
   isSubmitting: boolean;
 }
+
+export interface UseTableParamsOptions {
+  initialPage?: number;
+  initialLimit?: number;
+  initialSortBy?: string;
+  initialSortOrder?: 'asc' | 'desc';
+  defaultParams?: Record<string, string>;
+}
+
