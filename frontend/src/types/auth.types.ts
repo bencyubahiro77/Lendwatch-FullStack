@@ -10,6 +10,7 @@ export interface RegisterRequest {
   email: string;
   password: string;
   full_name: string;
+  phone_number: string;
 }
 
 export interface AuthResponse {
@@ -41,15 +42,15 @@ export interface OTPInputProps {
 }
 
 export interface PasswordInputProps {
-    id: string;
-    label: string;
-    value: string;
-    onChange: (value: string) => void;
-    error?: string;
-    placeholder?: string;
-    required?: boolean;
-    disabled?: boolean;
-    className?: string;
-    showStrength?: boolean;
+  id: string;
+  label: string;
+  value: string;
+  onChange: (value: string) => void;
+  error?: string;
+  placeholder?: string;
+  required?: boolean;
+  disabled?: boolean;
+  className?: string;
+  showStrength?: boolean;
 }
 

@@ -44,3 +44,19 @@ export const updateUser = createAsyncThunk(
     }
   }
 );
+
+export const updateUserProfile = createAsyncThunk(
+    'user/updateProfile',
+    async (
+        { userId, data }: { userId: string; data: { full_name?: string; phone_number?: string } },
+        { rejectWithValue }
+    ) => {
+        try {
+            const response = await axiosInstance.put(API_ENDPOINTS.UPDATE_USER(userId), data);
+            return response.data;
+        } catch (error: any) {
+            return rejectWithValue(error.response?.data?.detail || 'Failed to update profile');
+        }
+    }
+);
+

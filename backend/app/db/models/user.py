@@ -6,6 +6,7 @@ class User(models.Model):
     id = fields.IntField(pk=True)
     full_name = fields.CharField(max_length=255)
     email = fields.CharField(max_length=100, unique=True)
+    phone_number = fields.CharField(max_length=10, unique=True)
     password = fields.CharField(max_length=128)
     role = fields.CharEnumField(UserRole, default=UserRole.USER)
     created_at = fields.DatetimeField(auto_now_add=True)

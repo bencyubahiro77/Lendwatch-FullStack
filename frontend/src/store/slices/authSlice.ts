@@ -7,7 +7,7 @@ const getInitialState = (): AuthState => {
   return {
     user: null,
     isAuthenticated: false,
-    isLoading: false, 
+    isLoading: false,
     error: null,
   };
 };
@@ -101,6 +101,12 @@ const authSlice = createSlice({
         localStorage.removeItem('user');
         localStorage.removeItem('isAuthenticated');
       });
+
+    // Fetch Current User
+    builder.addCase(fetchCurrentUser.fulfilled, (state, action) => {
+      state.user = action.payload;
+      state.isAuthenticated = true;
+    });
   },
 });
 
