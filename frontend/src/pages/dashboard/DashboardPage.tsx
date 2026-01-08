@@ -109,7 +109,7 @@ export default function DashboardPage() {
             </div>
 
             <div className="grid gap-6 lg:grid-cols-3">
-                <Card className="lg:col-span-2">
+                <Card className="lg:col-span-2 min-w-0 flex flex-col">
                     <CardHeader>
                         <CardTitle className="flex items-center gap-2">
                             <TrendingUp className="h-5 w-5" />
@@ -119,34 +119,45 @@ export default function DashboardPage() {
                             Loan amounts issued over the last 30 days
                         </CardDescription>
                     </CardHeader>
-                    <CardContent>
-                        <div className="h-[350px] w-full mt-4">
+                    <CardContent className="flex-1 flex flex-col">
+                        <div className="flex-1 w-full mt-4 min-h-[350px]">
                             {summary?.recent_activity && summary.recent_activity.some(d => d.amount > 0) ? (
                                 <ResponsiveContainer width="100%" height="100%">
-                                    <BarChart data={summary.recent_activity}>
-                                        <CartesianGrid strokeDasharray="3 3" opacity={0.3} />
+                                    <BarChart
+                                        data={summary.recent_activity}
+                                        margin={{ top: 20, right: 30, left: 10, bottom: 5 }}
+                                    >
+                                        <CartesianGrid strokeDasharray="3 3" vertical={false} opacity={0.3} />
                                         <XAxis
                                             dataKey="date"
                                             tickFormatter={(value) => new Date(value).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}
                                             fontSize={12}
                                             tickLine={false}
                                             axisLine={false}
+                                            dy={10}
                                         />
                                         <YAxis
                                             fontSize={12}
                                             tickLine={false}
                                             axisLine={false}
                                             tickFormatter={(value) => `RWF ${value}`}
+                                            dx={-10}
                                         />
                                         <Tooltip
+                                            contentStyle={{
+                                                borderRadius: '8px',
+                                                border: 'none',
+                                                boxShadow: '0 4px 12px rgba(0,0,0,0.1)'
+                                            }}
                                             formatter={(value: number) => [`RWF ${value.toLocaleString()}`, 'Amount']}
                                             labelFormatter={(label) => new Date(label).toLocaleDateString(undefined, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}
-                                            cursor={{ fill: 'transparent' }}
+                                            cursor={{ fill: 'rgba(0,0,0,0.05)' }}
                                         />
                                         <Bar
                                             dataKey="amount"
                                             fill="hsl(var(--primary))"
                                             radius={[4, 4, 0, 0]}
+                                            maxBarSize={40}
                                         />
                                     </BarChart>
                                 </ResponsiveContainer>
@@ -215,8 +226,8 @@ export default function DashboardPage() {
                                                     RWF {loan.amount.toLocaleString()}
                                                 </p>
                                                 <span className={`text-[10px] px-2 py-0.5 rounded-full inline-block mt-1 ${loan.status === 'overdue'
-                                                        ? 'bg-red-100 text-red-700 dark:bg-red-900/30'
-                                                        : 'bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30'
+                                                    ? 'bg-red-100 text-red-700 dark:bg-red-900/30'
+                                                    : 'bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30'
                                                     }`}>
                                                     {loan.status.toUpperCase()}
                                                 </span>

@@ -37,7 +37,7 @@ export function GenericFormDialog({
         </DialogHeader>
         <form onSubmit={onSubmit}>
           <div className="space-y-4 py-4">{children}</div>
-          <DialogFooter>
+          <DialogFooter className='gap-2'>
             <Button 
               type="button" 
               variant="outline" 

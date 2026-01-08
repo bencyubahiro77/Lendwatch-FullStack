@@ -63,7 +63,7 @@ export default function ModernChat() {
         {messages.length === 0 ? (
           <Greeting name={user?.full_name} />
         ) : (
-          <div className="max-w-3xl mx-auto py-8 px-4 space-y-6">
+          <div className="max-w-5xl mx-auto py-8 px-4 space-y-6">
             {messages
               .filter((msg: any) => msg.sender === 'user' || msg.text !== '')
               .map((msg: any) => (
@@ -108,7 +108,7 @@ export default function ModernChat() {
       </div>
 
       <div className="bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-        <div className="max-w-3xl mx-auto px-4 py-4">
+        <div className="max-w-5xl mx-auto px-4 py-4">
           <div className="relative flex items-end gap-2 bg-muted/30 rounded-3xl px-3 py-2 border border-border/50">
             <Textarea
               placeholder="Ask anything ..."

@@ -89,7 +89,7 @@ export default function SettingPage() {
 
     return (
         <div className="space-y-6">
-            <Card className='border-0 shadow-none w-full md:w-3/4'>
+            <Card className='border-0 shadow-none w-full'>
                 <CardHeader className="px-0">
                     <CardTitle>Profile Information</CardTitle>
                 </CardHeader>
