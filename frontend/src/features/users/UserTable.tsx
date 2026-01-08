@@ -41,6 +41,12 @@ export function UserTable({
       sortable: true,
     },
     {
+      key: 'phone_number',
+      label: 'Phone Number',
+      sortable: true,
+      render: (user) => user.phone_number,
+    },
+    {
       key: 'role',
       label: 'Role',
       sortable: true,

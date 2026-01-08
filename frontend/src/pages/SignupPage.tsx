@@ -10,6 +10,7 @@ import { useFormValidation } from '@/hooks/useFormValidation';
 import { FormField } from '@/components/shared/FormField';
 import { PasswordInput } from '@/components/shared/PasswordInput';
 import { getPasswordError } from '@/utils/passwordValidation';
+import { validateRwandaPhoneNumber } from '@/utils/phoneValidation';
 
 
 export default function SignupPage() {
@@ -42,6 +43,10 @@ export default function SignupPage() {
           if (!emailRegex.test(value)) return 'Please enter a valid email address';
           return undefined;
         },
+      },
+      {
+        field: 'phone_number',
+        validate: (value) => validateRwandaPhoneNumber(value),
       },
       {
         field: 'password',
@@ -125,6 +130,18 @@ export default function SignupPage() {
                   onChange={(value) => updateField('email', value)}
                   error={errors.email}
                   placeholder="Enter your email"
+                  required
+                  disabled={isLoading}
+                />
+
+                <FormField
+                  id="phone_number"
+                  label="Phone Number"
+                  type="tel"
+                  value={formData.phone_number}
+                  onChange={(value) => updateField('phone_number', value)}
+                  error={errors.phone_number}
+                  placeholder="Enter phone number"
                   required
                   disabled={isLoading}
                 />

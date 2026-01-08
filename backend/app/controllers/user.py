@@ -7,7 +7,8 @@ class UserController:
         return await UserService.create_user(
             email=user_data.email,
             password=user_data.password,
-            full_name=user_data.full_name
+            full_name=user_data.full_name,
+            phone_number=user_data.phone_number,
         )
 
     @staticmethod
@@ -18,7 +19,7 @@ class UserController:
             sort_by=sortBy,
             sort_order=sortOrder,
             search=search,
-            filter_role=filterRole
+            filter_role=filterRole,
         )
 
     @staticmethod

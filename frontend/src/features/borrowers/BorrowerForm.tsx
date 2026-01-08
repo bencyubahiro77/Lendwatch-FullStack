@@ -3,6 +3,7 @@ import type { BorrowerFormProps } from '@/types';
 import { GenericFormDialog } from '@/components/shared/GenericFormDialog';
 import { FormField } from '@/components/shared/FormField';
 import { useFormValidation } from '@/hooks/useFormValidation';
+import { validateRwandaPhoneNumber } from '@/utils/phoneValidation';
 
 
 export function BorrowerForm({
@@ -27,11 +28,7 @@ export function BorrowerForm({
       },
       {
         field: 'phone',
-        validate: (value) => {
-          if (!value?.trim()) return 'Phone is required';
-          if (!/^[0-9+\-\s()]+$/.test(value)) return 'Invalid phone number format';
-          return undefined;
-        },
+        validate: (value) => validateRwandaPhoneNumber(value),
       },
     ],
   });
