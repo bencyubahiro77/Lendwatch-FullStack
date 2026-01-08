@@ -39,7 +39,7 @@ export default function DashboardPage() {
         },
         {
             title: 'Total Loan Amount',
-            value: `$${summary?.total_loan_amount?.toLocaleString() ?? 0}`,
+            value: `RWF ${summary?.total_loan_amount?.toLocaleString() ?? 0}`,
             icon: DollarSign,
             color: 'text-purple-600',
             bgColor: 'bg-purple-50 dark:bg-purple-950',
@@ -136,10 +136,10 @@ export default function DashboardPage() {
                                             fontSize={12}
                                             tickLine={false}
                                             axisLine={false}
-                                            tickFormatter={(value) => `$${value}`}
+                                            tickFormatter={(value) => `RWF ${value}`}
                                         />
                                         <Tooltip
-                                            formatter={(value: number) => [`$${value.toLocaleString()}`, 'Amount']}
+                                            formatter={(value: number) => [`RWF ${value.toLocaleString()}`, 'Amount']}
                                             labelFormatter={(label) => new Date(label).toLocaleDateString(undefined, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}
                                             cursor={{ fill: 'transparent' }}
                                         />
@@ -212,7 +212,7 @@ export default function DashboardPage() {
                                             </div>
                                             <div className="text-right">
                                                 <p className="font-bold text-sm">
-                                                    ${loan.amount.toLocaleString()}
+                                                    RWF {loan.amount.toLocaleString()}
                                                 </p>
                                                 <span className={`text-[10px] px-2 py-0.5 rounded-full inline-block mt-1 ${loan.status === 'overdue'
                                                         ? 'bg-red-100 text-red-700 dark:bg-red-900/30'

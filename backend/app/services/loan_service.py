@@ -2,6 +2,7 @@ from fastapi import HTTPException, status
 from typing import Dict, Any
 from app.db.models.borrower import Borrower
 from app.db.models.loan import Loan
+from app.db.models.user import User
 from app.schemas.loan import LoanCreate, LoanResponse, LoanUpdate, BorrowerLoansResponse
 from datetime import date
 from app.db.models.loanStatus import LoanStatus
@@ -32,8 +33,15 @@ class LoanService:
                 status_code=status.HTTP_400_BAD_REQUEST,
                 detail="Borrower already has 3 active loans. Cannot create more until one is paid."
             )
-        
-        new_loan = await Loan.create(**loan_data.model_dump())
+
+        # Only fetch lender if we need their default interest rate
+        if loan_data.interest_rate is not None:
+            final_interest = loan_data.interest_rate
+        else:
+            lender = await User.get(id=user_id)
+            final_interest = lender.interest_rate
+         
+        new_loan = await Loan.create(**loan_data.model_dump(exclude={'interest_rate'}), interest_rate=final_interest)
         await new_loan.fetch_related("borrower")
         return LoanResponse.model_validate(new_loan)
     
@@ -147,7 +155,7 @@ class LoanService:
         
         # Calculate total owed (excluding PAID loans)
         total_owed = sum(
-            float(loan.amount) for loan in loans 
+            float(loan.total_payable) for loan in loans 
             if loan.status != LoanStatus.PAID
         )
         
@@ -201,6 +209,9 @@ class LoanService:
         # Update fields if provided
         if loan_data.amount is not None:
             loan.amount = Decimal(str(loan_data.amount))
+        
+        if loan_data.interest_rate is not None:
+            loan.interest_rate = Decimal(str(loan_data.interest_rate))
         
         if loan_data.due_date is not None:
             loan.due_date = loan_data.due_date

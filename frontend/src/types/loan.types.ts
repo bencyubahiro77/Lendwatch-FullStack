@@ -8,6 +8,7 @@ export interface Loan {
   borrower_id: string;
   borrower?: Borrower;
   amount: number;
+  total_payable?: number;
   interest_rate?: number;
   start_date: string;
   due_date?: string;
@@ -36,6 +37,7 @@ export interface LoanFiltersProps {
 export interface LoanFormData {
   borrower_id: string;
   amount: number | string;
+  interest_rate?: number | string;
   due_date?: string;
   status: LoanStatus;
 }

@@ -7,6 +7,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
+import { InfoTooltip } from '@/components/shared/InfoTooltip';
 import type { FormFieldProps } from '@/types';
 
 export function FormField({
@@ -25,15 +26,19 @@ export function FormField({
   step,
   min,
   max,
+  info,
 }: FormFieldProps) {
   const hasError = !!error;
 
   return (
     <div className="space-y-2">
-      <Label htmlFor={id}>
-        {label}
-        {required && <span className="text-red-500 ml-1">*</span>}
-      </Label>
+      <div className="flex items-center gap-1">
+        <Label htmlFor={id}>
+          {label}
+          {required && <span className="text-red-500 ml-1">*</span>}
+        </Label>
+        {info && <InfoTooltip content={info} />}
+      </div>
 
       {type === 'select' ? (
         <Select
