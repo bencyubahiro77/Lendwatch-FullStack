@@ -26,9 +26,21 @@ export function LoanTable({
     },
     {
       key: 'amount',
-      label: 'Amount',
+      label: 'Principal',
       sortable: true,
-      render: (loan) => <span>${loan.amount.toLocaleString()}</span>,
+      render: (loan) => <span>RWF {loan.amount}</span>,
+    },
+    {
+      key: 'rate',
+      label: 'Interest Rate',
+      sortable: true,
+      render: (loan) => <span>{loan.interest_rate}%</span>,
+    },
+    {
+      key:'total_payable',
+      label:'Total Payable',
+      sortable:true,
+      render:(loan)=> <span>RWF {loan.total_payable}</span>,
     },
     {
       key: 'due_date',

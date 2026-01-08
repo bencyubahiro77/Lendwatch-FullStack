@@ -32,6 +32,7 @@ export interface FormFieldProps {
   step?: string;
   min?: string;
   max?: string;
+  info?: string;
 }
 
 // GenericDataTable types

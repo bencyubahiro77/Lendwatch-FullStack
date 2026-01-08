@@ -16,6 +16,7 @@ export function LoanForm({
     initialData: {
       borrower_id: '',
       amount: '',
+      interest_rate: '',
       due_date: '',
       status: 'pending' as LoanStatus,
     },
@@ -53,6 +54,7 @@ export function LoanForm({
         setFormData({
           borrower_id: String(loan.borrower_id || (loan.borrower as any)?.id || ''),
           amount: loan.amount?.toString() || '',
+          interest_rate: loan.interest_rate?.toString() || '',
           due_date: loan.due_date || '',
           status: (loan.status || 'pending') as LoanStatus,
         });
@@ -60,6 +62,7 @@ export function LoanForm({
         setFormData({
           borrower_id: '',
           amount: '',
+          interest_rate: '',
           due_date: '',
           status: 'pending' as LoanStatus,
         });
@@ -73,6 +76,7 @@ export function LoanForm({
       await onSubmit({
         borrower_id: formData.borrower_id,
         amount: typeof formData.amount === 'string' ? parseFloat(formData.amount) : formData.amount,
+        interest_rate: formData.interest_rate ? parseFloat(String(formData.interest_rate)) : undefined,
         due_date: formData.due_date || undefined,
         status: formData.status,
       });
@@ -125,6 +129,17 @@ export function LoanForm({
         placeholder="Enter loan amount"
         step="10"
         required
+      />
+      <FormField
+        id="interest_rate"
+        label="Interest Rate"
+        type="number"
+        value={formData.interest_rate}
+        onChange={(value) => updateField('interest_rate', value)}
+        error={errors.interest_rate}
+        placeholder="Enter interest rate"
+        step="1"
+        info="The interest rate for this loan. If left empty, a default rate of 0% will be applied. Entering a value here overrides the default for this specific loan."
       />
       <FormField
         id="due_date"
