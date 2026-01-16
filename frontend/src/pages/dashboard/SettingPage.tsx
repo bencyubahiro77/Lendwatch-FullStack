@@ -89,9 +89,14 @@ export default function SettingPage() {
 
     return (
         <div className="space-y-6">
-            <Card className='border-0 shadow-none w-full'>
-                <CardHeader className="px-0">
+            <Card className='border-0 pl-6 shadow-none w-full'>
+                <CardHeader className="px-0 flex flex-col flex-row justify-between items-center ">
                     <CardTitle>Profile Information</CardTitle>
+                    <div className="justify-end md:mr-24 mr-6">
+                        <Button onClick={() => setIsEditing(true)}>
+                            Edit
+                        </Button>
+                    </div>
                 </CardHeader>
                 <CardContent className="px-0">
                     {!isEditing ? (
@@ -103,11 +108,6 @@ export default function SettingPage() {
                                         <p className="text-base font-medium text-foreground">{user[key]}</p>
                                     </div>
                                 ))}
-                            </div>
-                            <div className="flex justify-end pt-4">
-                                <Button onClick={() => setIsEditing(true)}>
-                                    Edit Profile
-                                </Button>
                             </div>
                         </div>
                     ) : (

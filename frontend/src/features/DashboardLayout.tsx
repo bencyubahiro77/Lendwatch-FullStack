@@ -48,7 +48,7 @@ export default function DashboardLayout() {
       )}
 
       <aside
-        className={`fixed top-0 left-0 z-50 h-full bg-white dark:bg-[#0a1628] border-r border-border transform transition-all duration-300 ease-in-out lg:translate-x-0 ${sidebarOpen ? 'translate-x-0' : '-translate-x-full'
+        className={`fixed top-0 left-0 z-50 h-full bg-white dark:bg-[#0a1628] border-r border-border transform transition-transform duration-300 ease-in-out lg:translate-x-0 ${sidebarOpen ? 'translate-x-0' : '-translate-x-full'
           } ${collapsed ? 'lg:w-20' : 'lg:w-64'} w-64`}
       >
         <div className="flex flex-col h-full">
@@ -155,7 +155,7 @@ export default function DashboardLayout() {
         </div>
       </aside>
 
-      <div className={`transition-all duration-300 ${collapsed ? 'lg:pl-20' : 'lg:pl-64'}`}>
+      <div className={`transition-[padding] duration-300 ${collapsed ? 'lg:pl-20' : 'lg:pl-64'}`}>
         <header className="bg-card border-b border-border sticky top-0 z-30">
           <div className="flex items-center justify-end px-4 py-3">
             <button
