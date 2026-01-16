@@ -1,7 +1,7 @@
 import {
   Navbar,
   HeroSection,
-  TrustSection,
+  // TrustSection,
   FeaturesSection,
   FAQSection,
   Footer
@@ -12,7 +12,7 @@ export default function LandingPage() {
     <div className="min-h-screen bg-background">
       <Navbar />
       <HeroSection />
-      <TrustSection />
+      {/* <TrustSection /> */}
       <FeaturesSection />
       <FAQSection />
       <Footer />
