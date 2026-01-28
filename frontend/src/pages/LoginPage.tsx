@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
-import { requestLoginOTP, login, clearError } from '@/store/slices/authSlice';
+import { requestLoginOTP, login } from '@/store/slices/authSlice';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Layers, ArrowLeft } from 'lucide-react';
