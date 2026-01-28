@@ -8,6 +8,7 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
+import { Skeleton } from '@/components/ui/skeleton';
 import type { GenericDataTableProps, ColumnDef } from '@/types';
 
 export type { ColumnDef };
@@ -21,7 +22,6 @@ export function GenericDataTable<T>({
   onSort,
   sortField,
   emptyMessage = 'No data found',
-  loadingMessage = 'Loading...',
   getItemId,
   showActions = true,
   customActions,
@@ -61,21 +61,30 @@ export function GenericDataTable<T>({
               ))}
               {showActions && (
                 <TableHead className="text-right text-muted-foreground text-sm">
-                  Actions
+                  Action
                 </TableHead>
               )}
             </TableRow>
           </TableHeader>
           <TableBody>
             {loading ? (
-              <TableRow>
-                <TableCell colSpan={totalColumns} className="text-center py-12 text-muted-foreground">
-                  <div className="flex items-center justify-center gap-2">
-                    <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-primary"></div>
-                    {loadingMessage}
-                  </div>
-                </TableCell>
-              </TableRow>
+              Array.from({ length: 5 }).map((_, rowIndex) => (
+                <TableRow key={`skeleton-row-${rowIndex}`} className="border-b border-border">
+                  {columns.map((_column, colIndex) => (
+                    <TableCell key={`skeleton-cell-${rowIndex}-${colIndex}`} className="py-4">
+                      <Skeleton className="h-4 w-full" />
+                    </TableCell>
+                  ))}
+                  {showActions && (
+                    <TableCell className="text-right py-4">
+                      <div className="flex justify-end gap-1">
+                        <Skeleton className="h-8 w-8 rounded-md" />
+                        <Skeleton className="h-8 w-8 rounded-md" />
+                      </div>
+                    </TableCell>
+                  )}
+                </TableRow>
+              ))
             ) : data.length === 0 ? (
               <TableRow>
                 <TableCell colSpan={totalColumns} className="text-center py-12 text-muted-foreground">
@@ -145,10 +154,27 @@ export function GenericDataTable<T>({
       {/* Mobile Card View (visible on mobile only) */}
       <div className="md:hidden space-y-4">
         {loading ? (
-          <div className="flex items-center justify-center gap-2 py-12 text-muted-foreground">
-            <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-primary"></div>
-            {loadingMessage}
-          </div>
+          Array.from({ length: 3 }).map((_, i) => (
+            <div
+              key={`skeleton-card-${i}`}
+              className="bg-card border border-border rounded-lg p-4 space-y-3 shadow-sm"
+            >
+              {columns.map((column, colIndex) => (
+                <div key={`skeleton-card-row-${i}-${colIndex}`} className="flex items-start gap-3">
+                  <span className="text-sm font-medium text-muted-foreground/80 min-w-[100px] flex-shrink-0">
+                    {column.label}:
+                  </span>
+                  <Skeleton className="h-4 flex-1" />
+                </div>
+              ))}
+              {showActions && (
+                <div className="pt-3 border-t border-border flex gap-2 justify-end">
+                  <Skeleton className="h-11 flex-1 rounded-md" />
+                  <Skeleton className="h-11 flex-1 rounded-md" />
+                </div>
+              )}
+            </div>
+          ))
         ) : data.length === 0 ? (
           <div className="text-center py-12 text-muted-foreground">
             {emptyMessage}

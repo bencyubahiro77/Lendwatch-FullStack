@@ -88,10 +88,10 @@ export default function LoginPage() {
 
           <Card>
             <CardHeader>
-              <CardTitle>{step === 'email' ? 'Sign In' : 'Enter OTP'}</CardTitle>
+              <CardTitle>{step === 'email' ? 'Log in' : 'Enter OTP'}</CardTitle>
               <CardDescription>
                 {step === 'email'
-                  ? 'Enter your credentials to receive a one-time password'
+                  ? ''
                   : `We sent a code to ${formData.email}`}
               </CardDescription>
             </CardHeader>
@@ -128,9 +128,9 @@ export default function LoginPage() {
                     showStrength={false}
                   />
 
-                  <CardDescription className='font-medium cursor-pointer text-primary hover:underline'>
+                  {/* <CardDescription className='font-medium cursor-pointer text-primary hover:underline'>
                     Forgot Password?
-                  </CardDescription>
+                  </CardDescription> */}
                   <Button type="submit" className="w-full" disabled={isLoading}>
                     {isLoading ? 'Sending...' : 'Log In'}
                   </Button>
@@ -143,7 +143,7 @@ export default function LoginPage() {
                   <Button type="submit" className="w-full" disabled={isLoading || otp.length < 6}>
                     {isLoading ? 'Verifying...' : 'Sign In'}
                   </Button>
-                  <Button
+                  {/* <Button
                     type="button"
                     variant="ghost"
                     className="w-full"
@@ -155,11 +155,11 @@ export default function LoginPage() {
                   >
                     <ArrowLeft className="h-4 w-4 mr-2" />
                     Back to Email
-                  </Button>
+                  </Button> */}
                 </form>
               )}
 
-              <div className="mt-6 text-sm text-center">
+              <div className="mt-6 text-sm">
                 <span className="text-muted-foreground">Don't have an account? </span>
                 <button
                   onClick={() => navigate('/signup')}
