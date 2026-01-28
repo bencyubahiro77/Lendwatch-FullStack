@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { register } from '@/store/slices/authSlice';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Layers, CheckCircle, ArrowLeft } from 'lucide-react';
 import DarkMode from '@/utils/darkmode';
 import { useFormValidation } from '@/hooks/useFormValidation';
@@ -101,7 +101,6 @@ export default function SignupPage() {
           <Card>
             <CardHeader>
               <CardTitle>Sign Up</CardTitle>
-              <CardDescription>Fill in your details to get started</CardDescription>
             </CardHeader>
             <CardContent>
               {error && (
@@ -164,7 +163,7 @@ export default function SignupPage() {
                 </Button>
               </form>
 
-              <div className="mt-6 text-sm text-center">
+              <div className="mt-6 text-sm">
                 <span className="text-muted-foreground">Already have an account? </span>
                 <button
                   onClick={() => navigate('/login')}
