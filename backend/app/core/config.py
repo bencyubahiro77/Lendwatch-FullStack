@@ -18,6 +18,7 @@ class Settings(BaseSettings):
     ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 67
     RESET_TOKEN_EXPIRE_MINUTES: int = 15
+    CRON_API_KEY: Optional[str] = None
 
     # Database
     DATABASE_URL: str
@@ -39,13 +40,13 @@ class Settings(BaseSettings):
         "https://credora-sable.vercel.app/",
         "https://credora-sable.vercel.app",
     ]
-    
+
     # Rate Limiting
     RATE_LIMIT_ENABLED: bool = True
     LOGIN_RATE_LIMIT: int = 10
     OTP_RATE_LIMIT: int = 5
     RATE_LIMIT_WINDOW: int = 300  # 5 minutes
-    
+
     # Pagination
     DEFAULT_PAGE_SIZE: int = 100
     MAX_PAGE_SIZE: int = 1000
@@ -53,7 +54,6 @@ class Settings(BaseSettings):
     # AI
     GEMINI_API_KEY: Optional[str] = None
     API_BASE_URL: str
-
 
     class Config:
         env_file = ".env"
