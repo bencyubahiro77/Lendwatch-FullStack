@@ -1,5 +1,6 @@
 from fastapi import Request
 from app.services.loan_service import LoanService
+from app.services.loan_status_update_service import LoanStatusUpdateService
 
 class LoanController:
 
@@ -39,20 +40,25 @@ class LoanController:
     async def get_borrower_loans(request: Request, borrower_id: int):
         user_id = request.state.user.get("user_id")
         return await LoanService.get_borrower_loans(
-            user_id=user_id,
-            borrower_id=borrower_id
+            user_id=user_id, borrower_id=borrower_id
         )
 
     @staticmethod
     async def update_loan(request: Request, loan_id: int, loan_data):
         user_id = request.state.user.get("user_id")
         return await LoanService.update_loan(
-            user_id=user_id,
-            loan_id=loan_id,
-            loan_data=loan_data
+            user_id=user_id, loan_id=loan_id, loan_data=loan_data
         )
 
     @staticmethod
     async def delete_loan(request: Request, loan_id: int):
         user_id = request.state.user.get("user_id")
         return await LoanService.delete_loan(user_id=user_id, loan_id=loan_id)
+
+    @staticmethod
+    async def update_statuses():
+        updated_count = await LoanStatusUpdateService.update_overdue_loans()
+        return {
+            "message": f"Successfully updated {updated_count} loans to overdue status",
+            "updated_count": updated_count,
+        }

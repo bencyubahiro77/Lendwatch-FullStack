@@ -1,6 +1,7 @@
 from fastapi import APIRouter, Depends, Request, Query, Path
 from app.schemas.loan import LoanCreate, LoanResponse, LoanUpdate, BorrowerLoansResponse
 from app.middleware.protection import auth_middleware
+from app.middleware.api_key_auth import verify_api_key
 from app.controllers.loan import LoanController
 
 router = APIRouter()
@@ -50,16 +51,16 @@ async def get_borrower_loans(request: Request, borrower_id: int = Path(..., gt=0
     dependencies=[Depends(auth_middleware())]
 )
 async def update_loan(
-    request: Request,
-    loan_id: int = Path(..., gt=0),
-    loan_data: LoanUpdate = None
+    request: Request, loan_id: int = Path(..., gt=0), loan_data: LoanUpdate = None
 ):
     return await LoanController.update_loan(request, loan_id, loan_data)
 
 
-@router.delete(
-    "/delete-loan/{loan_id}",
-    dependencies=[Depends(auth_middleware())]
-)
+@router.delete("/delete-loan/{loan_id}", dependencies=[Depends(auth_middleware())])
 async def delete_loan(request: Request, loan_id: int = Path(..., gt=0)):
     return await LoanController.delete_loan(request, loan_id)
+
+
+@router.post("/update-statuses", dependencies=[Depends(verify_api_key)])
+async def update_statuses():
+    return await LoanController.update_statuses()

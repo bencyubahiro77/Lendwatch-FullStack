@@ -1,0 +1,18 @@
+name: Update Loan Statuses
+
+on:
+  schedule:
+    # Run at 00:01 daily
+    - cron: '1 0 * * *'
+  workflow_dispatch:
+    # Allow manual triggering
+
+jobs:
+  update-status:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Loan Status Update
+        run: |
+          curl -X POST "https://credoraapi-beta.vercel.app/loan/update-statuses" \
+          -H "X-API-Key: ${{ secrets.CRON_API_KEY }}" \
+          -H "Content-Type: application/json"
