@@ -45,7 +45,8 @@ export function FormField({
 
       {type === 'select' ? (
         <Select
-          value={String(value)}
+          defaultValue={value ? String(value) : undefined}
+          value={value ? String(value) : undefined}
           onValueChange={onChange}
           disabled={disabled}
         >

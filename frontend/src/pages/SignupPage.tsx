@@ -10,7 +10,7 @@ import { useFormValidation } from '@/hooks/useFormValidation';
 import { FormField } from '@/components/shared/FormField';
 import { PasswordInput } from '@/components/shared/PasswordInput';
 import { getPasswordError } from '@/utils/passwordValidation';
-import { validateRwandaPhoneNumber } from '@/utils/phoneValidation';
+import { Label } from '@/components/ui/label';
 
 
 export default function SignupPage() {
@@ -24,6 +24,7 @@ export default function SignupPage() {
       email: '',
       password: '',
       full_name: '',
+      phone_prefix: '078',
       phone_number: '',
     },
     validationRules: [
@@ -46,7 +47,11 @@ export default function SignupPage() {
       },
       {
         field: 'phone_number',
-        validate: (value) => validateRwandaPhoneNumber(value),
+        validate: (value) => {
+          if (!value) return 'Phone number is required';
+          if (!/^\d{7}$/.test(value)) return 'Phone number must be exactly 7 digits';
+          return undefined;
+        },
       },
       {
         field: 'password',
@@ -58,7 +63,12 @@ export default function SignupPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (validate()) {
-      const result = await dispatch(register(formData));
+      const { phone_prefix, phone_number, ...rest } = formData;
+      const registrationData = {
+        ...rest,
+        phone_number: `${phone_prefix}${phone_number}`,
+      };
+      const result = await dispatch(register(registrationData));
       if (register.fulfilled.match(result)) {
         setSuccess(true);
         setTimeout(() => navigate('/login'), 1500);
@@ -133,17 +143,47 @@ export default function SignupPage() {
                   disabled={isLoading}
                 />
 
-                <FormField
-                  id="phone_number"
-                  label="Phone Number"
-                  type="tel"
-                  value={formData.phone_number}
-                  onChange={(value) => updateField('phone_number', value)}
-                  error={errors.phone_number}
-                  placeholder="Enter phone number"
-                  required
-                  disabled={isLoading}
-                />
+                <div className="space-y-2">
+                  <Label htmlFor="phone_number">
+                    Phone Number <span className="text-red-500">*</span>
+                  </Label>
+                  <div className="grid grid-cols-4 gap-2">
+                    <FormField
+                      id="phone_prefix"
+                      label="Prefix"
+                      hideLabel
+                      type="select"
+                      value={formData.phone_prefix}
+                      onChange={(value) => updateField('phone_prefix', value)}
+                      selectOptions={[
+                        { value: '078', label: '078' },
+                        { value: '079', label: '079' },
+                        { value: '072', label: '072' },
+                        { value: '073', label: '073' },
+                      ]}
+                      required
+                      disabled={isLoading}
+                    />
+                    <div className="col-span-3">
+                      <FormField
+                        id="phone_number"
+                        label="Phone Number"
+                        hideLabel
+                        type="number"
+                        value={formData.phone_number}
+                        onChange={(value) => {
+                          if (value.length <= 7) {
+                            updateField('phone_number', value);
+                          }
+                        }}
+                        error={errors.phone_number}
+                        placeholder="eg:1234567"
+                        required
+                        disabled={isLoading}
+                      />
+                    </div>
+                  </div>
+                </div>
 
                 <PasswordInput
                   id="password"

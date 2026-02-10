@@ -129,7 +129,7 @@ export function BorrowerForm({
                 }
               }}
               error={errors.phone}
-              placeholder="1234567"
+              placeholder="eg:1234567"
               required
             />
           </div>
