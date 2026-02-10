@@ -149,7 +149,7 @@ export function LoanForm({
         onChange={(value) => updateField('due_date', value)}
         error={errors.due_date}
         required
-        min={new Date().toISOString().split("T")[0]}
+        min={!loan ? new Date().toISOString().split("T")[0] : undefined}
       />
       {loan && (
         <FormField
