@@ -19,6 +19,7 @@ export interface GenericFormDialogProps {
 export interface FormFieldProps {
   id: string;
   label: string;
+  hideLabel?: boolean;
   type?: 'text' | 'email' | 'password' | 'number' | 'date' | 'tel' | 'select';
   value: string | number;
   onChange: (value: any) => void;

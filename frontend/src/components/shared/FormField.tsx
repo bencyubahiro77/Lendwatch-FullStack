@@ -27,18 +27,21 @@ export function FormField({
   min,
   max,
   info,
+  hideLabel = false,
 }: FormFieldProps) {
   const hasError = !!error;
 
   return (
     <div className="space-y-2">
-      <div className="flex items-center gap-1">
-        <Label htmlFor={id}>
-          {label}
-          {required && <span className="text-red-500 ml-1">*</span>}
-        </Label>
-        {info && <InfoTooltip content={info} />}
-      </div>
+      {!hideLabel && (
+        <div className="flex items-center gap-1">
+          <Label htmlFor={id}>
+            {label}
+            {required && <span className="text-red-500 ml-1">*</span>}
+          </Label>
+          {info && <InfoTooltip content={info} />}
+        </div>
+      )}
 
       {type === 'select' ? (
         <Select
