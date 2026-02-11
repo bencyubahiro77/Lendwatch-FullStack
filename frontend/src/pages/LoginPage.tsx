@@ -10,6 +10,7 @@ import OTPInput from '@/components/shared/OTPInput';
 import { useFormValidation } from '@/hooks/useFormValidation';
 import { FormField } from '@/components/shared/FormField';
 import { PasswordInput } from '@/components/shared/PasswordInput';
+import ResendOTP from '@/components/shared/ResendOTP';
 
 export default function LoginPage() {
   const navigate = useNavigate();
@@ -18,6 +19,7 @@ export default function LoginPage() {
 
   const [step, setStep] = useState<'email' | 'otp'>('email');
   const [otp, setOtp] = useState('');
+  const [isResending, setIsResending] = useState(false);
 
   const { formData, errors, updateField, validate } = useFormValidation({
     initialData: {
@@ -65,6 +67,18 @@ export default function LoginPage() {
     const result = await dispatch(login({ email: formData.email, otp }));
     if (login.fulfilled.match(result)) {
       navigate('/dashboard');
+    }
+  };
+
+  const handleResendOTP = async () => {
+    setIsResending(true);
+    try {
+      await dispatch(requestLoginOTP({
+        email: formData.email,
+        password: formData.password
+      }));
+    } finally {
+      setIsResending(false);
     }
   };
 
@@ -141,8 +155,15 @@ export default function LoginPage() {
                     <OTPInput value={otp} onChange={setOtp} />
                   </div>
                   <Button type="submit" className="w-full" disabled={isLoading || otp.length < 6}>
-                    {isLoading ? 'Verifying...' : 'Sign In'}
+                    {isLoading && !isResending ? 'Verifying...' : 'Sign In'}
                   </Button>
+
+                  <ResendOTP
+                    onResend={handleResendOTP}
+                    expiryMinutes={2}
+                    autoStart={true}
+                    className="mt-2"
+                  />
                   {/* <Button
                     type="button"
                     variant="ghost"
