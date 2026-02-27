@@ -19,6 +19,7 @@ export function PageHeader({
   itemsPerPage,
   onItemsPerPageChange,
   children,
+  exportButton,
   showCreateButton = true,
 }: PageHeaderProps) {
   return (
@@ -31,9 +32,9 @@ export function PageHeader({
       </div>
       <div className="flex flex-wrap items-center gap-2">
         {children}
-        
-        <Select 
-          value={itemsPerPage.toString()} 
+
+        <Select
+          value={itemsPerPage.toString()}
           onValueChange={(value) => onItemsPerPageChange(Number(value))}
         >
           <SelectTrigger className="w-[70px] h-9">
@@ -58,6 +59,8 @@ export function PageHeader({
             Refresh
           </Button>
         )}
+
+        {exportButton}
 
         {showCreateButton && onCreateClick && (
           <Button onClick={onCreateClick} size="sm">
