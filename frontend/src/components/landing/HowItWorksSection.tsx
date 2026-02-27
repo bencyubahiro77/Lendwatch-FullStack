@@ -1,33 +1,6 @@
 import { motion } from 'framer-motion';
 import { AnimatedSection } from './AnimatedSection';
-import { UserPlus, LayoutDashboard, BrainCircuit, BadgeCheck } from 'lucide-react';
-
-const steps = [
-    {
-        icon: UserPlus,
-        number: '01',
-        title: 'Create Your Account',
-        description: 'Sign up in minutes with secure authentication. Set up your lender profile and configure your preferences.',
-    },
-    {
-        icon: LayoutDashboard,
-        number: '02',
-        title: 'Add Borrowers & Loans',
-        description: 'Easily add borrowers and create loan agreements with amounts, schedules, and repayment terms.',
-    },
-    {
-        icon: BrainCircuit,
-        number: '03',
-        title: 'Get AI Recommendations',
-        description: 'Our AI analyzes repayment patterns and risk factors to give you data-driven lending insights.',
-    },
-    {
-        icon: BadgeCheck,
-        number: '04',
-        title: 'Collect Payments Instantly',
-        description: 'Receive payments via MTN MoMo. Track every transaction automatically in real-time.',
-    },
-];
+import { steps } from './stats';
 
 export function HowItWorksSection() {
     return (

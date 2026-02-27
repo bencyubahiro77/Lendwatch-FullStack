@@ -1,28 +1,8 @@
 import { AnimatedSection } from './AnimatedSection';
 import { FAQItem } from './FAQItem';
+import { faqs } from './stats';
 
-const faqs = [
-  {
-    question: 'What is Credora?',
-    answer: 'Credora is a comprehensive loan management platform that helps individuals and businesses track loans, manage borrowers, and make data-driven lending decisions with AI-powered insights.',
-  },
-  {
-    question: 'How does the AI recommendation system work?',
-    answer: 'Our AI analyzes borrower repayment patterns, loan history, and risk factors to provide intelligent recommendations on lending limits and creditworthiness, helping you make smarter decisions.',
-  },
-  {
-    question: 'Is my financial data secure?',
-    answer: 'Absolutely. We use bank-grade encryption, secure authentication with HttpOnly cookies, and follow industry best practices to ensure your data is protected at all times.',
-  },
-  {
-    question: 'Does Credora integrate with Mobile Money?',
-    answer: 'Yes! We support MTN Mobile Money (MoMo) integration for seamless payment processing and automated loan repayment tracking.',
-  },
-  {
-    question: 'Can I access Credora on mobile devices?',
-    answer: 'Yes, Credora is fully responsive and works perfectly on all devices - smartphones, tablets, and desktops.',
-  },
-];
+
 
 export function FAQSection() {
   return (

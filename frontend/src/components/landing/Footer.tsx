@@ -1,30 +1,7 @@
-import { Layers, Github, Twitter, Linkedin } from 'lucide-react';
+import { Layers } from 'lucide-react';
+import { footerLinks, socials } from './stats';
 
-const currentYear = new Date().getFullYear();
-
-const footerLinks = {
-  company: [
-    { label: 'Our Story', href: '#' },
-    { label: 'Careers', href: '#' },
-    { label: 'Contact', href: 'mailto:bencyubahiro77@gmail.com' },
-  ],
-  features: [
-    { label: 'Loan Tracking', href: '#features' },
-    { label: 'AI Insights', href: '#features' },
-    { label: 'MoMo Integration', href: '#features' },
-  ],
-  resources: [
-    { label: 'Documentation', href: '#' },
-    { label: 'Help Center', href: '#faq' },
-    { label: 'Privacy Policy', href: '#' },
-  ],
-};
-
-const socials = [
-  { icon: Github, href: '#', label: 'GitHub' },
-  { icon: Twitter, href: '#', label: 'Twitter' },
-  { icon: Linkedin, href: '#', label: 'LinkedIn' },
-];
+const currentYear = new Date().getFullYear(); 
 
 export function Footer() {
   return (

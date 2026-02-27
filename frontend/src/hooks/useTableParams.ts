@@ -27,8 +27,8 @@ export function useTableParams(options: UseTableParamsOptions = {}) {
 
             // Reset page to 1 if we're filtering or searching (unless page is explicitly updated)
             if (
-                !updates.hasOwnProperty('page') &&
-                (updates.hasOwnProperty('search') || updates.hasOwnProperty('roleFilter'))
+                !Object.prototype.hasOwnProperty.call(updates, 'page') &&
+                (Object.prototype.hasOwnProperty.call(updates, 'search') || Object.prototype.hasOwnProperty.call(updates, 'roleFilter'))
             ) {
                 newParams.set('page', '1');
             }

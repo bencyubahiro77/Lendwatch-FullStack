@@ -1,14 +1,9 @@
 import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
-import { ArrowRight, Star, TrendingUp, User, Shield, Zap } from 'lucide-react';
+import { ArrowRight, Star, TrendingUp, User, Shield } from 'lucide-react';
+import { stats } from './stats';
 
-const stats = [
-  { value: '500+', label: 'Active Users' },
-  { value: '$2M+', label: 'Loans Tracked' },
-  { value: '99.9%', label: 'Uptime' },
-  { value: '40%', label: 'Fewer Defaults' },
-];
 
 export function HeroSection() {
   const navigate = useNavigate();

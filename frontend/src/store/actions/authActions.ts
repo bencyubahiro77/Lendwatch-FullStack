@@ -99,7 +99,7 @@ export const checkAuth = createAsyncThunk(
       const user = userAction.payload as User;
       return { user, access_token: token };
 
-    } catch (error) {
+    } catch {
       localStorage.removeItem('access_token');
       return rejectWithValue('Not authenticated');
     }

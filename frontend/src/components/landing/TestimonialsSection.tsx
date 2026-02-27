@@ -1,23 +1,7 @@
 import { AnimatedSection } from './AnimatedSection';
 import { TestimonialCard } from './TestimonialCard';
+import { testimonials } from './stats';
 
-const testimonials = [
-  {
-    name: 'Sarah Williams',
-    role: 'Small Business Owner',
-    content: 'Credora transformed how I manage my business loans. The AI insights help me make better lending decisions, and the MoMo integration makes repayments effortless.',
-  },
-  {
-    name: 'David Smith',
-    role: 'Microfinance Manager',
-    content: "The analytics dashboard gives us complete visibility into our loan portfolio. We've reduced defaults by 40% since implementing Credora.",
-  },
-  {
-    name: 'Amina Hassan',
-    role: 'Financial Advisor',
-    content: "I recommend Credora to all my clients who lend money. It's professional, secure, and the automation saves hours every week.",
-  },
-];
 
 export function TestimonialsSection() {
   return (

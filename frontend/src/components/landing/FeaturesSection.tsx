@@ -1,45 +1,6 @@
-import { Wallet, BarChart3, Brain, CreditCard, Lock, Zap } from 'lucide-react';
 import { AnimatedSection } from './AnimatedSection';
 import { FeatureCard } from './FeatureCard';
-
-const features = [
-  {
-    icon: Wallet,
-    title: 'Smart Loan Tracking',
-    description: 'Track all your loans in one unified dashboard. Monitor amounts, due dates, and repayment status with real-time updates.',
-    gradient: 'from-blue-500/15 to-blue-500/5',
-  },
-  {
-    icon: Brain,
-    title: 'AI-Powered Insights',
-    description: 'Get intelligent recommendations on lending limits and risk assessment based on borrower behavior and repayment history.',
-    gradient: 'from-violet-500/15 to-violet-500/5',
-  },
-  {
-    icon: CreditCard,
-    title: 'Mobile Money Integration',
-    description: 'Seamlessly integrate with MTN MoMo for instant payments and automated loan repayment tracking.',
-    gradient: 'from-emerald-500/15 to-emerald-500/5',
-  },
-  {
-    icon: Lock,
-    title: 'Bank-Grade Security',
-    description: 'Your financial data is protected with industry-leading encryption and secure authentication protocols.',
-    gradient: 'from-amber-500/15 to-amber-500/5',
-  },
-  {
-    icon: BarChart3,
-    title: 'Advanced Analytics',
-    description: 'Visualize your lending portfolio with beautiful charts, trends, and comprehensive financial reports.',
-    gradient: 'from-sky-500/15 to-sky-500/5',
-  },
-  {
-    icon: Zap,
-    title: 'Instant Notifications',
-    description: 'Get real-time alerts for due dates, payments received, and important loan status changes.',
-    gradient: 'from-rose-500/15 to-rose-500/5',
-  },
-];
+import { features } from './stats';
 
 export function FeaturesSection() {
   return (
