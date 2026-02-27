@@ -64,7 +64,7 @@ export default function SettingPage() {
                     variant: 'destructive'
                 });
             }
-        } catch (error) {
+        } catch {
             toast({ title: 'Error', description: 'An unexpected error occurred', variant: 'destructive' });
         } finally {
             setIsLoading(false);

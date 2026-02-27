@@ -1,6 +1,5 @@
 import { AnimatedSection } from './AnimatedSection';
-
-const companies = ['ACME Corp', 'TechFlow', 'FinanceHub', 'PayStream', 'LoanPro'];
+import { companies } from './stats';
 
 export function TrustSection() {
   return (

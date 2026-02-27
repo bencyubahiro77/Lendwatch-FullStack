@@ -1,63 +1,36 @@
-import { Wallet, BarChart3, Brain, CreditCard, Lock, Zap } from 'lucide-react';
 import { AnimatedSection } from './AnimatedSection';
 import { FeatureCard } from './FeatureCard';
-
-const features = [
-  {
-    icon: Wallet,
-    title: 'Smart Loan Tracking',
-    description: 'Track all your loans in one unified dashboard. Monitor amounts, due dates, and repayment status with real-time updates.',
-  },
-  {
-    icon: Brain,
-    title: 'AI-Powered Insights',
-    description: 'Get intelligent recommendations on lending limits and risk assessment based on borrower behavior and repayment history.',
-  },
-  {
-    icon: CreditCard,
-    title: 'Mobile Money Integration',
-    description: 'Seamlessly integrate with MTN MoMo for instant payments and automated loan repayment tracking.',
-  },
-  {
-    icon: Lock,
-    title: 'Bank-Grade Security',
-    description: 'Your financial data is protected with industry-leading encryption and secure authentication protocols.',
-  },
-  {
-    icon: BarChart3,
-    title: 'Advanced Analytics',
-    description: 'Visualize your lending portfolio with beautiful charts, trends, and comprehensive financial reports.',
-  },
-  {
-    icon: Zap,
-    title: 'Instant Notifications',
-    description: 'Get real-time alerts for due dates, payments received, and important loan status changes.',
-  },
-];
+import { features } from './stats';
 
 export function FeaturesSection() {
   return (
-    <section className="py-8 md:py-16 bg-primary/5 dark:bg-primary/5">
-      <div className="container mx-auto px-6 md:px-8 lg:px-12">
-        <AnimatedSection className="text-center mb-16">
-          <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold mb-4">
-            What Makes Us Stand Out
-            <br />
-            <span className="text-primary">in Financial Innovation</span>
+    <section id="features" className="py-20 md:py-28 relative">
+      {/* Subtle background */}
+      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-primary/3 to-transparent pointer-events-none" />
+
+      <div className="container mx-auto px-6 md:px-8 lg:px-12 relative">
+        <AnimatedSection className="text-center mb-14">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 dark:bg-primary/20 border border-primary/20 text-primary text-xs font-semibold uppercase tracking-wider mb-5">
+            Features
+          </div>
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold mb-4 tracking-tight">
+            Everything You Need to{' '}
+            <span className="text-primary">Lend with Confidence</span>
           </h2>
-          <p className="text-base md:text-lg text-muted-foreground max-w-3xl mx-auto">
-            Discover advanced solutions that simplify your financial journey and drive success
+          <p className="text-base md:text-lg text-muted-foreground max-w-2xl mx-auto">
+            Powerful tools designed to simplify your financial management and help you make smarter lending decisions.
           </p>
         </AnimatedSection>
-        
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6">
           {features.map((feature, index) => (
             <FeatureCard
               key={index}
               icon={feature.icon}
               title={feature.title}
               description={feature.description}
-              delay={index * 0.1}
+              gradient={feature.gradient}
+              delay={index * 0.08}
             />
           ))}
         </div>

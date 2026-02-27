@@ -6,6 +6,7 @@ export { Navbar } from './Navbar';
 export { HeroSection } from './HeroSection';
 export { TrustSection } from './TrustSection';
 export { FeaturesSection } from './FeaturesSection';
+export { HowItWorksSection } from './HowItWorksSection';
 export { TestimonialsSection } from './TestimonialsSection';
 export { FAQSection } from './FAQSection';
 export { CTASection } from './CTASection';

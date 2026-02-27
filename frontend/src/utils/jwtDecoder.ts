@@ -12,7 +12,7 @@ export function decodeJWT(token: string): any {
     const decoded = JSON.parse(atob(payload.replace(/-/g, '+').replace(/_/g, '/')));
     
     return decoded;
-  } catch (error) {
+  } catch{
     return null;
   }
 }

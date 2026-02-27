@@ -1,38 +1,55 @@
 import { useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Sparkles } from 'lucide-react';
 import { AnimatedSection } from './AnimatedSection';
 
 export function CTASection() {
   const navigate = useNavigate();
 
   return (
-    <section className="py-20 md:py-32">
+    <section className="py-20 md:py-28">
       <AnimatedSection>
         <div className="container mx-auto px-6 md:px-8 lg:px-12">
-          <div className="relative overflow-hidden bg-gradient-to-br from-primary via-primary to-primary/80 rounded-3xl p-12 md:p-16 text-center">
-            {/* Decorative elements */}
-            <div className="absolute top-0 left-0 w-64 h-64 bg-white/10 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2" />
-            <div className="absolute bottom-0 right-0 w-64 h-64 bg-white/10 rounded-full blur-3xl translate-x-1/2 translate-y-1/2" />
-            
-            <div className="relative z-10">
-              <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-white mb-6">
-                Start Your Financial
+          <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-primary via-primary/90 to-blue-600 p-12 md:p-16 text-center shadow-2xl shadow-primary/20">
+            {/* Decorative orbs */}
+            <div className="absolute top-0 left-0 w-64 h-64 bg-white/10 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2 pointer-events-none" />
+            <div className="absolute bottom-0 right-0 w-72 h-72 bg-white/10 rounded-full blur-3xl translate-x-1/2 translate-y-1/2 pointer-events-none" />
+            <div className="absolute top-1/2 left-1/4 w-40 h-40 bg-white/5 rounded-full blur-2xl pointer-events-none" />
+
+            <div className="relative z-10 max-w-2xl mx-auto space-y-6">
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 text-white text-xs font-semibold uppercase tracking-wider backdrop-blur-sm">
+                <Sparkles className="h-3.5 w-3.5" />
+                Join 500+ Users Today
+              </div>
+
+              <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight">
+                Start Managing Your Loans
                 <br />
-                Journey with Credora!
+                <span className="text-white/80 font-semibold">with Credora Today</span>
               </h2>
-              <p className="text-base md:text-lg text-white/90 mb-8 max-w-2xl mx-auto">
-                Join thousands of users who trust Credora to manage their lending activities
+
+              <p className="text-white/80 text-base md:text-lg">
+                Join thousands of users who trust Credora to manage their lending activities — for free.
               </p>
-              <Button 
-                size="lg" 
-                variant="secondary" 
-                onClick={() => navigate('/signup')}
-                className="rounded-full shadow-xl group"
-              >
-                Get Started Now
-                <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
-              </Button>
+
+              <div className="flex flex-col sm:flex-row gap-3 justify-center pt-2">
+                <Button
+                  size="lg"
+                  onClick={() => navigate('/signup')}
+                  className="rounded-full bg-white text-primary hover:bg-white/90 shadow-xl font-semibold group transition-all"
+                >
+                  Get Started — It's Free
+                  <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
+                </Button>
+                <Button
+                  size="lg"
+                  variant="outline"
+                  onClick={() => navigate('/login')}
+                  className="rounded-full bg-white text-primary hover:bg-white/90 shadow-xl font-semibold group transition-all"
+                >
+                  Sign In
+                </Button>
+              </div>
             </div>
           </div>
         </div>
