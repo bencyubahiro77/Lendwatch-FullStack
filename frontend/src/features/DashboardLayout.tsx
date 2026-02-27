@@ -17,7 +17,7 @@ export default function DashboardLayout() {
 
   const handleLogout = async () => {
     await dispatch(logout());
-    navigate('/login');
+    navigate('/');
   };
 
   const navItems = [
