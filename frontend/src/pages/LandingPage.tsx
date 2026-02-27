@@ -1,9 +1,11 @@
 import {
   Navbar,
   HeroSection,
-  // TrustSection,
   FeaturesSection,
+  HowItWorksSection,
+  TestimonialsSection,
   FAQSection,
+  CTASection,
   Footer
 } from '@/components/landing';
 
@@ -12,9 +14,11 @@ export default function LandingPage() {
     <div className="min-h-screen bg-background">
       <Navbar />
       <HeroSection />
-      {/* <TrustSection /> */}
       <FeaturesSection />
+      <HowItWorksSection />
+      <TestimonialsSection />
       <FAQSection />
+      <CTASection />
       <Footer />
     </div>
   );
