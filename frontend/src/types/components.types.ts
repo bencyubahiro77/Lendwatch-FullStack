@@ -73,6 +73,7 @@ export interface PageHeaderProps {
   itemsPerPage: number;
   onItemsPerPageChange: (value: number) => void;
   children?: ReactNode;
+  exportButton?: ReactNode;
   showCreateButton?: boolean;
 }
 

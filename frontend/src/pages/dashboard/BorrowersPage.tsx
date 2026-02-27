@@ -4,12 +4,20 @@ import { BorrowerFilters } from '@/features/borrowers/BorrowerFilters';
 import { DeleteConfirmDialog } from '@/components/shared/DeleteConfirmDialog';
 import { PageHeader } from '@/components/shared/PageHeader';
 import { DataTableContainer } from '@/components/shared/DataTableContainer';
+import { ExportButton } from '@/components/shared/ExportButton';
 import { useAppSelector } from '@/store/hooks';
 import { fetchBorrowers, createBorrower, updateBorrower, deleteBorrower, isCacheValid, invalidateCache } from '@/store/slices/borrowersSlice';
 import { useDataManagement } from '@/hooks/useDataManagement';
 import { useTableParams } from '@/hooks/useTableParams';
 import { sortData, filterBySearch } from '@/utils/dataUtils';
 import type { Borrower } from '@/types';
+import type { ExportColumn } from '@/utils/exportUtils';
+
+const BORROWER_EXPORT_COLUMNS: ExportColumn<Borrower>[] = [
+  { header: 'Name', accessor: (b) => b.name },
+  { header: 'Phone', accessor: (b) => b.phone },
+  { header: 'Created At', accessor: (b) => new Date(b.created_at).toLocaleDateString() },
+];
 
 export default function BorrowersPage() {
   const { borrowers, isLoading, lastFetched } = useAppSelector((state) => state.borrowers);
@@ -80,6 +88,15 @@ export default function BorrowersPage() {
         isLoading={isLoading}
         itemsPerPage={limit}
         onItemsPerPageChange={setLimit}
+        exportButton={
+          <ExportButton
+            data={sortedBorrowers}
+            columns={BORROWER_EXPORT_COLUMNS}
+            filename="borrowers"
+            pdfTitle="Borrowers Report — Credora"
+            disabled={isLoading}
+          />
+        }
       >
         <BorrowerFilters
           search={search}

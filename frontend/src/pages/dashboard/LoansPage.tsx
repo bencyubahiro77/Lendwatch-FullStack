@@ -5,6 +5,7 @@ import { LoanFilters } from '@/features/loans/LoanFilters';
 import { DeleteConfirmDialog } from '@/components/shared/DeleteConfirmDialog';
 import { PageHeader } from '@/components/shared/PageHeader';
 import { DataTableContainer } from '@/components/shared/DataTableContainer';
+import { ExportButton } from '@/components/shared/ExportButton';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { fetchLoans, createLoan, updateLoan, deleteLoan, isCacheValid as isLoansCacheValid, invalidateCache as invalidateLoansCache } from '@/store/slices/loansSlice';
 import { fetchBorrowers, isCacheValid as isBorrowersCacheValid } from '@/store/slices/borrowersSlice';
@@ -12,6 +13,16 @@ import { useDataManagement } from '@/hooks/useDataManagement';
 import { useTableParams } from '@/hooks/useTableParams';
 import { sortData, filterBySearch, filterByField, applyFilters } from '@/utils/dataUtils';
 import type { Loan } from '@/types';
+import type { ExportColumn } from '@/utils/exportUtils';
+
+const LOAN_EXPORT_COLUMNS: ExportColumn<Loan>[] = [
+  { header: 'Borrower', accessor: (l) => l.borrower?.name ?? '' },
+  { header: 'Amount (RWF)', accessor: (l) => l.amount },
+  { header: 'Total Payable', accessor: (l) => l.total_payable ?? '' },
+  { header: 'Interest Rate', accessor: (l) => l.interest_rate ?? '' },
+  { header: 'Status', accessor: (l) => l.status },
+  { header: 'Due Date', accessor: (l) => l.due_date ?? '' },
+];
 
 export default function LoansPage() {
   const dispatch = useAppDispatch();
@@ -99,6 +110,15 @@ export default function LoansPage() {
         isLoading={isLoading}
         itemsPerPage={limit}
         onItemsPerPageChange={setLimit}
+        exportButton={
+          <ExportButton
+            data={sortedLoans}
+            columns={LOAN_EXPORT_COLUMNS}
+            filename="loans"
+            pdfTitle="Loans Report — Credora"
+            disabled={isLoading}
+          />
+        }
       >
         <LoanFilters
           search={search}
