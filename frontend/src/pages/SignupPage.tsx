@@ -76,7 +76,6 @@ export default function SignupPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (validate()) {
-      // eslint-disable-next-line @typescript-eslint/no-unused-vars
       const { phone_prefix, phone_number, confirm_password: _confirm, ...rest } = formData;
       const result = await dispatch(register({ ...rest, phone_number: `${phone_prefix}${phone_number}` }));
       if (register.fulfilled.match(result)) {
