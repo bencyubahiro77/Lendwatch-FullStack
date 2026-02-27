@@ -1,49 +1,55 @@
 from app.db.models.loan import Loan
 from app.db.models.borrower import Borrower
 from app.db.models.loanStatus import LoanStatus
-from tortoise.functions import Sum
 from tortoise.functions import Count
 from datetime import datetime, timedelta
+
 
 class DashboardService:
     @staticmethod
     async def get_summary(user_id: int):
         # Count total borrowers
         total_borrowers = await Borrower.filter(user_id=user_id).count()
-        
-        # Calculate total loan amount (excluding PAID loans)
-        amount_rows = await Loan.filter(
-            borrower__user_id=user_id,
-        ).exclude(
-            status=LoanStatus.PAID
-        ).values("amount")
 
-        total_loan_amount_raw = sum(
-            float(row["amount"]) for row in amount_rows
-            if row["amount"] is not None
-        )
+        # Fetch all loan amounts and statuses in a single query
+        all_loans = await Loan.filter(
+            borrower__user_id=user_id
+        ).values("amount", "status")
+
+        pending_count = 0
+        overdue_count = 0
+        paid_count = 0
+        total_loan_amount_raw = 0.0
+
+        for row in all_loans:
+            s = row["status"]
+            if s == LoanStatus.PENDING:
+                pending_count += 1
+                total_loan_amount_raw += float(row["amount"] or 0)
+            elif s == LoanStatus.OVERDUE:
+                overdue_count += 1
+                total_loan_amount_raw += float(row["amount"] or 0)
+            elif s == LoanStatus.PAID:
+                paid_count += 1
+
+        total_loans = pending_count + overdue_count + paid_count
         total_loan_amount = round(total_loan_amount_raw, 2)
-        
-        # Count active loans (PENDING or OVERDUE)
-        total_active_loans = await Loan.filter(
-            borrower__user_id=user_id,
-            status__in=[LoanStatus.PENDING, LoanStatus.OVERDUE]
-        ).count()
-        
-        # Count overdue loans
-        total_overdue_loans = await Loan.filter(
-            borrower__user_id=user_id,
-            status=LoanStatus.OVERDUE
-        ).count()
+        total_active_loans = pending_count + overdue_count
 
         return {
             "total_borrowers": total_borrowers,
             "total_active_loans": total_active_loans,
             "total_loan_amount": total_loan_amount,
-            "total_overdue_loans": total_overdue_loans,
+            "total_overdue_loans": overdue_count,
+            "loan_status_breakdown": {
+                "pending": pending_count,
+                "overdue": overdue_count,
+                "paid": paid_count,
+                "total": total_loans,
+            },
             "recent_activity": await DashboardService.get_recent_activity(user_id),
             "top_borrowers": await DashboardService.get_top_borrowers(user_id),
-            "upcoming_loans": await DashboardService.get_upcoming_loans(user_id)
+            "upcoming_loans": await DashboardService.get_upcoming_loans(user_id),
         }
 
     @staticmethod
