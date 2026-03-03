@@ -6,7 +6,7 @@ const currentYear = new Date().getFullYear();
 export function Footer() {
   return (
     <footer className="border-t border-border/50 bg-card/20 dark:bg-card/10 backdrop-blur-sm">
-      <div className="container mx-auto px-6 md:px-8 lg:px-12 py-14">
+      <div className="container mx-auto px-5 sm:px-8 md:px-10 lg:px-16 xl:px-20 py-14 md:py-16">
         <div className="grid md:grid-cols-4 gap-10 mb-10">
           {/* Brand column */}
           <div className="space-y-4">

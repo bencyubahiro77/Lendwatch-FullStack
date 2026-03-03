@@ -5,11 +5,10 @@ import { features } from './stats';
 export function FeaturesSection() {
   return (
     <section id="features" className="py-20 md:py-28 relative">
-      {/* Subtle background */}
       <div className="absolute inset-0 bg-gradient-to-b from-transparent via-primary/3 to-transparent pointer-events-none" />
 
-      <div className="container mx-auto px-6 md:px-8 lg:px-12 relative">
-        <AnimatedSection className="text-center mb-14">
+      <div className="container mx-auto px-5 sm:px-8 md:px-10 lg:px-16 xl:px-20 relative">
+        <AnimatedSection className="text-center mb-16">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 dark:bg-primary/20 border border-primary/20 text-primary text-xs font-semibold uppercase tracking-wider mb-5">
             Features
           </div>
@@ -22,7 +21,7 @@ export function FeaturesSection() {
           </p>
         </AnimatedSection>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
           {features.map((feature, index) => (
             <FeatureCard
               key={index}

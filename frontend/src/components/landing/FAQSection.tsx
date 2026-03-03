@@ -7,9 +7,9 @@ import { faqs } from './stats';
 export function FAQSection() {
   return (
     <section id="faq" className="py-20 md:py-28 bg-primary/5 dark:bg-primary/5">
-      <div className="container mx-auto px-6 md:px-8 lg:px-12">
+      <div className="container mx-auto px-5 sm:px-8 md:px-10 lg:px-16 xl:px-20">
         <div className="max-w-5xl mx-auto">
-          <AnimatedSection className="text-center mb-14">
+          <AnimatedSection className="text-center mb-16">
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 dark:bg-primary/20 border border-primary/20 text-primary text-xs font-semibold uppercase tracking-wider mb-5">
               FAQ
             </div>
@@ -24,7 +24,7 @@ export function FAQSection() {
 
           <div className="gap-8 mb-12">
             <div className="lg:col-span-2">
-              <div className="bg-card/50 backdrop-blur-sm rounded-2xl border border-border/50 p-6 md:p-8">
+              <div className="bg-card/50 backdrop-blur-sm rounded-2xl border border-border/50 p-7 md:p-10">
                 {faqs.map((faq, index) => (
                   <FAQItem
                     key={index}

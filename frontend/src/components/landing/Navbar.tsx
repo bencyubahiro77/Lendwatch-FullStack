@@ -26,7 +26,7 @@ export function Navbar() {
           : 'bg-transparent'
       }`}
     >
-      <div className="container mx-auto px-6 sm:px-8 lg:px-12 py-4">
+      <div className="container mx-auto px-5 sm:px-8 lg:px-16 xl:px-20 py-4">
         <div className="flex justify-between items-center">
           {/* Logo */}
           <motion.a
@@ -102,7 +102,7 @@ export function Navbar() {
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -10 }}
-          className="md:hidden border-t border-border/50 bg-background/95 backdrop-blur-xl px-6 py-4 space-y-1"
+          className="md:hidden border-t border-border/50 bg-background/95 backdrop-blur-xl px-5 sm:px-8 py-4 space-y-1"
         >
           {navLinks.map((link) => (
             <a

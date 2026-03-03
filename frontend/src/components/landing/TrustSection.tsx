@@ -4,7 +4,7 @@ import { companies } from './stats';
 export function TrustSection() {
   return (
     <AnimatedSection className="py-12 ">
-      <div className="container mx-auto px-6 md:px-8 lg:px-12">
+      <div className="container mx-auto px-5 sm:px-8 md:px-10 lg:px-16 xl:px-20">
         <p className="text-center text-sm text-muted-foreground mb-8">
           Trusted by Over 1,000 Clients Worldwide
         </p>

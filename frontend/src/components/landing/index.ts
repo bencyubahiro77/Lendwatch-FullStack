@@ -1,13 +1,13 @@
 export { AnimatedSection } from './AnimatedSection';
+export { CommunitySection } from './CommunitySection';
+export { AnimatedStat } from './AnimatedStat';
 export { FeatureCard } from './FeatureCard';
-export { TestimonialCard } from './TestimonialCard';
 export { FAQItem } from './FAQItem';
 export { Navbar } from './Navbar';
 export { HeroSection } from './HeroSection';
 export { TrustSection } from './TrustSection';
 export { FeaturesSection } from './FeaturesSection';
 export { HowItWorksSection } from './HowItWorksSection';
-export { TestimonialsSection } from './TestimonialsSection';
 export { FAQSection } from './FAQSection';
 export { CTASection } from './CTASection';
 export { Footer } from './Footer';

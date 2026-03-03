@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { register } from '@/store/slices/authSlice';
 import { Button } from '@/components/ui/button';
-import { Layers, CheckCircle, ArrowLeft, Users, BarChart3, Shield } from 'lucide-react';
+import { Layers, CheckCircle, ArrowLeft, MapPin, BarChart3, Shield } from 'lucide-react';
 import DarkMode from '@/utils/darkmode';
 import { useFormValidation } from '@/hooks/useFormValidation';
 import { FormField } from '@/components/shared/FormField';
@@ -13,8 +13,8 @@ import { Label } from '@/components/ui/label';
 import { motion } from 'framer-motion';
 
 const highlights = [
-  { icon: Users, text: '500+ active lenders trust Credora' },
-  { icon: BarChart3, text: 'AI-driven analytics built in' },
+  { icon: MapPin, text: 'Built for Rwanda\'s lending community' },
+  { icon: BarChart3, text: 'Real-time portfolio tracking & analytics' },
   { icon: Shield, text: 'Your data is always encrypted' },
 ];
 
@@ -134,7 +134,7 @@ export default function SignupPage() {
               Start managing loans like a pro
             </h2>
             <p className="text-white/75 text-lg leading-relaxed">
-              Join hundreds of lenders who use Credora to track their portfolios, reduce defaults, and get paid faster.
+              Credora is built for Rwandan lenders — track your portfolio, reduce defaults, and get paid faster via MoMo.
             </p>
           </div>
           <div className="space-y-4">
@@ -148,18 +148,11 @@ export default function SignupPage() {
             ))}
           </div>
 
-          {/* Social proof numbers */}
-          <div className="grid grid-cols-3 gap-4 pt-4 border-t border-white/20">
-            {[
-              { value: '500+', label: 'Users' },
-              { value: '$2M+', label: 'Tracked' },
-              { value: '40%', label: 'Less Defaults' },
-            ].map((s) => (
-              <div key={s.label} className="text-center">
-                <p className="text-2xl font-extrabold text-white">{s.value}</p>
-                <p className="text-white/60 text-xs mt-0.5">{s.label}</p>
-              </div>
-            ))}
+          {/* Honest early-access note */}
+          <div className="pt-4 border-t border-white/20">
+            <p className="text-white/60 text-sm leading-relaxed">
+              We're a growing startup — early users get free access and direct input into what we build next.
+            </p>
           </div>
         </div>
 
