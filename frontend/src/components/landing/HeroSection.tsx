@@ -317,7 +317,6 @@ export function HeroSection() {
               display={stat.display}
               label={stat.label}
               delay={0.1 + i * 0.15}
-              className="text-center md:text-left"
             />
           ))}
         </div>
