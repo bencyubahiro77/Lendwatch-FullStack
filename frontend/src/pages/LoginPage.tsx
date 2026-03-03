@@ -92,7 +92,7 @@ export default function LoginPage() {
               Welcome back to smarter lending
             </h2>
             <p className="text-white/75 text-lg leading-relaxed">
-              Sign in to manage your loan portfolio, track borrowers, and get AI-powered insights — all in one place.
+              Sign in to manage your loan portfolio, track borrowers, and collect payments via MoMo — all in one place.
             </p>
           </div>
 
@@ -108,18 +108,19 @@ export default function LoginPage() {
           </div>
         </div>
 
-        {/* Bottom quote */}
-        <div className="relative bg-white/10 backdrop-blur-sm rounded-2xl p-5 border border-white/15">
-          <p className="text-white/90 text-sm leading-relaxed italic">
-            "Credora reduced our loan defaults by 40% in just one quarter. The AI insights are a game changer."
-          </p>
-          <div className="mt-3 flex items-center gap-2">
-            <div className="w-7 h-7 rounded-full bg-white/20 flex items-center justify-center text-white text-xs font-bold">D</div>
-            <div>
-              <p className="text-white text-xs font-semibold">David Smith</p>
-              <p className="text-white/60 text-xs">Microfinance Manager</p>
+        {/* What's inside */}
+        <div className="relative bg-white/10 backdrop-blur-sm rounded-2xl p-5 border border-white/15 space-y-3">
+          <p className="text-white/70 text-xs font-semibold uppercase tracking-wider mb-1">What's waiting for you</p>
+          {[
+            'Full loan portfolio dashboard',
+            'Borrower tracking & repayment history',
+            'MTN MoMo payment integration',
+          ].map((item) => (
+            <div key={item} className="flex items-center gap-2.5">
+              <div className="w-1.5 h-1.5 rounded-full bg-white/60 flex-shrink-0" />
+              <p className="text-white/85 text-sm">{item}</p>
             </div>
-          </div>
+          ))}
         </div>
       </div>
 

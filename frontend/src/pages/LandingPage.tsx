@@ -3,7 +3,7 @@ import {
   HeroSection,
   FeaturesSection,
   HowItWorksSection,
-  TestimonialsSection,
+  CommunitySection,
   FAQSection,
   CTASection,
   Footer
@@ -16,7 +16,7 @@ export default function LandingPage() {
       <HeroSection />
       <FeaturesSection />
       <HowItWorksSection />
-      <TestimonialsSection />
+      <CommunitySection />
       <FAQSection />
       <CTASection />
       <Footer />

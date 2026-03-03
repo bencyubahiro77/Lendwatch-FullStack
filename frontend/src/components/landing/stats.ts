@@ -1,10 +1,10 @@
 import { Wallet, BarChart3, Brain, CreditCard, Lock, Zap, Github, Twitter, Linkedin,UserPlus, LayoutDashboard, BrainCircuit, BadgeCheck  } from 'lucide-react';
 
 export const stats = [
-    { value: '500+', label: 'Active Users' },
-    { value: '$2M+', label: 'Loans Tracked' },
-    { value: '99.9%', label: 'Uptime' },
-    { value: '40%', label: 'Fewer Defaults' },
+    { display: '50+',       label: 'Active Users'   },
+    { display: 'RWF 2M+',  label: 'Loans Tracked'  },
+    { display: '99.9%',    label: 'Uptime'          },
+    { display: '40%',      label: 'Fewer Defaults'  },
 ];
 
 export const faqs = [
@@ -123,26 +123,9 @@ export const steps = [
 export const navLinks = [
   { label: 'Features', href: '#features' },
   { label: 'How It Works', href: '#how-it-works' },
-  { label: 'Testimonials', href: '#testimonials' },
+  { label: 'Community', href: '#community' },
   { label: 'FAQ', href: '#faq' },
 ];
 
-export const testimonials = [
-  {
-    name: 'Sarah Williams',
-    role: 'Small Business Owner',
-    content: 'Credora transformed how I manage my business loans. The AI insights help me make better lending decisions, and the MoMo integration makes repayments effortless.',
-  },
-  {
-    name: 'David Smith',
-    role: 'Microfinance Manager',
-    content: "The analytics dashboard gives us complete visibility into our loan portfolio. We've reduced defaults by 40% since implementing Credora.",
-  },
-  {
-    name: 'Amina Hassan',
-    role: 'Financial Advisor',
-    content: "I recommend Credora to all my clients who lend money. It's professional, secure, and the automation saves hours every week.",
-  },
-];
 
 export const companies = ['ACME Corp', 'TechFlow', 'FinanceHub', 'PayStream', 'LoanPro'];

@@ -9,8 +9,8 @@ export function HowItWorksSection() {
             <div className="absolute inset-0 bg-gradient-to-b from-primary/5 via-background to-background dark:from-primary/10 pointer-events-none" />
             <div className="absolute right-0 top-1/2 -translate-y-1/2 w-1/2 h-96 bg-primary/5 dark:bg-primary/10 rounded-full blur-3xl pointer-events-none" />
 
-            <div className="container mx-auto px-6 md:px-8 lg:px-12 relative">
-                <AnimatedSection className="text-center mb-14">
+            <div className="container mx-auto px-5 sm:px-8 md:px-10 lg:px-16 xl:px-20 relative">
+                <AnimatedSection className="text-center mb-16">
                     <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 dark:bg-primary/20 border border-primary/20 text-primary text-xs font-semibold uppercase tracking-wider mb-5">
                         How It Works
                     </div>
@@ -23,8 +23,7 @@ export function HowItWorksSection() {
                     </p>
                 </AnimatedSection>
 
-                <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8 relative">
-                    {/* Connecting line (desktop only) */}
+                <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10 relative">
                     <div className="hidden lg:block absolute top-10 left-[12.5%] right-[12.5%] h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent z-0 pointer-events-none" />
 
                     {steps.map((step, index) => (
