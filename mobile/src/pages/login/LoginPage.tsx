@@ -7,7 +7,6 @@ import {
   StyleSheet,
   KeyboardAvoidingView,
   Platform,
-  ActivityIndicator,
   StatusBar,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -18,6 +17,7 @@ import { DarkTheme, LightTheme } from "../../utils/colors";
 import { makeStyles } from "./LoginPage.styles";
 import { FormField } from "../../components/shared/FormField";
 import { OTPInput } from "../../components/shared/OTPInput";
+import { Button } from "../../components/ui/Button";
 import { TRUST_BADGES } from "../../components/landing/data";
 
 type Step = "credentials" | "otp";
@@ -133,14 +133,12 @@ export default function LoginPage() {
               <Text style={styles.logoText}>Credora</Text>
             </View>
 
-            {/* Card */}
-            <View style={styles.card}>
-              <View style={styles.cardGlow} />
+            <View style={styles.formArea}>
 
               {step === "credentials" ? (
                 <>
-                  <Text style={styles.cardTitle}>Welcome back</Text>
-                  <Text style={styles.cardSub}>Sign in to your account to continue</Text>
+                  <Text style={styles.cardTitle}>Login</Text>
+                  <Text style={styles.cardSub}>Sign in to your account</Text>
 
                   {apiError ? (
                     <View style={styles.errorBox}>
@@ -151,44 +149,35 @@ export default function LoginPage() {
 
                   <View style={styles.fields}>
                     <FormField
-                      label="Email address"
+                      label="Email"
                       value={email}
                       onChangeText={(v) => { setEmail(v); if (errors.email) setErrors((e) => ({ ...e, email: undefined })); }}
-                      placeholder="you@example.com"
+                      placeholder="Email address"
                       error={errors.email}
                       keyboardType="email-address"
                       autoCapitalize="none"
                       required
-                      dark={isDark}
                     />
                     <View style={styles.fieldGap} />
                     <FormField
                       label="Password"
                       value={password}
                       onChangeText={(v) => { setPassword(v); if (errors.password) setErrors((e) => ({ ...e, password: undefined })); }}
-                      placeholder="Enter your password"
+                      placeholder="Password"
                       error={errors.password}
                       secureTextEntry
                       required
-                      dark={isDark}
                     />
                   </View>
 
-                  <TouchableOpacity
-                    style={[styles.submitBtn, isLoading && styles.submitDisabled]}
+                  <Button
+                    title="Let me in"
                     onPress={handleContinue}
-                    disabled={isLoading}
-                    activeOpacity={0.85}
-                  >
-                    {isLoading ? (
-                      <ActivityIndicator size="small" color="#FFFFFF" />
-                    ) : (
-                      <>
-                        <Text style={styles.submitBtnText}>Continue</Text>
-                        <Ionicons name="arrow-forward" size={16} color="#FFFFFF" style={{ marginLeft: 8 }} />
-                      </>
-                    )}
-                  </TouchableOpacity>
+                    loading={isLoading}
+                    fullWidth
+                    size="lg"
+                    style={styles.submitBtn}
+                  />
                 </>
               ) : (
                 <>
@@ -211,21 +200,18 @@ export default function LoginPage() {
                   ) : null}
 
                   <View style={styles.otpWrapper}>
-                    <OTPInput value={otp} onChange={setOtp} dark={isDark} />
+                    <OTPInput value={otp} onChange={setOtp} />
                   </View>
 
-                  <TouchableOpacity
-                    style={[styles.submitBtn, (isLoading || otp.length < 6) && styles.submitDisabled]}
+                  <Button
+                    title="Sign In"
                     onPress={handleSignIn}
-                    disabled={isLoading || otp.length < 6}
-                    activeOpacity={0.85}
-                  >
-                    {isLoading ? (
-                      <ActivityIndicator size="small" color="#FFFFFF" />
-                    ) : (
-                      <Text style={styles.submitBtnText}>Sign In</Text>
-                    )}
-                  </TouchableOpacity>
+                    loading={isLoading}
+                    disabled={otp.length < 6}
+                    fullWidth
+                    size="lg"
+                    style={styles.submitBtn}
+                  />
 
                   <View style={styles.resendRow}>
                     {timer > 0 ? (
