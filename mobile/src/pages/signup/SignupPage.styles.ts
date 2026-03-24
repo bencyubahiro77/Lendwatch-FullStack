@@ -52,20 +52,9 @@ export function makeStyles(theme: ThemeColors, isDark: boolean) {
     },
     logoSub: { fontSize: 13, color: theme.textMuted },
 
-    // ── Card ──
-    card: {
-      backgroundColor: theme.glassBgMed,
-      borderWidth: 1, borderColor: theme.glassBorderStrong,
-      borderRadius: 28, padding: 24, overflow: "hidden",
-      shadowColor: "#000",
-      shadowOffset: { width: 0, height: 14 },
-      shadowOpacity: isDark ? 0.35 : 0.10,
-      shadowRadius: 28, elevation: 14,
-    },
-    cardGlow: {
-      position: "absolute", top: -60, right: -60,
-      width: 200, height: 200, borderRadius: 100,
-      backgroundColor: theme.primaryGlow,
+    // ── Form area (no card) ──
+    formArea: {
+      paddingHorizontal: 4,
     },
 
     // ── Error ──
@@ -124,16 +113,7 @@ export function makeStyles(theme: ThemeColors, isDark: boolean) {
     strengthLabel: { fontSize: 11, fontWeight: "700", minWidth: 36, textAlign: "right" },
 
     // ── Submit ──
-    submitBtn: {
-      backgroundColor: theme.primary,
-      height: 52, borderRadius: 16,
-      alignItems: "center", justifyContent: "center",
-      shadowColor: theme.primary,
-      shadowOffset: { width: 0, height: 8 },
-      shadowOpacity: 0.55, shadowRadius: 18, elevation: 10,
-    },
-    submitDisabled: { opacity: 0.45 },
-    submitBtnText: { color: "#FFFFFF", fontWeight: "700", fontSize: 15 },
+    submitBtn: {},
 
     // ── Footer ──
     cardDivider: { height: 1, backgroundColor: theme.glassBorder, marginVertical: 18 },

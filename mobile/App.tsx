@@ -1,33 +1,52 @@
 import "./global.css";
+import React, { useEffect } from "react";
 import { StatusBar } from "expo-status-bar";
 import { View, StyleSheet } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
+import { Provider } from "react-redux";
+import { store } from "./src/store";
 import { NavigationProvider, useNavigation } from "./src/context/NavigationContext";
 import { ThemeProvider, useTheme } from "./src/context/ThemeContext";
-import LandingPage from "./src/pages/landing/LandingPage";
+import { useAppDispatch } from "./src/store/hooks";
+import { checkAuth } from "./src/store/actions/authActions";
+import SplashScreen from "./src/pages/splash/SplashScreen";
 import LoginPage from "./src/pages/login/LoginPage";
 import SignupPage from "./src/pages/signup/SignupPage";
+import DashboardPage from "./src/pages/dashboard/DashboardPage";
 import SettingsPage from "./src/pages/settings/SettingsPage";
-import BottomTabBar from "./src/components/shared/BottomTabBar";
+import BottomTabBar from "./src/components/shared/BottomTabBar/BottomTabBar";
 
-const TAB_SCREENS = new Set(["landing", "settings"]);
+// Screens that show the bottom tab bar (ai uses the button but not the pill)
+const TAB_SCREENS = new Set(["dashboard", "borrowers", "loans", "users", "ai", "settings"]);
 
 function AppRouter() {
-  const { screen } = useNavigation();
+  const { screen, isLoggedIn, setLoggedIn, navigate } = useNavigation();
   const { isDark } = useTheme();
+  const dispatch = useAppDispatch();
 
-  const showTabBar = TAB_SCREENS.has(screen);
+  // On startup: restore session from secure storage
+  useEffect(() => {
+    dispatch(checkAuth()).then((result) => {
+      if (checkAuth.fulfilled.match(result)) {
+        setLoggedIn(true);
+        navigate("dashboard");
+      }
+    });
+  }, []);
+
+  const showTabBar = isLoggedIn && TAB_SCREENS.has(screen);
 
   const renderScreen = () => {
     switch (screen) {
-      case "login":
-        return <LoginPage />;
-      case "signup":
-        return <SignupPage />;
-      case "settings":
-        return <SettingsPage />;
-      default:
-        return <LandingPage />;
+      case "login":     return <LoginPage />;
+      case "signup":    return <SignupPage />;
+      case "dashboard":
+      case "borrowers":
+      case "loans":
+      case "users":
+      case "ai":        return <DashboardPage />;
+      case "settings":  return <SettingsPage />;
+      default:          return <SplashScreen />;
     }
   };
 
@@ -42,13 +61,15 @@ function AppRouter() {
 
 export default function App() {
   return (
-    <SafeAreaProvider>
-      <ThemeProvider>
-        <NavigationProvider>
-          <AppRouter />
-        </NavigationProvider>
-      </ThemeProvider>
-    </SafeAreaProvider>
+    <Provider store={store}>
+      <SafeAreaProvider>
+        <ThemeProvider>
+          <NavigationProvider>
+            <AppRouter />
+          </NavigationProvider>
+        </ThemeProvider>
+      </SafeAreaProvider>
+    </Provider>
   );
 }
 

@@ -5,10 +5,12 @@ import {
   ActivityIndicator,
   StyleSheet,
   View,
+  ViewStyle,
 } from "react-native";
-import { Colors } from "../../utils/colors";
+import { useTheme } from "../../context/ThemeContext";
+import { DarkTheme, LightTheme } from "../../utils/colors";
 
-type Variant = "primary" | "outline" | "ghost" | "white";
+type Variant = "primary" | "outline" | "ghost";
 type Size = "sm" | "md" | "lg";
 
 interface ButtonProps {
@@ -21,6 +23,7 @@ interface ButtonProps {
   fullWidth?: boolean;
   icon?: React.ReactNode;
   iconPosition?: "left" | "right";
+  style?: ViewStyle;
 }
 
 export function Button({
@@ -33,18 +36,30 @@ export function Button({
   fullWidth,
   icon,
   iconPosition = "left",
+  style,
 }: ButtonProps) {
+  const { isDark } = useTheme();
+  const theme = isDark ? DarkTheme : LightTheme;
+
+  const textColor =
+    variant === "primary" ? "#FFFFFF" :
+    variant === "outline" ? theme.primary :
+    theme.accentBlue;
+
   const containerStyle = [
     styles.base,
     size === "sm" && styles.sizeSm,
     size === "md" && styles.sizeMd,
     size === "lg" && styles.sizeLg,
-    variant === "primary" && styles.variantPrimary,
-    variant === "outline" && styles.variantOutline,
-    variant === "ghost" && styles.variantGhost,
-    variant === "white" && styles.variantWhite,
+    variant === "primary" && { backgroundColor: theme.primary },
+    variant === "outline" && {
+      borderWidth: 1.5,
+      borderColor: theme.primary,
+      backgroundColor: "transparent" as const,
+    },
     fullWidth && styles.fullWidth,
     (disabled || loading) && styles.disabled,
+    style,
   ];
 
   const textStyle = [
@@ -52,14 +67,8 @@ export function Button({
     size === "sm" && styles.textSm,
     size === "md" && styles.textMd,
     size === "lg" && styles.textLg,
-    variant === "primary" && styles.textOnPrimary,
-    variant === "outline" && styles.textOnOutline,
-    variant === "ghost" && styles.textOnGhost,
-    variant === "white" && styles.textOnWhite,
+    { color: textColor },
   ];
-
-  const spinnerColor =
-    variant === "primary" ? Colors.white : Colors.primary;
 
   return (
     <TouchableOpacity
@@ -69,13 +78,17 @@ export function Button({
       style={containerStyle}
     >
       {loading ? (
-        <ActivityIndicator size="small" color={spinnerColor} style={styles.spinner} />
+        <ActivityIndicator
+          size="small"
+          color={variant === "primary" ? "#FFFFFF" : theme.primary}
+          style={styles.spinner}
+        />
       ) : (
         icon && iconPosition === "left" && (
           <View style={styles.iconLeft}>{icon}</View>
         )
       )}
-      <Text style={textStyle}>{title}</Text>
+      {!loading && <Text style={textStyle}>{title}</Text>}
       {!loading && icon && iconPosition === "right" && (
         <View style={styles.iconRight}>{icon}</View>
       )}
@@ -88,35 +101,18 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
-    borderRadius: 100,
+    borderRadius: 16,
   },
-  // Sizes
   sizeSm: { paddingVertical: 8, paddingHorizontal: 16 },
   sizeMd: { paddingVertical: 12, paddingHorizontal: 24 },
-  sizeLg: { paddingVertical: 15, paddingHorizontal: 32 },
-  // Variants
-  variantPrimary: { backgroundColor: Colors.primary },
-  variantOutline: {
-    borderWidth: 1.5,
-    borderColor: Colors.primary,
-    backgroundColor: "transparent",
-  },
-  variantGhost: { backgroundColor: "transparent" },
-  variantWhite: { backgroundColor: Colors.white },
-  // Width
+  sizeLg: { height: 52, paddingHorizontal: 32 },
   fullWidth: { width: "100%" },
-  disabled: { opacity: 0.5 },
-  // Text
-  text: { fontWeight: "600" },
+  disabled: { opacity: 0.45 },
+  text: { fontWeight: "700" },
   textSm: { fontSize: 13 },
   textMd: { fontSize: 14 },
   textLg: { fontSize: 15 },
-  textOnPrimary: { color: Colors.white },
-  textOnOutline: { color: Colors.primary },
-  textOnGhost: { color: Colors.primary },
-  textOnWhite: { color: Colors.primary },
-  // Icons
-  spinner: { marginRight: 8 },
+  spinner: {},
   iconLeft: { marginRight: 8 },
   iconRight: { marginLeft: 8 },
 });

@@ -64,20 +64,9 @@ export function makeStyles(theme: ThemeColors, isDark: boolean) {
       color: theme.textPrimary, letterSpacing: -0.4,
     },
 
-    // ── Card ──
-    card: {
-      backgroundColor: theme.glassBgMed,
-      borderWidth: 1, borderColor: theme.glassBorderStrong,
-      borderRadius: 28, padding: 26, overflow: "hidden",
-      shadowColor: "#000",
-      shadowOffset: { width: 0, height: 16 },
-      shadowOpacity: isDark ? 0.4 : 0.12,
-      shadowRadius: 32, elevation: 16,
-    },
-    cardGlow: {
-      position: "absolute", top: -50, left: -50,
-      width: 180, height: 180, borderRadius: 90,
-      backgroundColor: theme.primaryGlow,
+    // ── Form area (no card) ──
+    formArea: {
+      paddingHorizontal: 4,
     },
     cardTitle: {
       fontSize: 26, fontWeight: "800",
@@ -99,16 +88,7 @@ export function makeStyles(theme: ThemeColors, isDark: boolean) {
     fieldGap: { height: 14 },
 
     // ── Submit ──
-    submitBtn: {
-      flexDirection: "row", alignItems: "center", justifyContent: "center",
-      backgroundColor: theme.primary,
-      height: 52, borderRadius: 16, marginTop: 20,
-      shadowColor: theme.primary,
-      shadowOffset: { width: 0, height: 8 },
-      shadowOpacity: 0.55, shadowRadius: 18, elevation: 10,
-    },
-    submitDisabled: { opacity: 0.45 },
-    submitBtnText: { color: "#FFFFFF", fontWeight: "700", fontSize: 15 },
+    submitBtn: { marginTop: 20 },
 
     // ── OTP ──
     otpIconRow: { alignItems: "center", marginBottom: 14 },

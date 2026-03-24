@@ -7,7 +7,6 @@ import {
   StyleSheet,
   KeyboardAvoidingView,
   Platform,
-  ActivityIndicator,
   StatusBar,
   TextInput,
   Animated,
@@ -19,6 +18,7 @@ import { useTheme } from "../../context/ThemeContext";
 import { DarkTheme, LightTheme, ThemeColors } from "../../utils/colors";
 import { makeStyles } from "./SignupPage.styles";
 import { FormField } from "../../components/shared/FormField";
+import { Button } from "../../components/ui/Button";
 
 // ─── Constants ───────────────────────────────────────────────────────────────
 const PHONE_PREFIXES = ["078", "079", "072", "073"];
@@ -183,17 +183,8 @@ export default function SignupPage() {
             styles.safeArea,
           ]}
         >
-          <View style={styles.topBar}>
-            <TouchableOpacity style={styles.backBtn} onPress={() => navigate("landing")} activeOpacity={0.7}>
-              <Ionicons name="arrow-back" size={18} color={theme.textSecondary} />
-              <Text style={styles.backBtnText}>Back</Text>
-            </TouchableOpacity>
-            <TouchableOpacity onPress={() => navigate("login")}>
-              <Text style={styles.signInLink}>Sign In</Text>
-            </TouchableOpacity>
-          </View>
-
           <ScrollView
+            scrollEnabled={false}
             showsVerticalScrollIndicator={false}
             contentContainerStyle={styles.scrollContent}
             keyboardShouldPersistTaps="handled"
@@ -209,9 +200,7 @@ export default function SignupPage() {
               <Text style={styles.logoSub}>Create your free account</Text>
             </View>
 
-            {/* Card */}
-            <View style={styles.card}>
-              <View style={styles.cardGlow} />
+            <View style={styles.formArea}>
 
               {apiError ? (
                 <View style={styles.errorBox}>
@@ -221,11 +210,11 @@ export default function SignupPage() {
               ) : null}
 
               <FormField label="Full Name" value={form.full_name} onChangeText={(v) => update("full_name", v)}
-                placeholder="Jane Doe" error={errors.full_name} autoCapitalize="words" required dark={isDark} />
+                placeholder="Jane Doe" error={errors.full_name} autoCapitalize="words" required />
               <View style={styles.gap} />
 
               <FormField label="Email address" value={form.email} onChangeText={(v) => update("email", v)}
-                placeholder="you@example.com" error={errors.email} keyboardType="email-address" required dark={isDark} />
+                placeholder="you@example.com" error={errors.email} keyboardType="email-address" required />
               <View style={styles.gap} />
 
               {/* Phone */}
@@ -270,7 +259,7 @@ export default function SignupPage() {
               <View style={styles.gap} />
 
               <FormField label="Password" value={form.password} onChangeText={(v) => update("password", v)}
-                placeholder="Create a strong password" error={errors.password} secureTextEntry required dark={isDark} />
+                placeholder="Create a strong password" error={errors.password} secureTextEntry required />
               {form.password.length > 0 && (
                 <View style={styles.strengthRow}>
                   <View style={styles.strengthBars}>
@@ -284,21 +273,16 @@ export default function SignupPage() {
               <View style={styles.gap} />
 
               <FormField label="Confirm Password" value={form.confirm_password} onChangeText={(v) => update("confirm_password", v)}
-                placeholder="Re-enter your password" error={errors.confirm_password} secureTextEntry required dark={isDark} />
+                placeholder="Re-enter your password" error={errors.confirm_password} secureTextEntry required />
               <View style={{ height: 24 }} />
 
-              <TouchableOpacity
-                style={[styles.submitBtn, isLoading && styles.submitDisabled]}
+              <Button
+                title="Create Account"
                 onPress={handleSubmit}
-                disabled={isLoading}
-                activeOpacity={0.85}
-              >
-                {isLoading ? (
-                  <ActivityIndicator size="small" color="#FFFFFF" />
-                ) : (
-                  <Text style={styles.submitBtnText}>Create Account</Text>
-                )}
-              </TouchableOpacity>
+                loading={isLoading}
+                fullWidth
+                size="lg"
+              />
 
               <View style={styles.cardDivider} />
 

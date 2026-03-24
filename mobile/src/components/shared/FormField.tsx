@@ -8,7 +8,8 @@ import {
   KeyboardTypeOptions,
 } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
-import { Colors } from "../../utils/colors";
+import { useTheme } from "../../context/ThemeContext";
+import { DarkTheme, LightTheme } from "../../utils/colors";
 
 interface FormFieldProps {
   label: string;
@@ -22,7 +23,6 @@ interface FormFieldProps {
   disabled?: boolean;
   required?: boolean;
   maxLength?: number;
-  dark?: boolean; // ← dark glass theme
 }
 
 export function FormField({
@@ -37,38 +37,40 @@ export function FormField({
   disabled,
   required,
   maxLength,
-  dark = false,
 }: FormFieldProps) {
   const [showPassword, setShowPassword] = useState(false);
+  const { isDark } = useTheme();
+  const theme = isDark ? DarkTheme : LightTheme;
   const isPassword = secureTextEntry === true;
 
   return (
     <View>
-      <Text style={dark ? darkStyles.label : lightStyles.label}>
+      <Text style={[styles.label, { color: theme.textSecondary }]}>
         {label}
         {required && (
-          <Text style={dark ? darkStyles.required : lightStyles.required}> *</Text>
+          <Text style={{ color: theme.error }}> *</Text>
         )}
       </Text>
       <View
         style={[
-          dark ? darkStyles.inputWrapper : lightStyles.inputWrapper,
-          error
-            ? dark
-              ? darkStyles.inputError
-              : lightStyles.inputError
-            : dark
-            ? darkStyles.inputNormal
-            : lightStyles.inputNormal,
-          disabled && (dark ? darkStyles.inputDisabled : lightStyles.inputDisabled),
+          styles.inputWrapper,
+          {
+            backgroundColor: isDark ? theme.glassBg : "#FFFFFF",
+            borderColor: error
+              ? theme.errorBorder
+              : isDark
+              ? theme.glassBorder
+              : "#E5E7EB",
+          },
+          disabled && styles.inputDisabled,
         ]}
       >
         <TextInput
-          style={dark ? darkStyles.input : lightStyles.input}
+          style={[styles.input, { color: theme.textPrimary }]}
           value={value}
           onChangeText={onChangeText}
           placeholder={placeholder}
-          placeholderTextColor={dark ? Colors.textMuted : Colors.muted}
+          placeholderTextColor={theme.textMuted}
           secureTextEntry={isPassword && !showPassword}
           keyboardType={keyboardType}
           autoCapitalize={autoCapitalize}
@@ -86,78 +88,37 @@ export function FormField({
             <Ionicons
               name={showPassword ? "eye-off-outline" : "eye-outline"}
               size={19}
-              color={dark ? Colors.textMuted : Colors.muted}
+              color={theme.textMuted}
             />
           </TouchableOpacity>
         )}
       </View>
       {error ? (
-        <Text style={dark ? darkStyles.errorText : lightStyles.errorText}>
-          {error}
-        </Text>
+        <Text style={[styles.errorText, { color: theme.error }]}>{error}</Text>
       ) : null}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  iconBtn: { padding: 4 },
-});
-
-// ── Light theme ──────────────────────────────────────────────────────────────
-const lightStyles = StyleSheet.create({
   label: {
     fontSize: 13,
     fontWeight: "500",
-    color: Colors.foreground,
-    marginBottom: 6,
-  },
-  required: { color: Colors.error },
-  inputWrapper: {
-    flexDirection: "row",
-    alignItems: "center",
-    borderWidth: 1,
-    borderRadius: 12,
-    backgroundColor: Colors.white,
-    paddingHorizontal: 14,
-  },
-  inputNormal: { borderColor: Colors.border },
-  inputError: { borderColor: "#EF4444" },
-  inputDisabled: { backgroundColor: "#F9FAFB", opacity: 0.7 },
-  input: {
-    flex: 1,
-    paddingVertical: 13,
-    fontSize: 15,
-    color: Colors.foreground,
-  },
-  errorText: { color: "#EF4444", fontSize: 12, marginTop: 5, marginLeft: 2 },
-});
-
-// ── Dark glass theme ─────────────────────────────────────────────────────────
-const darkStyles = StyleSheet.create({
-  label: {
-    fontSize: 13,
-    fontWeight: "500",
-    color: Colors.textSecondary,
     marginBottom: 7,
   },
-  required: { color: Colors.error },
   inputWrapper: {
     flexDirection: "row",
     alignItems: "center",
     borderWidth: 1,
     borderRadius: 14,
-    backgroundColor: Colors.glassBg,
     paddingHorizontal: 16,
   },
-  inputNormal: { borderColor: Colors.glassBorder },
-  inputError: { borderColor: Colors.errorBorder },
   inputDisabled: { opacity: 0.5 },
   input: {
     flex: 1,
     paddingVertical: 14,
     fontSize: 15,
-    color: Colors.white,
   },
-  errorText: { color: Colors.error, fontSize: 12, marginTop: 5, marginLeft: 2 },
+  errorText: { fontSize: 12, marginTop: 5, marginLeft: 2 },
+  iconBtn: { padding: 4 },
 });

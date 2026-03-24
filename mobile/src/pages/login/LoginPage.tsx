@@ -7,7 +7,6 @@ import {
   StyleSheet,
   KeyboardAvoidingView,
   Platform,
-  ActivityIndicator,
   StatusBar,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -18,7 +17,11 @@ import { DarkTheme, LightTheme } from "../../utils/colors";
 import { makeStyles } from "./LoginPage.styles";
 import { FormField } from "../../components/shared/FormField";
 import { OTPInput } from "../../components/shared/OTPInput";
-import { TRUST_BADGES } from "../../components/landing/data";
+import { Button } from "../../components/ui/Button";
+import { TRUST_BADGES } from "./LoginPage.data";
+import { useAppDispatch, useAppSelector } from "../../store/hooks";
+import { requestLoginOTP, loginWithOTP } from "../../store/actions/authActions";
+import { clearError } from "../../store/slices/authSlice";
 
 type Step = "credentials" | "otp";
 
@@ -34,18 +37,19 @@ function formatTimer(secs: number) {
 }
 
 export default function LoginPage() {
-  const { navigate } = useNavigation();
+  const { navigate, setLoggedIn } = useNavigation();
   const { isDark } = useTheme();
   const theme = isDark ? DarkTheme : LightTheme;
   const styles = useMemo(() => makeStyles(theme, isDark), [isDark]);
+
+  const dispatch = useAppDispatch();
+  const { isLoading, otpLoading, error: apiError } = useAppSelector((s) => s.auth);
 
   const [step, setStep] = useState<Step>("credentials");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [otp, setOtp] = useState("");
   const [errors, setErrors] = useState<FormErrors>({});
-  const [isLoading, setIsLoading] = useState(false);
-  const [apiError, setApiError] = useState("");
   const [timer, setTimer] = useState(120);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
@@ -74,31 +78,29 @@ export default function LoginPage() {
 
   const handleContinue = async () => {
     if (!validate()) return;
-    setIsLoading(true);
-    setApiError("");
-    try {
-      await new Promise((r) => setTimeout(r, 900));
+    dispatch(clearError());
+    const result = await dispatch(requestLoginOTP({ email, password }));
+    if (requestLoginOTP.fulfilled.match(result)) {
       setStep("otp");
-    } catch {
-      setApiError("Invalid email or password.");
-    } finally {
-      setIsLoading(false);
     }
   };
 
-  const handleSignIn = async () => {
-    if (otp.length < 6) return;
-    setIsLoading(true);
-    setApiError("");
-    try {
-      await new Promise((r) => setTimeout(r, 900));
-      // navigate("dashboard")
-    } catch {
-      setApiError("Invalid or expired code.");
-    } finally {
-      setIsLoading(false);
+  const handleSignIn = async (code = otp) => {
+    if (code.length < 6) return;
+    dispatch(clearError());
+    const result = await dispatch(loginWithOTP({ email, otp: code }));
+    if (loginWithOTP.fulfilled.match(result)) {
+      setLoggedIn(true);
+      navigate("dashboard");
     }
   };
+
+  // Auto-submit when all 6 digits are filled
+  useEffect(() => {
+    if (otp.length === 6 && step === "otp") {
+      handleSignIn(otp);
+    }
+  }, [otp]);
 
   return (
     <View style={styles.root}>
@@ -117,12 +119,8 @@ export default function LoginPage() {
             styles.safeArea,
           ]}
         >
-          <TouchableOpacity style={styles.backBtn} onPress={() => navigate("landing")} activeOpacity={0.7}>
-            <Ionicons name="arrow-back" size={18} color={theme.textSecondary} />
-            <Text style={styles.backBtnText}>Back</Text>
-          </TouchableOpacity>
-
           <ScrollView
+            scrollEnabled={false}
             contentContainerStyle={styles.scrollContent}
             showsVerticalScrollIndicator={false}
             keyboardShouldPersistTaps="handled"
@@ -137,14 +135,12 @@ export default function LoginPage() {
               <Text style={styles.logoText}>Credora</Text>
             </View>
 
-            {/* Card */}
-            <View style={styles.card}>
-              <View style={styles.cardGlow} />
+            <View style={styles.formArea}>
 
               {step === "credentials" ? (
                 <>
-                  <Text style={styles.cardTitle}>Welcome back</Text>
-                  <Text style={styles.cardSub}>Sign in to your account to continue</Text>
+                  <Text style={styles.cardTitle}>Login</Text>
+                  <Text style={styles.cardSub}>Sign in to your account</Text>
 
                   {apiError ? (
                     <View style={styles.errorBox}>
@@ -155,44 +151,35 @@ export default function LoginPage() {
 
                   <View style={styles.fields}>
                     <FormField
-                      label="Email address"
+                      label="Email"
                       value={email}
                       onChangeText={(v) => { setEmail(v); if (errors.email) setErrors((e) => ({ ...e, email: undefined })); }}
-                      placeholder="you@example.com"
+                      placeholder="Email address"
                       error={errors.email}
                       keyboardType="email-address"
                       autoCapitalize="none"
                       required
-                      dark={isDark}
                     />
                     <View style={styles.fieldGap} />
                     <FormField
                       label="Password"
                       value={password}
                       onChangeText={(v) => { setPassword(v); if (errors.password) setErrors((e) => ({ ...e, password: undefined })); }}
-                      placeholder="Enter your password"
+                      placeholder="Password"
                       error={errors.password}
                       secureTextEntry
                       required
-                      dark={isDark}
                     />
                   </View>
 
-                  <TouchableOpacity
-                    style={[styles.submitBtn, isLoading && styles.submitDisabled]}
+                  <Button
+                    title="Let me in"
                     onPress={handleContinue}
-                    disabled={isLoading}
-                    activeOpacity={0.85}
-                  >
-                    {isLoading ? (
-                      <ActivityIndicator size="small" color="#FFFFFF" />
-                    ) : (
-                      <>
-                        <Text style={styles.submitBtnText}>Continue</Text>
-                        <Ionicons name="arrow-forward" size={16} color="#FFFFFF" style={{ marginLeft: 8 }} />
-                      </>
-                    )}
-                  </TouchableOpacity>
+                    loading={otpLoading}
+                    fullWidth
+                    size="lg"
+                    style={styles.submitBtn}
+                  />
                 </>
               ) : (
                 <>
@@ -215,21 +202,18 @@ export default function LoginPage() {
                   ) : null}
 
                   <View style={styles.otpWrapper}>
-                    <OTPInput value={otp} onChange={setOtp} dark={isDark} />
+                    <OTPInput value={otp} onChange={setOtp} />
                   </View>
 
-                  <TouchableOpacity
-                    style={[styles.submitBtn, (isLoading || otp.length < 6) && styles.submitDisabled]}
-                    onPress={handleSignIn}
-                    disabled={isLoading || otp.length < 6}
-                    activeOpacity={0.85}
-                  >
-                    {isLoading ? (
-                      <ActivityIndicator size="small" color="#FFFFFF" />
-                    ) : (
-                      <Text style={styles.submitBtnText}>Sign In</Text>
-                    )}
-                  </TouchableOpacity>
+                  {isLoading && (
+                    <Button
+                      title="Signing in…"
+                      loading
+                      fullWidth
+                      size="lg"
+                      style={styles.submitBtn}
+                    />
+                  )}
 
                   <View style={styles.resendRow}>
                     {timer > 0 ? (
@@ -249,7 +233,7 @@ export default function LoginPage() {
 
                   <TouchableOpacity
                     style={styles.changeEmailBtn}
-                    onPress={() => { setStep("credentials"); setOtp(""); setApiError(""); }}
+                    onPress={() => { setStep("credentials"); setOtp(""); dispatch(clearError()); }}
                   >
                     <Ionicons name="arrow-back-outline" size={13} color={theme.textMuted} />
                     <Text style={styles.changeEmailText}>Use a different email</Text>
