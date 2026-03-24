@@ -332,18 +332,18 @@ export default function SettingsPage() {
               style={[
                 styles.signOut,
                 {
-                  backgroundColor: isDark ? "rgba(248,113,113,0.10)" : "rgba(220,38,38,0.07)",
+                  backgroundColor: isDark ? "rgba(231, 12, 12, 0.73)" : "rgba(220, 38, 38, 0.94)",
                   borderColor: theme.errorBorder,
                 },
               ]}
               onPress={() => {
                 setLoggedIn(false);
-                navigate("landing");
+                navigate("login");
               }}
               activeOpacity={0.75}
             >
-              <Ionicons name="log-out-outline" size={18} color={theme.error} />
-              <Text style={[styles.signOutText, { color: theme.error }]}>Sign Out</Text>
+              <Ionicons name="log-out-outline" size={18} color="#FFFFFF" />
+              <Text style={styles.signOutText}>Sign Out</Text>
             </TouchableOpacity>
           )}
         </Animated.View>

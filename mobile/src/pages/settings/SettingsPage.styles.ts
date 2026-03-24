@@ -53,5 +53,5 @@ export const styles = StyleSheet.create({
     gap: 8, paddingVertical: 14,
     borderRadius: 14, borderWidth: 1, marginBottom: 8,
   },
-  signOutText: { fontSize: 15, fontWeight: "600" },
+  signOutText: { fontSize: 15, fontWeight: "600", color: "#FFFFFF" },
 });

@@ -85,10 +85,10 @@ export const DarkTheme: ThemeColors = {
   errorBorder: "rgba(248, 113, 113, 0.35)",
   warning: "#FBBF24",
 
-  tabBarBg: "rgba(3, 10, 20, 0.85)",
+  tabBarBg: "rgba(6, 14, 28, 0.55)",
   tabBarBorder: "rgba(255, 255, 255, 0.14)",
   tabBarActive: "#2B87ED",
-  tabBarInactive: "rgba(255, 255, 255, 0.4)",
+  tabBarInactive: "rgba(255, 255, 255, 0.40)",
 };
 
 export const LightTheme: ThemeColors = {
@@ -127,8 +127,8 @@ export const LightTheme: ThemeColors = {
   errorBorder: "rgba(220, 38, 38, 0.30)",
   warning: "#D97706",
 
-  tabBarBg: "rgba(240, 244, 255, 0.88)",
-  tabBarBorder: "rgba(19, 97, 189, 0.16)",
+  tabBarBg: "rgba(245, 248, 255, 0.60)",
+  tabBarBorder: "rgba(19, 97, 189, 0.18)",
   tabBarActive: "#1361BD",
   tabBarInactive: "rgba(15, 20, 25, 0.38)",
 };

@@ -18,7 +18,10 @@ import { makeStyles } from "./LoginPage.styles";
 import { FormField } from "../../components/shared/FormField";
 import { OTPInput } from "../../components/shared/OTPInput";
 import { Button } from "../../components/ui/Button";
-import { TRUST_BADGES } from "../../components/landing/data";
+import { TRUST_BADGES } from "./LoginPage.data";
+import { useAppDispatch, useAppSelector } from "../../store/hooks";
+import { requestLoginOTP, loginWithOTP } from "../../store/actions/authActions";
+import { clearError } from "../../store/slices/authSlice";
 
 type Step = "credentials" | "otp";
 
@@ -34,18 +37,19 @@ function formatTimer(secs: number) {
 }
 
 export default function LoginPage() {
-  const { navigate } = useNavigation();
+  const { navigate, setLoggedIn } = useNavigation();
   const { isDark } = useTheme();
   const theme = isDark ? DarkTheme : LightTheme;
   const styles = useMemo(() => makeStyles(theme, isDark), [isDark]);
+
+  const dispatch = useAppDispatch();
+  const { isLoading, otpLoading, error: apiError } = useAppSelector((s) => s.auth);
 
   const [step, setStep] = useState<Step>("credentials");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [otp, setOtp] = useState("");
   const [errors, setErrors] = useState<FormErrors>({});
-  const [isLoading, setIsLoading] = useState(false);
-  const [apiError, setApiError] = useState("");
   const [timer, setTimer] = useState(120);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
@@ -74,31 +78,29 @@ export default function LoginPage() {
 
   const handleContinue = async () => {
     if (!validate()) return;
-    setIsLoading(true);
-    setApiError("");
-    try {
-      await new Promise((r) => setTimeout(r, 900));
+    dispatch(clearError());
+    const result = await dispatch(requestLoginOTP({ email, password }));
+    if (requestLoginOTP.fulfilled.match(result)) {
       setStep("otp");
-    } catch {
-      setApiError("Invalid email or password.");
-    } finally {
-      setIsLoading(false);
     }
   };
 
-  const handleSignIn = async () => {
-    if (otp.length < 6) return;
-    setIsLoading(true);
-    setApiError("");
-    try {
-      await new Promise((r) => setTimeout(r, 900));
-      // navigate("dashboard")
-    } catch {
-      setApiError("Invalid or expired code.");
-    } finally {
-      setIsLoading(false);
+  const handleSignIn = async (code = otp) => {
+    if (code.length < 6) return;
+    dispatch(clearError());
+    const result = await dispatch(loginWithOTP({ email, otp: code }));
+    if (loginWithOTP.fulfilled.match(result)) {
+      setLoggedIn(true);
+      navigate("dashboard");
     }
   };
+
+  // Auto-submit when all 6 digits are filled
+  useEffect(() => {
+    if (otp.length === 6 && step === "otp") {
+      handleSignIn(otp);
+    }
+  }, [otp]);
 
   return (
     <View style={styles.root}>
@@ -173,7 +175,7 @@ export default function LoginPage() {
                   <Button
                     title="Let me in"
                     onPress={handleContinue}
-                    loading={isLoading}
+                    loading={otpLoading}
                     fullWidth
                     size="lg"
                     style={styles.submitBtn}
@@ -203,15 +205,15 @@ export default function LoginPage() {
                     <OTPInput value={otp} onChange={setOtp} />
                   </View>
 
-                  <Button
-                    title="Sign In"
-                    onPress={handleSignIn}
-                    loading={isLoading}
-                    disabled={otp.length < 6}
-                    fullWidth
-                    size="lg"
-                    style={styles.submitBtn}
-                  />
+                  {isLoading && (
+                    <Button
+                      title="Signing in…"
+                      loading
+                      fullWidth
+                      size="lg"
+                      style={styles.submitBtn}
+                    />
+                  )}
 
                   <View style={styles.resendRow}>
                     {timer > 0 ? (
@@ -231,7 +233,7 @@ export default function LoginPage() {
 
                   <TouchableOpacity
                     style={styles.changeEmailBtn}
-                    onPress={() => { setStep("credentials"); setOtp(""); setApiError(""); }}
+                    onPress={() => { setStep("credentials"); setOtp(""); dispatch(clearError()); }}
                   >
                     <Ionicons name="arrow-back-outline" size={13} color={theme.textMuted} />
                     <Text style={styles.changeEmailText}>Use a different email</Text>
