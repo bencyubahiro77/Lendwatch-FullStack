@@ -1,1 +1,1 @@
-export type Screen = "landing" | "login" | "signup" | "settings";
+export type Screen = "splash" | "login" | "signup" | "settings";

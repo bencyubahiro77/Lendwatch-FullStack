@@ -9,7 +9,7 @@ interface NavigationContextType {
 }
 
 const NavigationContext = createContext<NavigationContextType>({
-  screen: "landing",
+  screen: "splash",
   navigate: () => {},
   isLoggedIn: false,
   setLoggedIn: () => {},
@@ -20,7 +20,7 @@ export function NavigationProvider({
 }: {
   children: React.ReactNode;
 }) {
-  const [screen, setScreen] = useState<Screen>("landing");
+  const [screen, setScreen] = useState<Screen>("splash");
   const [isLoggedIn, setLoggedIn] = useState(false);
 
   return (

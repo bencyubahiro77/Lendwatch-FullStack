@@ -117,12 +117,8 @@ export default function LoginPage() {
             styles.safeArea,
           ]}
         >
-          <TouchableOpacity style={styles.backBtn} onPress={() => navigate("landing")} activeOpacity={0.7}>
-            <Ionicons name="arrow-back" size={18} color={theme.textSecondary} />
-            <Text style={styles.backBtnText}>Back</Text>
-          </TouchableOpacity>
-
           <ScrollView
+            scrollEnabled={false}
             contentContainerStyle={styles.scrollContent}
             showsVerticalScrollIndicator={false}
             keyboardShouldPersistTaps="handled"

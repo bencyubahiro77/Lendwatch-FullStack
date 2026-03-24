@@ -23,7 +23,7 @@ interface Tab {
 }
 
 const TABS: Tab[] = [
-  { key: "landing", icon: "home-outline", iconActive: "home", label: "Home" },
+  { key: "login", icon: "home-outline", iconActive: "home", label: "Home" },
   {
     key: "settings",
     icon: "settings-outline",

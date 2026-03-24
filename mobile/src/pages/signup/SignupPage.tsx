@@ -183,17 +183,8 @@ export default function SignupPage() {
             styles.safeArea,
           ]}
         >
-          <View style={styles.topBar}>
-            <TouchableOpacity style={styles.backBtn} onPress={() => navigate("landing")} activeOpacity={0.7}>
-              <Ionicons name="arrow-back" size={18} color={theme.textSecondary} />
-              <Text style={styles.backBtnText}>Back</Text>
-            </TouchableOpacity>
-            <TouchableOpacity onPress={() => navigate("login")}>
-              <Text style={styles.signInLink}>Sign In</Text>
-            </TouchableOpacity>
-          </View>
-
           <ScrollView
+            scrollEnabled={false}
             showsVerticalScrollIndicator={false}
             contentContainerStyle={styles.scrollContent}
             keyboardShouldPersistTaps="handled"
