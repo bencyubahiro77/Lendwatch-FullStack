@@ -34,6 +34,21 @@ export function makeStyles(theme: ThemeColors) {
       letterSpacing: 0.2,
     },
     topBarRight: { flexDirection: "row", gap: 8, alignItems: "center" },
+
+    newLoanBtn: {
+      flexDirection: "row",
+      alignItems: "center",
+      gap: 5,
+      paddingHorizontal: 14,
+      paddingVertical: 9,
+      borderRadius: 12,
+    },
+    newLoanText: {
+      color: "#FFFFFF",
+      fontSize: 13,
+      fontWeight: "700",
+    },
+
     iconBtn: {
       width: 40,
       height: 40,
@@ -81,8 +96,6 @@ export function makeStyles(theme: ThemeColors) {
     statsGrid: { gap: 10 },
     statsRow: { flexDirection: "row", gap: 10 },
 
-    quickActionsRow: { flexDirection: "row", gap: 8 },
-
     activityCard: {
       borderRadius: 16,
       borderWidth: 1,
@@ -119,7 +132,7 @@ export function makeStyles(theme: ThemeColors) {
       fontWeight: "700",
     },
     portfolioValue: {
-      fontSize: 34,
+      fontSize: 32,
       fontWeight: "900",
       letterSpacing: -1,
     },

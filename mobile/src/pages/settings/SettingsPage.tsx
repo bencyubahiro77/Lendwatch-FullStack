@@ -51,7 +51,10 @@ function ThemeToggle() {
   });
 
   return (
-    <TouchableOpacity onPress={toggleTheme} activeOpacity={0.8}>
+    <TouchableOpacity
+      onPress={toggleTheme}
+      activeOpacity={0.8}
+    >
       <Animated.View
         style={[
           styles.toggleTrack,

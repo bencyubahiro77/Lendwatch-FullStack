@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo } from "react";
+import React, { useEffect, useRef, useMemo } from "react";
 import {
   View,
   Text,
@@ -8,6 +8,7 @@ import {
   ScrollView,
   RefreshControl,
   ActivityIndicator,
+  Animated,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
@@ -20,16 +21,14 @@ import { makeStyles } from "./DashboardPage.styles";
 import { StatCard } from "../../components/dashboard/StatCard";
 import { SectionHeader } from "../../components/dashboard/SectionHeader";
 import { ActivityItem } from "../../components/dashboard/ActivityItem";
-import { QuickAction } from "../../components/dashboard/QuickAction";
 import type { ActivityEntry } from "../../components/dashboard/ActivityItem";
 import type { UpcomingLoan } from "../../types/dashboard.types";
 
 // ─── Formatters ──────────────────────────────────────────────────────────────
 
 function formatCurrency(value: number): string {
-  if (value >= 1_000_000) return `$${(value / 1_000_000).toFixed(1)}M`;
-  if (value >= 1_000) return `$${(value / 1_000).toFixed(1)}K`;
-  return `$${value.toFixed(0)}`;
+  if (value >= 1_000_000) return `RWF ${Math.round(value / 1_000_000)}M`;
+  return `RWF ${Math.round(value).toLocaleString()}`;
 }
 
 function formatPercent(num: number, den: number): string {
@@ -58,6 +57,26 @@ function upcomingToActivity(loans: UpcomingLoan[]): ActivityEntry[] {
   }));
 }
 
+// ─── Animated section helper ─────────────────────────────────────────────────
+
+function useSlideAnim() {
+  return useRef(new Animated.Value(0)).current;
+}
+
+function animStyle(anim: Animated.Value, offsetY = 28) {
+  return {
+    opacity: anim,
+    transform: [
+      {
+        translateY: anim.interpolate({
+          inputRange: [0, 1],
+          outputRange: [offsetY, 0],
+        }),
+      },
+    ],
+  };
+}
+
 // ─────────────────────────────────────────────────────────────────────────────
 
 export default function DashboardPage() {
@@ -71,6 +90,35 @@ export default function DashboardPage() {
     (state) => state.dashboard
   );
 
+  // ── Animation refs ──
+  const topBarAnim    = useSlideAnim();
+  const portfolioAnim = useSlideAnim();
+  const statsAnim     = useSlideAnim();
+  const activityAnim  = useSlideAnim();
+  const borrowersAnim = useSlideAnim();
+
+  // Top bar slides in immediately on mount
+  useEffect(() => {
+    Animated.spring(topBarAnim, {
+      toValue: 1,
+      tension: 70,
+      friction: 12,
+      useNativeDriver: true,
+    }).start();
+  }, []);
+
+  // Content sections stagger in once data arrives
+  useEffect(() => {
+    if (!isLoading && summary) {
+      Animated.stagger(90, [
+        Animated.spring(portfolioAnim, { toValue: 1, tension: 65, friction: 11, useNativeDriver: true }),
+        Animated.spring(statsAnim,     { toValue: 1, tension: 65, friction: 11, useNativeDriver: true }),
+        Animated.spring(activityAnim,  { toValue: 1, tension: 65, friction: 11, useNativeDriver: true }),
+        Animated.spring(borrowersAnim, { toValue: 1, tension: 65, friction: 11, useNativeDriver: true }),
+      ]).start();
+    }
+  }, [isLoading, summary]);
+
   useEffect(() => {
     dispatch(fetchDashboardSummary());
   }, []);
@@ -80,27 +128,20 @@ export default function DashboardPage() {
   };
 
   // ── Derived stats ──
-  const totalLoans = summary?.loan_status_breakdown.total ?? 0;
-  const paidLoans = summary?.loan_status_breakdown.paid ?? 0;
+  const totalLoans     = summary?.loan_status_breakdown.total ?? 0;
+  const paidLoans      = summary?.loan_status_breakdown.paid  ?? 0;
   const collectionRate = formatPercent(paidLoans, totalLoans);
-  const parRate = formatPercent(
-    summary?.total_overdue_loans ?? 0,
-    summary?.total_active_loans ?? 1
-  );
+  const parRate        = formatPercent(summary?.total_overdue_loans ?? 0, summary?.total_active_loans ?? 1);
   const portfolioValue = formatCurrency(summary?.total_loan_amount ?? 0);
-  const activeLoans = String(summary?.total_active_loans ?? 0);
-  const totalBorrowers = String(summary?.total_borrowers ?? 0);
-  const overdueLoans = String(summary?.total_overdue_loans ?? 0);
+  const activeLoans    = String(summary?.total_active_loans ?? 0);
+  const totalBorrowers = String(summary?.total_borrowers    ?? 0);
+  const overdueLoans   = String(summary?.total_overdue_loans ?? 0);
   const completedLoans = String(paidLoans);
-
-  const activityItems = upcomingToActivity(summary?.upcoming_loans ?? []);
+  const activityItems  = upcomingToActivity(summary?.upcoming_loans ?? []);
 
   return (
     <View style={styles.root}>
-      <StatusBar
-        barStyle={isDark ? "light-content" : "dark-content"}
-        backgroundColor={theme.bg}
-      />
+      <StatusBar barStyle="light-content" backgroundColor={theme.bg} />
 
       {/* Background glows */}
       <View style={StyleSheet.absoluteFill} pointerEvents="none">
@@ -109,8 +150,9 @@ export default function DashboardPage() {
       </View>
 
       <SafeAreaView style={styles.safeArea}>
-        {/* ── Top Bar ── */}
-        <View style={styles.topBar}>
+
+        {/* ── Top Bar — slides in from above ── */}
+        <Animated.View style={[styles.topBar, animStyle(topBarAnim, -16)]}>
           <View style={styles.topBarLeft}>
             <Text style={[styles.dateLabel, { color: theme.textMuted }]}>
               {getFormattedDate()}
@@ -119,12 +161,18 @@ export default function DashboardPage() {
 
           <View style={styles.topBarRight}>
             <TouchableOpacity
+              style={[styles.newLoanBtn, { backgroundColor: theme.primary }]}
+              onPress={() => navigate("loans")}
+              activeOpacity={0.82}
+            >
+              <Ionicons name="add" size={16} color="#FFFFFF" />
+              <Text style={styles.newLoanText}>New Loan</Text>
+            </TouchableOpacity>
+
+            <TouchableOpacity
               style={[
                 styles.iconBtn,
-                {
-                  backgroundColor: isDark ? theme.glassBgMed : theme.glassBgStrong,
-                  borderColor: theme.glassBorderStrong,
-                },
+                { backgroundColor: isDark ? theme.glassBgMed : theme.glassBgStrong, borderColor: theme.glassBorderStrong },
               ]}
               activeOpacity={0.75}
             >
@@ -135,10 +183,7 @@ export default function DashboardPage() {
             <TouchableOpacity
               style={[
                 styles.iconBtn,
-                {
-                  backgroundColor: isDark ? theme.glassBgMed : theme.glassBgStrong,
-                  borderColor: theme.glassBorderStrong,
-                },
+                { backgroundColor: isDark ? theme.glassBgMed : theme.glassBgStrong, borderColor: theme.glassBorderStrong },
               ]}
               onPress={() => navigate("settings")}
               activeOpacity={0.75}
@@ -146,9 +191,9 @@ export default function DashboardPage() {
               <Ionicons name="settings-outline" size={20} color={theme.textSecondary} />
             </TouchableOpacity>
           </View>
-        </View>
+        </Animated.View>
 
-        {/* ── Loading skeleton ── */}
+        {/* ── Loading state ── */}
         {isLoading ? (
           <View style={styles.loadingWrap}>
             <ActivityIndicator size="large" color={theme.primaryBright} />
@@ -162,7 +207,6 @@ export default function DashboardPage() {
             </TouchableOpacity>
           </View>
         ) : (
-          /* ── Scrollable body ── */
           <ScrollView
             style={styles.scroll}
             contentContainerStyle={styles.scrollContent}
@@ -176,124 +220,66 @@ export default function DashboardPage() {
               />
             }
           >
-            {/* ── Portfolio Hero Card ── */}
-            <View
-              style={[
-                styles.portfolioCard,
-                {
-                  backgroundColor: isDark
-                    ? "rgba(19, 97, 189, 0.18)"
-                    : "rgba(19, 97, 189, 0.08)",
-                  borderColor: isDark
-                    ? "rgba(43, 135, 237, 0.30)"
-                    : "rgba(19, 97, 189, 0.20)",
-                },
-              ]}
-            >
-              <View style={styles.portfolioTop}>
-                <Text style={[styles.portfolioLabel, { color: theme.textMuted }]}>
-                  Total Portfolio
-                </Text>
-                <View
-                  style={[styles.portfolioBadge, { backgroundColor: theme.successGlass }]}
-                >
-                  <Ionicons name="checkmark-circle" size={11} color={theme.success} />
-                  <Text style={[styles.portfolioBadgeText, { color: theme.success }]}>
-                    {collectionRate} collected
+            {/* ── Portfolio Card ── */}
+            <Animated.View style={animStyle(portfolioAnim)}>
+              <View
+                style={[
+                  styles.portfolioCard,
+                  { backgroundColor: theme.primary, borderColor: "rgba(255,255,255,0.18)" },
+                ]}
+              >
+                <View style={styles.portfolioTop}>
+                  <Text style={[styles.portfolioLabel, { color: "rgba(255,255,255,0.65)" }]}>
+                    Total Portfolio
                   </Text>
+                </View>
+
+                <View>
+                  <Text style={[styles.portfolioValue, { color: "#FFFFFF" }]}>
+                    {portfolioValue}
+                  </Text>
+                  <Text style={[styles.portfolioSub, { color: "rgba(255,255,255,0.65)" }]}>
+                    across {activeLoans} active loans
+                  </Text>
+                </View>
+
+                <View style={[styles.portfolioDivider, { backgroundColor: "rgba(255,255,255,0.20)" }]} />
+
+                <View style={styles.portfolioMetaRow}>
+                  <View style={styles.portfolioMetaItem}>
+                    <Text style={[styles.portfolioMetaValue, { color: "#FFFFFF" }]}>{collectionRate}</Text>
+                    <Text style={[styles.portfolioMetaLabel, { color: "rgba(255,255,255,0.60)" }]}>Collection rate</Text>
+                  </View>
+                  <View style={styles.portfolioMetaItem}>
+                    <Text style={[styles.portfolioMetaValue, { color: "#FFFFFF" }]}>{parRate}</Text>
+                    <Text style={[styles.portfolioMetaLabel, { color: "rgba(255,255,255,0.60)" }]}>PAR (at risk)</Text>
+                  </View>
+                  <View style={styles.portfolioMetaItem}>
+                    <Text style={[styles.portfolioMetaValue, { color: "#FFFFFF" }]}>{completedLoans}</Text>
+                    <Text style={[styles.portfolioMetaLabel, { color: "rgba(255,255,255,0.60)" }]}>Completed</Text>
+                  </View>
                 </View>
               </View>
-
-              <View>
-                <Text style={[styles.portfolioValue, { color: theme.textPrimary }]}>
-                  {portfolioValue}
-                </Text>
-                <Text style={[styles.portfolioSub, { color: theme.textMuted }]}>
-                  across {activeLoans} active loans
-                </Text>
-              </View>
-
-              <View style={[styles.portfolioDivider, { backgroundColor: theme.glassBorder }]} />
-
-              <View style={styles.portfolioMetaRow}>
-                <View style={styles.portfolioMetaItem}>
-                  <Text style={[styles.portfolioMetaValue, { color: theme.accentGreen }]}>
-                    {collectionRate}
-                  </Text>
-                  <Text style={[styles.portfolioMetaLabel, { color: theme.textMuted }]}>
-                    Collection rate
-                  </Text>
-                </View>
-                <View style={styles.portfolioMetaItem}>
-                  <Text style={[styles.portfolioMetaValue, { color: theme.accentAmber }]}>
-                    {parRate}
-                  </Text>
-                  <Text style={[styles.portfolioMetaLabel, { color: theme.textMuted }]}>
-                    PAR (at risk)
-                  </Text>
-                </View>
-                <View style={styles.portfolioMetaItem}>
-                  <Text style={[styles.portfolioMetaValue, { color: theme.accentBlue }]}>
-                    {completedLoans}
-                  </Text>
-                  <Text style={[styles.portfolioMetaLabel, { color: theme.textMuted }]}>
-                    Completed
-                  </Text>
-                </View>
-              </View>
-            </View>
+            </Animated.View>
 
             {/* ── Key Stats Grid ── */}
-            <View style={styles.section}>
+            <Animated.View style={[styles.section, animStyle(statsAnim)]}>
               <SectionHeader title="Key Metrics" />
               <View style={styles.statsGrid}>
                 <View style={styles.statsRow}>
-                  <StatCard
-                    label="Active Loans"
-                    value={activeLoans}
-                    icon="document-text"
-                    color="blue"
-                  />
-                  <StatCard
-                    label="Total Borrowers"
-                    value={totalBorrowers}
-                    icon="people"
-                    color="purple"
-                  />
+                  <StatCard label="Active Loans"    value={activeLoans}    icon="document-text"    color="blue"   />
+                  <StatCard label="Total Borrowers" value={totalBorrowers} icon="people"           color="purple" />
                 </View>
                 <View style={styles.statsRow}>
-                  <StatCard
-                    label="Overdue Loans"
-                    value={overdueLoans}
-                    icon="alert-circle"
-                    color="red"
-                  />
-                  <StatCard
-                    label="Completed"
-                    value={completedLoans}
-                    icon="checkmark-circle"
-                    color="green"
-                  />
+                  <StatCard label="Overdue Loans"   value={overdueLoans}   icon="alert-circle"     color="red"    />
+                  <StatCard label="Completed"        value={completedLoans} icon="checkmark-circle" color="green"  />
                 </View>
               </View>
-            </View>
-
-            {/* ── Quick Actions ── */}
-            <View style={styles.section}>
-              <SectionHeader title="Quick Actions" />
-              <View style={styles.quickActionsRow}>
-                <QuickAction
-                  icon="add-circle"
-                  label="New Loan"
-                  color="blue"
-                  onPress={() => navigate("loans")}
-                />
-              </View>
-            </View>
+            </Animated.View>
 
             {/* ── Upcoming / Overdue Loans ── */}
             {activityItems.length > 0 && (
-              <View style={styles.section}>
+              <Animated.View style={[styles.section, animStyle(activityAnim)]}>
                 <SectionHeader
                   title="Upcoming & Overdue"
                   actionLabel="See all"
@@ -302,26 +288,19 @@ export default function DashboardPage() {
                 <View
                   style={[
                     styles.activityCard,
-                    {
-                      backgroundColor: isDark ? theme.glassBg : theme.glassBgStrong,
-                      borderColor: theme.glassBorder,
-                    },
+                    { backgroundColor: isDark ? theme.glassBg : theme.glassBgStrong, borderColor: theme.glassBorder },
                   ]}
                 >
                   {activityItems.map((item, index) => (
-                    <ActivityItem
-                      key={item.id}
-                      item={item}
-                      isLast={index === activityItems.length - 1}
-                    />
+                    <ActivityItem key={item.id} item={item} isLast={index === activityItems.length - 1} />
                   ))}
                 </View>
-              </View>
+              </Animated.View>
             )}
 
             {/* ── Top Borrowers ── */}
             {(summary?.top_borrowers ?? []).length > 0 && (
-              <View style={styles.section}>
+              <Animated.View style={[styles.section, animStyle(borrowersAnim)]}>
                 <SectionHeader
                   title="Top Borrowers"
                   actionLabel="See all"
@@ -330,10 +309,7 @@ export default function DashboardPage() {
                 <View
                   style={[
                     styles.activityCard,
-                    {
-                      backgroundColor: isDark ? theme.glassBg : theme.glassBgStrong,
-                      borderColor: theme.glassBorder,
-                    },
+                    { backgroundColor: isDark ? theme.glassBg : theme.glassBgStrong, borderColor: theme.glassBorder },
                   ]}
                 >
                   {(summary?.top_borrowers ?? []).map((b, index) => (
@@ -351,7 +327,7 @@ export default function DashboardPage() {
                     />
                   ))}
                 </View>
-              </View>
+              </Animated.View>
             )}
           </ScrollView>
         )}

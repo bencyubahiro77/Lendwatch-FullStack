@@ -56,8 +56,8 @@ export const DarkTheme: ThemeColors = {
 
   primary: "#1361BD",
   primaryBright: "#2B87ED",
-  primaryGlow: "rgba(19, 97, 189, 0.32)",
-  purpleGlow: "rgba(100, 30, 220, 0.18)",
+  primaryGlow: "rgba(19, 97, 189, 0.10)",
+  purpleGlow: "rgba(100, 30, 220, 0.07)",
 
   glassBg: "rgba(255, 255, 255, 0.06)",
   glassBgMed: "rgba(255, 255, 255, 0.09)",
@@ -98,8 +98,8 @@ export const LightTheme: ThemeColors = {
 
   primary: "#1361BD",
   primaryBright: "#2B87ED",
-  primaryGlow: "rgba(19, 97, 189, 0.12)",
-  purpleGlow: "rgba(100, 30, 220, 0.08)",
+  primaryGlow: "rgba(19, 97, 189, 0.07)",
+  purpleGlow: "rgba(100, 30, 220, 0.04)",
 
   glassBg: "rgba(255, 255, 255, 0.65)",
   glassBgMed: "rgba(255, 255, 255, 0.75)",
