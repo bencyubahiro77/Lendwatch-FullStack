@@ -79,7 +79,7 @@ export default function LoginPage() {
   const handleContinue = async () => {
     if (!validate()) return;
     dispatch(clearError());
-    const result = await dispatch(requestLoginOTP({ email, password }));
+    const result = await dispatch(requestLoginOTP({ email: email.trim().toLowerCase(), password }));
     if (requestLoginOTP.fulfilled.match(result)) {
       setStep("otp");
     }
@@ -88,7 +88,7 @@ export default function LoginPage() {
   const handleSignIn = async (code = otp) => {
     if (code.length < 6) return;
     dispatch(clearError());
-    const result = await dispatch(loginWithOTP({ email, otp: code }));
+    const result = await dispatch(loginWithOTP({ email: email.trim().toLowerCase(), otp: code }));
     if (loginWithOTP.fulfilled.match(result)) {
       setLoggedIn(true);
       navigate("dashboard");
@@ -183,11 +183,6 @@ export default function LoginPage() {
                 </>
               ) : (
                 <>
-                  <View style={styles.otpIconRow}>
-                    <View style={styles.otpIconBg}>
-                      <Ionicons name="mail" size={26} color={theme.accentBlue} />
-                    </View>
-                  </View>
                   <Text style={styles.cardTitle}>Check your inbox</Text>
                   <Text style={styles.cardSub}>
                     6-digit code sent to{"\n"}
