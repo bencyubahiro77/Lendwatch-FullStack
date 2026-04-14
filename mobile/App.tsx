@@ -13,6 +13,8 @@ import SplashScreen from "./src/pages/splash/SplashScreen";
 import LoginPage from "./src/pages/login/LoginPage";
 import SignupPage from "./src/pages/signup/SignupPage";
 import DashboardPage from "./src/pages/dashboard/DashboardPage";
+import BorrowersPage from "./src/pages/borrowers/BorrowersPage";
+import UsersPage from "./src/pages/users/UsersPage";
 import SettingsPage from "./src/pages/settings/SettingsPage";
 import BottomTabBar from "./src/components/shared/BottomTabBar/BottomTabBar";
 
@@ -41,10 +43,10 @@ function AppRouter() {
       case "login":     return <LoginPage />;
       case "signup":    return <SignupPage />;
       case "dashboard":
-      case "borrowers":
       case "loans":
-      case "users":
       case "ai":        return <DashboardPage />;
+      case "borrowers": return <BorrowersPage />;
+      case "users":     return <UsersPage />;
       case "settings":  return <SettingsPage />;
       default:          return <SplashScreen />;
     }

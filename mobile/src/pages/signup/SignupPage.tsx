@@ -19,6 +19,8 @@ import { DarkTheme, LightTheme, ThemeColors } from "../../utils/colors";
 import { makeStyles } from "./SignupPage.styles";
 import { FormField } from "../../components/shared/FormField";
 import { Button } from "../../components/ui/Button";
+import axiosInstance from "../../config/axios";
+import { API_ENDPOINTS } from "../../config/api";
 
 // ─── Constants ───────────────────────────────────────────────────────────────
 const PHONE_PREFIXES = ["078", "079", "072", "073"];
@@ -153,11 +155,16 @@ export default function SignupPage() {
     setIsLoading(true);
     setApiError("");
     try {
-      await new Promise((r) => setTimeout(r, 1200));
+      await axiosInstance.post(API_ENDPOINTS.CREATE_USER, {
+        full_name: form.full_name.trim(),
+        email: form.email.trim().toLowerCase(),
+        phone_number: form.phone_prefix + form.phone_number,
+        password: form.password,
+      });
       setSuccess(true);
       setTimeout(() => navigate("login"), 2300);
-    } catch {
-      setApiError("Registration failed. Please try again.");
+    } catch (err: any) {
+      setApiError(err.response?.data?.detail || "Registration failed. Please try again.");
     } finally {
       setIsLoading(false);
     }
