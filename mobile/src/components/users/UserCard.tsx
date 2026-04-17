@@ -11,6 +11,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { useTheme } from "../../context/ThemeContext";
 import { DarkTheme, LightTheme } from "../../utils/colors";
 import type { AppUser } from "../../types/user.types";
+import { avatarColor, formatDate } from "./Formatter";
 
 interface UserCardProps {
   user: AppUser;
@@ -18,17 +19,6 @@ interface UserCardProps {
   currentUserId?: number;
   onEdit: (user: AppUser) => void;
   onDelete: (user: AppUser) => void;
-}
-
-const AVATAR_COLORS = ["#1361BD", "#7C3AED", "#059669", "#D97706", "#DC2626", "#0891B2"];
-function avatarColor(name: string): string {
-  let hash = 0;
-  for (let i = 0; i < name.length; i++) hash = name.charCodeAt(i) + ((hash << 5) - hash);
-  return AVATAR_COLORS[Math.abs(hash) % AVATAR_COLORS.length];
-}
-
-function formatDate(iso: string): string {
-  return new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
 }
 
 export function UserCard({ user, isDeleting, currentUserId, onEdit, onDelete }: UserCardProps) {

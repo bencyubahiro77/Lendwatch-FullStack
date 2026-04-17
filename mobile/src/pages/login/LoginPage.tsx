@@ -18,7 +18,7 @@ import { makeStyles } from "./LoginPage.styles";
 import { FormField } from "../../components/shared/FormField";
 import { OTPInput } from "../../components/shared/OTPInput";
 import { Button } from "../../components/ui/Button";
-import { TRUST_BADGES } from "./LoginPage.data";
+import { TRUST_BADGES, formatTimer } from "./LoginPage.data";
 import { useAppDispatch, useAppSelector } from "../../store/hooks";
 import { requestLoginOTP, loginWithOTP } from "../../store/actions/authActions";
 import { clearError } from "../../store/slices/authSlice";
@@ -28,12 +28,6 @@ type Step = "credentials" | "otp";
 interface FormErrors {
   email?: string;
   password?: string;
-}
-
-function formatTimer(secs: number) {
-  const m = Math.floor(secs / 60).toString().padStart(2, "0");
-  const s = (secs % 60).toString().padStart(2, "0");
-  return `${m}:${s}`;
 }
 
 export default function LoginPage() {

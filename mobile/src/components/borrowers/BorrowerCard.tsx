@@ -11,6 +11,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { useTheme } from "../../context/ThemeContext";
 import { DarkTheme, LightTheme } from "../../utils/colors";
 import type { Borrower } from "../../types/borrower.types";
+import { avatarColor, formatDate } from "./Formatter";
 
 interface BorrowerCardProps {
   borrower: Borrower;
@@ -20,16 +21,7 @@ interface BorrowerCardProps {
 }
 
 // Deterministic colour from name
-const AVATAR_COLORS = ["#1361BD", "#7C3AED", "#059669", "#D97706", "#DC2626", "#0891B2"];
-function avatarColor(name: string): string {
-  let hash = 0;
-  for (let i = 0; i < name.length; i++) hash = name.charCodeAt(i) + ((hash << 5) - hash);
-  return AVATAR_COLORS[Math.abs(hash) % AVATAR_COLORS.length];
-}
 
-function formatDate(iso: string): string {
-  return new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
-}
 
 export function BorrowerCard({ borrower, isDeleting, onEdit, onDelete }: BorrowerCardProps) {
   const { isDark } = useTheme();
