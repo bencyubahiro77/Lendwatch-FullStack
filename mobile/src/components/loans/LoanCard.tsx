@@ -11,7 +11,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { useTheme } from "../../context/ThemeContext";
 import { DarkTheme, LightTheme } from "../../utils/colors";
 import type { Loan } from "../../types/loan.types";
-import { avatarColor, formatCurrency, formatDueDate, getDueDaysDiff, STATUS_CONFIG, PROGRESS_COLORS } from "./Formatter";
+import { avatarColor, formatCurrency, formatDueDate, getDueDaysDiff, STATUS_CONFIG, PROGRESS_COLORS } from "../../lib/formatters";
 
 interface LoanCardProps {
   loan: Loan;
@@ -37,7 +37,7 @@ export function LoanCard({ loan, isDeleting, onEdit, onDelete }: LoanCardProps) 
     .map((w) => w[0]?.toUpperCase() ?? "")
     .join("");
 
-  const avatar = avatarColor(loan.borrower.name);
+  const avatar = avatarColor(isDark);
   const statusCfg = STATUS_CONFIG[loan.status] ?? STATUS_CONFIG.pending;
   const daysDiff = getDueDaysDiff(loan.due_date);
   const progressColor = PROGRESS_COLORS[loan.status] ?? PROGRESS_COLORS.pending;
@@ -51,9 +51,9 @@ export function LoanCard({ loan, isDeleting, onEdit, onDelete }: LoanCardProps) 
       : Math.max(0, Math.min(0.85, 1 - daysDiff / 90));
 
   // Due date urgency colour
-  let dueDateColor = theme.textMuted;
-  if (loan.status === "overdue") dueDateColor = "#A32D2D";
-  else if (loan.status === "pending" && daysDiff <= 7) dueDateColor = "#854F0B";
+  let dueDateColor = theme.textPrimary;
+  if (loan.status === "overdue") dueDateColor = "#DC2626";
+  else if (loan.status === "pending" && daysDiff <= 7) dueDateColor = "#C07530";
 
   const cardBorderColor =
     loan.status === "overdue"
@@ -94,19 +94,19 @@ export function LoanCard({ loan, isDeleting, onEdit, onDelete }: LoanCardProps) 
         </View>
 
         {/* Divider */}
-        <View style={[styles.divider, { backgroundColor: isDark ? "rgba(255,255,255,0.06)" : "rgba(0,0,0,0.06)" }]} />
+        <View style={[styles.divider, { backgroundColor: isDark ? "rgba(255,255,255,0.10)" : "rgba(0,0,0,0.09)" }]} />
 
         {/* Amount section */}
         <View style={styles.amountSection}>
-          <Text style={[styles.amount, { color: loan.status === "paid" ? theme.textMuted : theme.textPrimary }]}>
+          <Text style={[styles.amount, { color: loan.status === "paid" ? theme.textSecondary : theme.textPrimary }]}>
             {formatCurrency(loan.amount)}
           </Text>
-          <Text style={[styles.amountMeta, { color: theme.textMuted }]}>
+          <Text style={[styles.amountMeta, { color: theme.textPrimary }]}>
             @ {loan.interest_rate}% · Total {formatCurrency(loan.total_payable)}
           </Text>
 
           {/* Progress bar */}
-          <View style={[styles.progressTrack, { backgroundColor: isDark ? "rgba(255,255,255,0.08)" : "rgba(0,0,0,0.06)" }]}>
+          <View style={[styles.progressTrack, { backgroundColor: isDark ? "rgba(255,255,255,0.12)" : "rgba(0,0,0,0.08)" }]}>
             <View
               style={[
                 styles.progressFill,
@@ -130,7 +130,7 @@ export function LoanCard({ loan, isDeleting, onEdit, onDelete }: LoanCardProps) 
               <ActivityIndicator size="small" color={theme.error} />
             ) : (
               <TouchableOpacity
-                style={[styles.iconBtn, { borderColor: isDark ? "rgba(255,255,255,0.10)" : "rgba(0,0,0,0.10)" }]}
+                style={[styles.iconBtn, { borderColor: isDark ? "rgba(255,255,255,0.16)" : "rgba(0,0,0,0.14)" }]}
                 onPress={() => onDelete(loan)}
                 hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
                 activeOpacity={0.7}
@@ -139,7 +139,7 @@ export function LoanCard({ loan, isDeleting, onEdit, onDelete }: LoanCardProps) 
               </TouchableOpacity>
             )}
             <TouchableOpacity
-              style={[styles.iconBtn, { borderColor: isDark ? "rgba(255,255,255,0.10)" : "rgba(0,0,0,0.10)" }]}
+              style={[styles.iconBtn, { borderColor: isDark ? "rgba(255,255,255,0.16)" : "rgba(0,0,0,0.14)" }]}
               onPress={() => onEdit(loan)}
               hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
               activeOpacity={0.7}
@@ -206,6 +206,7 @@ const styles = StyleSheet.create({
   },
   amountMeta: {
     fontSize: 12,
+    fontWeight: "500",
   },
   progressTrack: {
     height: 3,

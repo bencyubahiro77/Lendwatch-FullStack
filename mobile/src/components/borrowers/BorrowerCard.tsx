@@ -11,7 +11,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { useTheme } from "../../context/ThemeContext";
 import { DarkTheme, LightTheme } from "../../utils/colors";
 import type { Borrower } from "../../types/borrower.types";
-import { avatarColor, formatDate } from "./Formatter";
+import { avatarColor, formatDate } from "../../lib/formatters";
 
 interface BorrowerCardProps {
   borrower: Borrower;
@@ -34,7 +34,7 @@ export function BorrowerCard({ borrower, isDeleting, onEdit, onDelete }: Borrowe
     Animated.spring(scaleAnim, { toValue: 1, tension: 120, friction: 8, useNativeDriver: true }).start();
 
   const initials = borrower.name.trim().split(" ").slice(0, 2).map((w) => w[0]?.toUpperCase() ?? "").join("");
-  const color = avatarColor(borrower.name);
+  const avatar = avatarColor(isDark);
 
   return (
     <Animated.View style={{ transform: [{ scale: scaleAnim }] }}>
@@ -52,8 +52,8 @@ export function BorrowerCard({ borrower, isDeleting, onEdit, onDelete }: Borrowe
         activeOpacity={1}
       >
         {/* Avatar */}
-        <View style={[styles.avatar, { backgroundColor: color + "22" }]}>
-          <Text style={[styles.avatarText, { color }]}>{initials}</Text>
+        <View style={[styles.avatar, { backgroundColor: avatar.bg }]}>
+          <Text style={[styles.avatarText, { color: avatar.text }]}>{initials}</Text>
         </View>
 
         {/* Info */}

@@ -273,8 +273,8 @@ export default function SettingsPage() {
               <View style={[styles.divider, { backgroundColor: theme.glassBorder }]} />
               <SettingsRow
                 icon="shield-checkmark-outline"
-                iconColor={theme.accentGreen}
-                iconBg={isDark ? "rgba(52,211,153,0.18)" : "rgba(52,211,153,0.10)"}
+                iconColor={theme.primary}
+                iconBg={isDark ? "rgba(19,97,189,0.18)" : "rgba(19,97,189,0.10)"}
                 label="Security"
                 theme={theme}
                 onPress={() => {}}
@@ -282,8 +282,8 @@ export default function SettingsPage() {
               <View style={[styles.divider, { backgroundColor: theme.glassBorder }]} />
               <SettingsRow
                 icon="notifications-outline"
-                iconColor={theme.accentAmber}
-                iconBg={isDark ? "rgba(251,191,36,0.18)" : "rgba(251,191,36,0.10)"}
+                iconColor={theme.primary}
+                iconBg={isDark ? "rgba(19,97,189,0.18)" : "rgba(19,97,189,0.10)"}
                 label="Notifications"
                 theme={theme}
                 onPress={() => {}}
@@ -299,8 +299,8 @@ export default function SettingsPage() {
           <View style={[styles.card, { borderColor: theme.glassBorder }]}>
             <SettingsRow
               icon="information-circle-outline"
-              iconColor={theme.accentPurple}
-              iconBg={isDark ? "rgba(167,139,250,0.18)" : "rgba(124,58,237,0.10)"}
+              iconColor={theme.primary}
+              iconBg={isDark ? "rgba(19,97,189,0.18)" : "rgba(19,97,189,0.10)"}
               label="About Credora"
               value="v1.0.0"
               theme={theme}

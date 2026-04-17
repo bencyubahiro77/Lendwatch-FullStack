@@ -1,16 +1,11 @@
-const AVATAR_COLORS = [
-  { bg: "#FCEBEB", text: "#A32D2D" },
-  { bg: "#EEEDFE", text: "#3C3489" },
-  { bg: "#EAF3DE", text: "#3B6D11" },
-  { bg: "#FAEEDA", text: "#854F0B" },
-  { bg: "#FAECE7", text: "#993C1D" },
-  { bg: "#E1F5EE", text: "#0F6E56" },
-];
+export function avatarColor(isDark: boolean): { bg: string; text: string } {
+  return isDark
+    ? { bg: "rgba(43, 135, 237, 0.18)", text: "#2B87ED" }
+    : { bg: "rgba(19, 97, 189, 0.12)", text: "#1361BD" };
+}
 
-export function avatarColor(name: string): { bg: string; text: string } {
-  let hash = 0;
-  for (let i = 0; i < name.length; i++) hash = name.charCodeAt(i) + ((hash << 5) - hash);
-  return AVATAR_COLORS[Math.abs(hash) % AVATAR_COLORS.length];
+export function formatDate(iso: string): string {
+  return new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
 }
 
 export function formatCurrency(value: number): string {
@@ -19,11 +14,7 @@ export function formatCurrency(value: number): string {
 }
 
 export function formatDueDate(iso: string): string {
-  return new Date(iso).toLocaleDateString("en-US", {
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-  });
+  return new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
 }
 
 export function getDueDaysDiff(iso: string): number {
