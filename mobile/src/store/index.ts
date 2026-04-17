@@ -3,6 +3,7 @@ import authReducer from "./slices/authSlice";
 import dashboardReducer from "./slices/dashboardSlice";
 import borrowerReducer from "./slices/borrowerSlice";
 import userReducer from "./slices/userSlice";
+import loanReducer from "./slices/loanSlice";
 
 export const store = configureStore({
   reducer: {
@@ -10,6 +11,7 @@ export const store = configureStore({
     dashboard: dashboardReducer,
     borrowers: borrowerReducer,
     users: userReducer,
+    loans: loanReducer,
   },
 });
 

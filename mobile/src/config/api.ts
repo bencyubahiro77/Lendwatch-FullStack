@@ -16,4 +16,9 @@ export const API_ENDPOINTS = {
   CREATE_USER:        "/user/register",
   UPDATE_USER:        (id: number) => `/user/update-user/${id}`,
   DELETE_USER:        (id: number) => `/user/delete-user/${id}`,
+
+  GET_LOANS:          "/loan/get-my-loans",
+  CREATE_LOAN:        "/loan/create-loan",
+  UPDATE_LOAN:        (id: number) => `/loan/update-loan/${id}`,
+  DELETE_LOAN:        (id: number) => `/loan/delete-loan/${id}`,
 };
