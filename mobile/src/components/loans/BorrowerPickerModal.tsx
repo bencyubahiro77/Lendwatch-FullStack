@@ -16,6 +16,7 @@ import { DarkTheme, LightTheme } from "../../utils/colors";
 import { useAppDispatch, useAppSelector } from "../../store/hooks";
 import { fetchBorrowers } from "../../store/actions/borrowerActions";
 import type { Borrower } from "../../types/borrower.types";
+import { avatarColor } from "../../lib/formatters";
 
 interface BorrowerPickerModalProps {
   visible: boolean;
@@ -24,12 +25,6 @@ interface BorrowerPickerModalProps {
   onClose: () => void;
 }
 
-const AVATAR_COLORS = ["#1361BD", "#7C3AED", "#059669", "#D97706", "#DC2626", "#0891B2"];
-function avatarColor(name: string): string {
-  let hash = 0;
-  for (let i = 0; i < name.length; i++) hash = name.charCodeAt(i) + ((hash << 5) - hash);
-  return AVATAR_COLORS[Math.abs(hash) % AVATAR_COLORS.length];
-}
 
 export function BorrowerPickerModal({ visible, selectedId, onSelect, onClose }: BorrowerPickerModalProps) {
   const { isDark } = useTheme();
@@ -60,8 +55,8 @@ export function BorrowerPickerModal({ visible, selectedId, onSelect, onClose }: 
 
   const renderItem = ({ item }: { item: Borrower }) => {
     const initials = item.name.trim().split(" ").slice(0, 2).map((w) => w[0]?.toUpperCase() ?? "").join("");
-    const color = avatarColor(item.name);
     const isSelected = item.id === selectedId;
+    const { bg: avatarBg, text: avatarText } = avatarColor(isDark);
 
     return (
       <TouchableOpacity
@@ -73,8 +68,8 @@ export function BorrowerPickerModal({ visible, selectedId, onSelect, onClose }: 
         onPress={() => { onSelect(item); onClose(); }}
         activeOpacity={0.7}
       >
-        <View style={[styles.avatar, { backgroundColor: color + "22" }]}>
-          <Text style={[styles.avatarText, { color }]}>{initials}</Text>
+        <View style={[styles.avatar, { backgroundColor: avatarBg }]}>
+          <Text style={[styles.avatarText, { color: avatarText }]}>{initials}</Text>
         </View>
         <View style={styles.itemInfo}>
           <Text style={[styles.itemName, { color: theme.textPrimary }]}>{item.name}</Text>

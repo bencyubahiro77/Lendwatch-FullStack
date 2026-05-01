@@ -158,8 +158,8 @@ export default function UsersPage() {
     if (isLoading) return null;
     return (
       <View style={styles.empty}>
-        <View style={[styles.emptyIconWrap, { backgroundColor: theme.accentGlowPurple }]}>
-          <Ionicons name="person-circle-outline" size={36} color={theme.accentPurple} />
+        <View style={[styles.emptyIconWrap, { backgroundColor: theme.primaryGlow }]}>
+          <Ionicons name="person-circle-outline" size={36} color={theme.primary} />
         </View>
         <Text style={[styles.emptyTitle, { color: theme.textPrimary }]}>
           {search ? "No results found" : "No users yet"}
@@ -208,9 +208,9 @@ export default function UsersPage() {
               <Text style={[styles.title, { color: theme.textPrimary }]}>Users</Text>
             </View>
             {pagination && (
-              <View style={[styles.countBadge, { backgroundColor: theme.accentGlowPurple, borderColor: theme.glassBorder }]}>
-                <Ionicons name="people" size={12} color={theme.accentPurple} />
-                <Text style={[styles.countText, { color: theme.accentPurple }]}>
+              <View style={[styles.countBadge, { backgroundColor: theme.primaryGlow, borderColor: theme.glassBorder }]}>
+                <Ionicons name="people" size={12} color={theme.primary} />
+                <Text style={[styles.countText, { color: theme.primary }]}>
                   {pagination.totalCount}
                 </Text>
               </View>

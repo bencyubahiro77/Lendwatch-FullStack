@@ -282,6 +282,7 @@ export default function LoansPage() {
         ) : (
           <Animated.View style={[{ flex: 1 }, animStyle(listAnim)]}>
             <FlatList
+              key={filterStatus}
               data={items}
               keyExtractor={(item) => String(item.id)}
               renderItem={({ item }) => (

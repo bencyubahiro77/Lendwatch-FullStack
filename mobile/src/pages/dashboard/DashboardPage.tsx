@@ -18,18 +18,12 @@ import { useAppSelector, useAppDispatch } from "../../store/hooks";
 import { useNavigation } from "../../context/NavigationContext";
 import { fetchDashboardSummary } from "../../store/actions/dashboardActions";
 import { makeStyles } from "./DashboardPage.styles";
+import { formatCurrency as fmtCurrency } from "../../lib/formatters";
 import { StatCard } from "../../components/dashboard/StatCard";
 import { SectionHeader } from "../../components/dashboard/SectionHeader";
 import { ActivityItem } from "../../components/dashboard/ActivityItem";
 import type { ActivityEntry } from "../../components/dashboard/ActivityItem";
 import type { UpcomingLoan } from "../../types/dashboard.types";
-
-// ─── Formatters ──────────────────────────────────────────────────────────────
-
-function formatCurrency(value: number): string {
-  if (value >= 1_000_000) return `RWF ${Math.round(value / 1_000_000)}M`;
-  return `RWF ${Math.round(value).toLocaleString()}`;
-}
 
 function formatPercent(num: number, den: number): string {
   if (den === 0) return "0%";
@@ -51,7 +45,7 @@ function upcomingToActivity(loans: UpcomingLoan[]): ActivityEntry[] {
     color: loan.status === "OVERDUE" ? "red" : "amber",
     title: loan.status === "OVERDUE" ? "Overdue Loan" : "Due Soon",
     subtitle: `${loan.borrower} · ${loan.due_date}`,
-    amount: formatCurrency(loan.amount),
+    amount: fmtCurrency(loan.amount),
     amountPositive: false,
     time: loan.status === "OVERDUE" ? "Overdue" : "Upcoming",
   }));
@@ -132,7 +126,7 @@ export default function DashboardPage() {
   const paidLoans      = summary?.loan_status_breakdown.paid  ?? 0;
   const collectionRate = formatPercent(paidLoans, totalLoans);
   const parRate        = formatPercent(summary?.total_overdue_loans ?? 0, summary?.total_active_loans ?? 1);
-  const portfolioValue = formatCurrency(summary?.total_loan_amount ?? 0);
+  const portfolioValue = fmtCurrency(summary?.total_loan_amount ?? 0);
   const activeLoans    = String(summary?.total_active_loans ?? 0);
   const totalBorrowers = String(summary?.total_borrowers    ?? 0);
   const overdueLoans   = String(summary?.total_overdue_loans ?? 0);
@@ -267,12 +261,12 @@ export default function DashboardPage() {
               <SectionHeader title="Key Metrics" />
               <View style={styles.statsGrid}>
                 <View style={styles.statsRow}>
-                  <StatCard label="Active Loans"    value={activeLoans}    icon="document-text"    color="blue"   />
-                  <StatCard label="Total Borrowers" value={totalBorrowers} icon="people"           color="purple" />
+                  <StatCard label="Active Loans"    value={activeLoans}    icon="document-text"    />
+                  <StatCard label="Total Borrowers" value={totalBorrowers} icon="people"           />
                 </View>
                 <View style={styles.statsRow}>
                   <StatCard label="Overdue Loans"   value={overdueLoans}   icon="alert-circle"     color="red"    />
-                  <StatCard label="Completed"        value={completedLoans} icon="checkmark-circle" color="green"  />
+                  <StatCard label="Completed"        value={completedLoans} icon="checkmark-circle" />
                 </View>
               </View>
             </Animated.View>
@@ -318,7 +312,7 @@ export default function DashboardPage() {
                       item={{
                         id: b.name,
                         icon: "person",
-                        color: "purple",
+                        color: "blue",
                         title: b.name,
                         subtitle: `${b.value} loan${b.value !== 1 ? "s" : ""}`,
                         time: "",

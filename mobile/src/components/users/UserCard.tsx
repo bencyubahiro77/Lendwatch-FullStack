@@ -11,7 +11,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { useTheme } from "../../context/ThemeContext";
 import { DarkTheme, LightTheme } from "../../utils/colors";
 import type { AppUser } from "../../types/user.types";
-import { avatarColor, formatDate } from "./Formatter";
+import { avatarColor, formatDate } from "../../lib/formatters";
 
 interface UserCardProps {
   user: AppUser;
@@ -32,7 +32,7 @@ export function UserCard({ user, isDeleting, currentUserId, onEdit, onDelete }: 
     Animated.spring(scaleAnim, { toValue: 1, tension: 120, friction: 8, useNativeDriver: true }).start();
 
   const initials = user.full_name.trim().split(" ").slice(0, 2).map((w) => w[0]?.toUpperCase() ?? "").join("");
-  const color = avatarColor(user.full_name);
+  const avatar = avatarColor(isDark);
   const isAdmin = user.role === "Admin";
   const isSelf = currentUserId !== undefined && user.id === currentUserId;
 
@@ -52,8 +52,8 @@ export function UserCard({ user, isDeleting, currentUserId, onEdit, onDelete }: 
         activeOpacity={1}
       >
         {/* Avatar */}
-        <View style={[styles.avatar, { backgroundColor: color + "22" }]}>
-          <Text style={[styles.avatarText, { color }]}>{initials}</Text>
+        <View style={[styles.avatar, { backgroundColor: avatar.bg }]}>
+          <Text style={[styles.avatarText, { color: avatar.text }]}>{initials}</Text>
         </View>
 
         {/* Info */}
@@ -62,19 +62,9 @@ export function UserCard({ user, isDeleting, currentUserId, onEdit, onDelete }: 
             <Text style={[styles.name, { color: theme.textPrimary }]} numberOfLines={1}>
               {user.full_name}
             </Text>
-            <View
-              style={[
-                styles.roleBadge,
-                {
-                  backgroundColor: isAdmin ? theme.accentGlowPurple : theme.primaryGlow,
-                  borderColor: isAdmin ? theme.accentPurple + "44" : theme.primary + "44",
-                },
-              ]}
-            >
-              <Text style={[styles.roleText, { color: isAdmin ? theme.accentPurple : theme.primary }]}>
-                {user.role}
-              </Text>
-            </View>
+            {isAdmin && (
+              <Ionicons name="shield-checkmark" size={14} color={theme.primary} />
+            )}
           </View>
           <View style={styles.metaRow}>
             <Ionicons name="mail-outline" size={11} color={theme.textMuted} />
@@ -137,14 +127,6 @@ const styles = StyleSheet.create({
   info: { flex: 1, gap: 3 },
   nameRow: { flexDirection: "row", alignItems: "center", gap: 6 },
   name: { fontSize: 14, fontWeight: "700", flexShrink: 1 },
-  roleBadge: {
-    paddingHorizontal: 6,
-    paddingVertical: 2,
-    borderRadius: 6,
-    borderWidth: 1,
-    flexShrink: 0,
-  },
-  roleText: { fontSize: 10, fontWeight: "700", letterSpacing: 0.2 },
   metaRow: { flexDirection: "row", alignItems: "center", gap: 4 },
   meta: { fontSize: 11, fontWeight: "400", flexShrink: 1 },
   dot: { fontSize: 11 },
