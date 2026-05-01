@@ -151,7 +151,7 @@ export default function BorrowersPage() {
               </h1>
             </div>
           </div>
-          <DarkMode />
+          <span className="hidden lg:flex"><DarkMode /></span>
         </div>
       </div>
 

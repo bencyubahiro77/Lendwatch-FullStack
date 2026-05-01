@@ -110,7 +110,7 @@ export default function UsersPage() {
               Users
             </h1>
           </div>
-          <DarkMode />
+          <span className="hidden lg:flex"><DarkMode /></span>
         </div>
       </div>
 
