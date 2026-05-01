@@ -1,7 +1,12 @@
 import ModernChat from '@/components/ai/ModernChat';
 import DarkMode from '@/utils/darkmode';
+import { useAppDispatch } from '@/store/hooks';
+import { clearMessages } from '@/store/slices/chatSlice';
+import { SquarePen } from 'lucide-react';
 
 export default function ChatPage() {
+  const dispatch = useAppDispatch();
+
   return (
     <div className="-mx-4 md:-mx-6">
 
@@ -16,7 +21,17 @@ export default function ChatPage() {
               Credora AI
             </h1>
           </div>
-          <span className="hidden lg:flex"><DarkMode /></span>
+          <div className="flex items-center gap-2">
+            <button
+              onClick={() => dispatch(clearMessages())}
+              title="New chat"
+              className="flex items-center gap-1.5 px-3 py-1.5 text-[12px] font-semibold text-gray-600 dark:text-gray-300 bg-white dark:bg-white/[0.06] border border-gray-200 dark:border-white/[0.08] rounded-lg hover:bg-gray-50 dark:hover:bg-white/[0.1] transition-colors"
+            >
+              <SquarePen className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">New chat</span>
+            </button>
+            <span className="hidden lg:flex"><DarkMode /></span>
+          </div>
         </div>
       </div>
 
