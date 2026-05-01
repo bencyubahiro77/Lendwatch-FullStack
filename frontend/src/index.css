@@ -1,3 +1,12 @@
+/* Geist variable font — served directly from node_modules via Vite */
+@font-face {
+  font-family: 'Geist';
+  src: url('../node_modules/geist/dist/fonts/geist-sans/Geist-Variable.woff2') format('woff2-variations');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -66,15 +75,18 @@ html {
     --card-foreground: 222.2 84% 4.9%;
     --popover: 0 0% 100%;
     --popover-foreground: 222.2 84% 4.9%;
-    /* Dark blue primary color for professional look */
-    --primary: 212 95% 38%;
+    /* Brand primary: #0b3aa8 */
+    --primary: 224 87% 35%;
     --primary-foreground: 0 0% 100%;
+    /* Active nav bg: #eef3fe */
+    --nav-active-bg: 224 88% 96%;
+    --nav-active-fg: 224 87% 35%;
     --secondary: 210 40% 96.1%;
     --secondary-foreground: 222.2 47.4% 11.2%;
     --muted: 210 40% 96.1%;
     --muted-foreground: 215.4 16.3% 46.9%;
-    --accent: 217 91% 96%;
-    --accent-foreground: 217 91% 60%;
+    --accent: 224 88% 96%;
+    --accent-foreground: 224 87% 35%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
     --border: 214.3 31.8% 91.4%;
@@ -151,8 +163,8 @@ html {
   body {
     @apply bg-background text-foreground font-sans;
     font-size: 1rem;
-    line-height: 1.5;
-    font-feature-settings: "rlig" 1, "calt" 1;
+    line-height: 1.4;
+    font-feature-settings: "rlig" 1, "calt" 1, "ss01" 1;
     overflow-x: hidden;
   }
 
