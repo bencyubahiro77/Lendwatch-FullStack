@@ -14,6 +14,7 @@ import {
   Send, Pencil, Trash2, ChevronLeft, ChevronRight,
 } from 'lucide-react';
 import { avatarColor, initials } from '@/utils/dashboardUtils';
+import { useToast } from '@/hooks/use-toast';
 import { loanMonths, loanProgress, loanId, loanStatusStyle } from '@/utils/loanUtils';
 import {
   RISK_BADGE, RISK_DOT, memberSince, computeRisk, generateInsights,
@@ -27,6 +28,7 @@ import DarkMode from '@/utils/darkmode';
 export default function BorrowersPage() {
   const dispatch  = useAppDispatch();
   const navigate  = useNavigate();
+  const { toast } = useToast();
   const { borrowers, isLoading } = useAppSelector((s) => s.borrowers);
   const { summary }              = useAppSelector((s) => s.dashboard);
 
@@ -100,11 +102,17 @@ export default function BorrowersPage() {
       if (editingBorrower) {
         const result = await dispatch(updateBorrower({ id: editingBorrower.id, borrowerData: data })).unwrap();
         if (selected?.id === editingBorrower.id) setSelected((p) => p ? { ...p, ...result } : p);
+        toast({ title: 'Borrower updated', description: `${data.name} has been updated.`, variant: 'success' });
       } else {
         await dispatch(createBorrower(data)).unwrap();
+        toast({ title: 'Borrower created', description: `${data.name} has been added.`, variant: 'success' });
       }
+      await dispatch(fetchBorrowers({}));
       setFormOpen(false);
       setEditingBorrower(null);
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : 'Something went wrong.';
+      toast({ title: 'Error', description: message, variant: 'destructive' });
     } finally {
       setIsSubmitting(false);
     }
@@ -116,8 +124,12 @@ export default function BorrowersPage() {
     try {
       await dispatch(deleteBorrower(deletingId)).unwrap();
       if (selected?.id === deletingId) setSelected(null);
+      toast({ title: 'Borrower deleted', description: 'The borrower has been removed.', variant: 'success' });
       setDeleteOpen(false);
       setDeletingId(null);
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : 'Something went wrong.';
+      toast({ title: 'Error', description: message, variant: 'destructive' });
     } finally {
       setIsDeleting(false);
     }
