@@ -35,9 +35,9 @@ export default function DashboardLayout() {
 
   const navItems = [
     { icon: LayoutDashboard, label: 'Dashboard', path: '/dashboard' },
-    { icon: CreditCard,      label: 'Loans',     path: '/dashboard/loans',     badge: loansBadge || null },
-    { icon: Home,            label: 'Borrowers', path: '/dashboard/borrowers' },
     ...(user?.role === 'Admin' ? [{ icon: Users, label: 'Users', path: '/dashboard/users', badge: null }] : []),
+    { icon: Home,            label: 'Borrowers', path: '/dashboard/borrowers' },
+    { icon: CreditCard,      label: 'Loans',     path: '/dashboard/loans',     badge: loansBadge || null },
     { icon: MessageCircle,   label: 'Chat',      path: '/dashboard/chat' },
     { icon: Settings,        label: 'Settings',  path: '/dashboard/settings' },
   ];

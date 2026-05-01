@@ -26,6 +26,7 @@ export const API_ENDPOINTS = {
   // Loans
   CREATE_LOAN: '/loan/create-loan',
   GET_LOANS: '/loan/get-my-loans',
+  GET_BORROWER_LOANS: (id: string) => `/loan/borrower/${id}/loans`,
   UPDATE_LOAN: (id: string) => `/loan/update-loan/${id}`,
   DELETE_LOAN: (id: string) => `/loan/delete-loan/${id}`,
 
