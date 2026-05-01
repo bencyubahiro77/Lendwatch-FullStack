@@ -62,7 +62,7 @@ export function AnimatedStat({ display, label, delay = 0, className = '' }: Anim
       timeouts.forEach(clearTimeout);
       intervals.forEach(clearInterval);
     };
-  }, [isInView]);
+  }, [isInView, delay, display]);
 
   return (
     <motion.div

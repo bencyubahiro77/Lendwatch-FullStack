@@ -1,3 +1,4 @@
+/* eslint-disable react-refresh/only-export-components */
 import type { Loan } from '@/types';
 import type { ExportColumn } from '@/utils/exportUtils';
 import { avatarColor, initials } from '@/utils/dashboardUtils';

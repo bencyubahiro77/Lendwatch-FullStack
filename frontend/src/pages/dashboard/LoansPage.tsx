@@ -17,9 +17,11 @@ import {
   type LoanStatusKey,
 } from '@/utils/loanUtils';
 import { Search, RefreshCw, Plus, Filter } from 'lucide-react';
+import { useToast } from '@/hooks/use-toast';
 
 export default function LoansPage() {
   const dispatch = useAppDispatch();
+  const { toast } = useToast();
   const { loans, isLoading, lastFetched }             = useAppSelector((s) => s.loans);
   const { borrowers, lastFetched: borrowersFetched }  = useAppSelector((s) => s.borrowers);
 
@@ -123,14 +125,19 @@ export default function LoansPage() {
     };
     try {
       if (editingLoan) {
-        await dispatch(updateLoan({ id: editingLoan.id, loanData: payload }));
+        await dispatch(updateLoan({ id: editingLoan.id, loanData: payload })).unwrap();
+        toast({ title: 'Loan updated', description: 'The loan has been updated.', variant: 'success' });
       } else {
-        await dispatch(createLoan(payload));
+        await dispatch(createLoan(payload)).unwrap();
+        toast({ title: 'Loan created', description: 'New loan has been added.', variant: 'success' });
       }
       dispatch(invalidateCache());
       await dispatch(fetchLoans({}));
       setFormOpen(false);
       setEditingLoan(null);
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : 'Something went wrong.';
+      toast({ title: 'Error', description: message, variant: 'destructive' });
     } finally {
       setIsSubmitting(false);
     }
@@ -140,7 +147,11 @@ export default function LoansPage() {
     if (!deletingId) return;
     setIsDeleting(true);
     try {
-      await dispatch(deleteLoan(deletingId));
+      await dispatch(deleteLoan(deletingId)).unwrap();
+      toast({ title: 'Loan deleted', description: 'The loan has been removed.', variant: 'success' });
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : 'Something went wrong.';
+      toast({ title: 'Error', description: message, variant: 'destructive' });
     } finally {
       setIsDeleting(false);
       setDeleteOpen(false);
