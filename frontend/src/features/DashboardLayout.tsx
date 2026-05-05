@@ -3,7 +3,7 @@ import { Link, useNavigate, useLocation, Outlet } from 'react-router-dom';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { logout } from '@/store/slices/authSlice';
 import {
-  LayoutDashboard, Layers, Users, CreditCard, Home,
+  LayoutDashboard, Layers, Users, CreditCard, Contact,
   MessageCircle, Settings, Bell, LogOut, Menu,
   ChevronLeft, ChevronRight, ChevronDown,
 } from 'lucide-react';
@@ -35,9 +35,9 @@ export default function DashboardLayout() {
 
   const navItems = [
     { icon: LayoutDashboard, label: 'Dashboard', path: '/dashboard' },
+    { icon: CreditCard,      label: 'Loans',     path: '/dashboard/loans',      badge: loansBadge || null },
+    { icon: Contact,         label: 'Borrowers', path: '/dashboard/borrowers',  badge: null },
     ...(user?.role === 'Admin' ? [{ icon: Users, label: 'Users', path: '/dashboard/users', badge: null }] : []),
-    { icon: Home,            label: 'Borrowers', path: '/dashboard/borrowers' },
-    { icon: CreditCard,      label: 'Loans',     path: '/dashboard/loans',     badge: loansBadge || null },
     { icon: MessageCircle,   label: 'Chat',      path: '/dashboard/chat' },
     { icon: Settings,        label: 'Settings',  path: '/dashboard/settings' },
   ];
@@ -58,12 +58,12 @@ export default function DashboardLayout() {
       >
         {/* ── Logo + Bell ── */}
         <div className={`flex items-center h-[60px] px-4 ${collapsed ? 'lg:justify-center' : 'justify-between'}`}>
-          <Link to="/dashboard" className="flex items-center gap-2">
-            <div className="w-7 h-7 bg-blue-600 rounded-lg flex items-center justify-center shrink-0">
-              <Layers className="h-4 w-4 text-white" />
+          <Link to="/dashboard" className="flex items-center gap-2.5">
+            <div className="w-8 h-8 rounded-sm flex items-center justify-center shrink-0 bg-gradient-to-br from-[#1e3a8a] via-[#1d4ed8] to-[#2563eb]">
+              <Layers className="h-[18px] w-[18px] text-white" />
             </div>
             {!collapsed && (
-              <span className="text-[15px] font-bold tracking-tight text-gray-900 dark:text-white">Credora</span>
+              <span className="text-[16px] font-bold tracking-tight text-gray-900 dark:text-white">Credora</span>
             )}
           </Link>
 
@@ -80,10 +80,10 @@ export default function DashboardLayout() {
 
         {/* ── Workspace block ── */}
         {!collapsed && (
-          <div className="px-3 pt-1 pb-2">
-            <div className="flex items-center gap-2 px-2.5 py-2 rounded-lg hover:bg-gray-50 dark:hover:bg-white/[0.04] cursor-pointer transition-colors group">
-              <div className="h-6 w-6 rounded-md bg-indigo-500 shrink-0" />
-              <div className="flex-1 min-w-0">
+          <div className="px-3 pt-1 mr-2 pb-6 ">
+            <div className="flex items-center gap-2 px-2.5 py-2 rounded-lg border border-gray-200 dark:border-white/[0.08] bg-gray-100 dark:bg-transparent hover:bg-gray-50 dark:hover:bg-white/[0.04] cursor-pointer transition-colors group">
+              <div className="h-6 w-6 rounded-sm bg-indigo-500 shrink-0" />
+              <div className="flex-1 min-w-0 ">
                 <p className="text-[12px] font-semibold text-gray-900 dark:text-white truncate leading-tight">
                   Kigali Desk
                 </p>
@@ -114,7 +114,7 @@ export default function DashboardLayout() {
                 to={item.path}
                 onClick={() => setSidebarOpen(false)}
                 title={collapsed ? item.label : ''}
-                className={`flex items-center gap-[10px] px-[10px] py-[8px] rounded-lg text-[13.5px] font-semibold leading-[1.4] transition-all duration-150 ${collapsed ? 'lg:justify-center' : ''} ${
+                className={`flex items-center gap-[10px] px-[11px] py-[9px] rounded-sm text-[13.5px] font-medium leading-[1.4] transition-all duration-150 ${collapsed ? 'lg:justify-center' : ''} ${
                   isActive
                     ? 'bg-[#eef3fe] text-[#0b3aa8] dark:bg-blue-900/30 dark:text-blue-300'
                     : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-white/[0.06] hover:text-gray-900 dark:hover:text-white'
@@ -126,7 +126,7 @@ export default function DashboardLayout() {
                     <span className="flex-1 leading-none">{item.label}</span>
                     {item.badge != null && item.badge > 0 && (
                       <span
-                        className={`text-[11px] font-semibold px-1.5 py-0.5 rounded-full leading-none tabular-nums ${
+                        className={`text-[11px] font-semibold px-1.5 py-0.5 rounded- leading-none tabular-nums ${
                           isActive
                             ? 'bg-[#0b3aa8]/10 text-[#0b3aa8] dark:bg-blue-300/20 dark:text-blue-300'
                             : 'bg-gray-100 dark:bg-white/10 text-gray-600 dark:text-gray-300'
@@ -177,7 +177,7 @@ export default function DashboardLayout() {
               <button
                 onClick={handleLogout}
                 title="Logout"
-                className="p-1.5 rounded-lg text-gray-400 hover:bg-gray-100 dark:hover:bg-white/[0.06] hover:text-gray-600 dark:hover:text-gray-200 transition-colors shrink-0"
+                className="p-1.5 rounded-sm border border-gray-200 text-gray-400 hover:bg-gray-100 dark:hover:bg-white/[0.06] hover:text-gray-600 dark:hover:text-gray-200 transition-colors shrink-0"
               >
                 <LogOut className="h-4 w-4" />
               </button>
