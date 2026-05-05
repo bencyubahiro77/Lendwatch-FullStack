@@ -1,5 +1,6 @@
 /* eslint-disable react-refresh/only-export-components */
 import React from 'react';
+import { DashCard } from '@/components/shared/DashCard';
 import {
   User, Layers, Bell, ShieldCheck, DollarSign, Zap,
 } from 'lucide-react';
@@ -91,11 +92,7 @@ export const INTEGRATIONS: Integration[] = [
 // ── Shared UI primitives ──────────────────────────────────────────────────────
 
 export function Card({ children }: { children: React.ReactNode }) {
-  return (
-    <div className="bg-white dark:bg-[#1a1d27] border border-gray-200/80 dark:border-white/[0.07] rounded-2xl shadow-sm overflow-hidden">
-      {children}
-    </div>
-  );
+  return <DashCard className="overflow-hidden">{children}</DashCard>;
 }
 
 export function CardHead({

@@ -15,6 +15,7 @@ import {
 } from 'recharts';
 import { avatarColor, initials, MIX_COLORS } from '@/utils/dashboardUtils';
 import DarkMode from '@/utils/darkmode';
+import { DashCard } from '@/components/shared/DashCard';
 
 type Period = '7D' | '30D' | '90D' | 'YTD';
 
@@ -240,7 +241,7 @@ export default function DashboardPage() {
         </div>
 
         {/* Active Loans */}
-        <div className="col-span-1 bg-white dark:bg-[#22262f] border border-gray-200/80 dark:border-white/[0.07] rounded-2xl shadow-sm p-5 flex flex-col justify-between">
+        <DashCard className="col-span-1 p-5 flex flex-col justify-between">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-1.5 text-gray-400 dark:text-gray-500">
               <BarChart2 className="h-[15px] w-[15px]" />
@@ -260,10 +261,10 @@ export default function DashboardPage() {
               {totalActivity > 0 ? `RWF ${totalActivity.toLocaleString()} issued` : '2 issued this week'}
             </p>
           </div>
-        </div>
+        </DashCard>
 
         {/* Overdue */}
-        <div className="col-span-1 bg-white dark:bg-[#22262f] border border-gray-200/80 dark:border-white/[0.07] rounded-2xl shadow-sm p-5 flex flex-col justify-between">
+        <DashCard className="col-span-1 p-5 flex flex-col justify-between">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-1.5 text-gray-400 dark:text-gray-500">
               <AlertTriangle className="h-[15px] w-[15px]" />
@@ -285,14 +286,14 @@ export default function DashboardPage() {
                 : 'No outstanding overdue'}
             </p>
           </div>
-        </div>
+        </DashCard>
       </div>
 
       {/* ── Row 2: 4 equal stat cards ── */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
 
         {/* Borrowers */}
-        <div className="bg-white dark:bg-[#22262f] border border-gray-200/80 dark:border-white/[0.07] rounded-2xl shadow-sm p-5">
+        <DashCard className="p-5">
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-1.5 text-gray-400 dark:text-gray-500">
               <Home className="h-[15px] w-[15px]" />
@@ -303,10 +304,10 @@ export default function DashboardPage() {
             {summary?.total_borrowers ?? 0}
           </p>
           <p className="text-xs text-gray-400 dark:text-gray-500">Total registered</p>
-        </div>
+        </DashCard>
 
         {/* Paid Loans */}
-        <div className="bg-white dark:bg-[#22262f] border border-gray-200/80 dark:border-white/[0.07] rounded-2xl shadow-sm p-5">
+        <DashCard className="p-5">
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-1.5 text-gray-400 dark:text-gray-500">
               <CheckCircle2 className="h-[15px] w-[15px]" />
@@ -319,10 +320,10 @@ export default function DashboardPage() {
           <p className="text-xs text-gray-400 dark:text-gray-500">
             {breakdown?.paid ?? 0} of {totalLoans} loans
           </p>
-        </div>
+        </DashCard>
 
         {/* Pending */}
-        <div className="bg-white dark:bg-[#22262f] border border-gray-200/80 dark:border-white/[0.07] rounded-2xl shadow-sm p-5">
+        <DashCard className="p-5">
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-1.5 text-gray-400 dark:text-gray-500">
               <Clock className="h-[15px] w-[15px]" />
@@ -333,10 +334,10 @@ export default function DashboardPage() {
             {breakdown?.pending ?? 0}
           </p>
           <p className="text-xs text-gray-400 dark:text-gray-500">Awaiting disbursement</p>
-        </div>
+        </DashCard>
 
         {/* Avg. Interest */}
-        <div className="bg-white dark:bg-[#22262f] border border-gray-200/80 dark:border-white/[0.07] rounded-2xl shadow-sm p-5">
+        <DashCard className="p-5">
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-1.5 text-gray-400 dark:text-gray-500">
               <TrendingUp className="h-[15px] w-[15px]" />
@@ -345,14 +346,14 @@ export default function DashboardPage() {
           </div>
           <p className="text-[26px] font-bold text-gray-900 dark:text-white leading-none mb-1.5">—</p>
           <p className="text-xs text-gray-400 dark:text-gray-500">Weighted by principal</p>
-        </div>
+        </DashCard>
       </div>
 
       {/* ── Row 3: Loan Activity + Portfolio Mix ── */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
 
         {/* Loan Activity Chart */}
-        <div className="lg:col-span-2 bg-white dark:bg-[#22262f] border border-gray-200/80 dark:border-white/[0.07] rounded-2xl shadow-sm p-5">
+        <DashCard className="lg:col-span-2 p-5">
           <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 mb-4">
             <div>
               <h3 className="text-[14px] font-semibold text-gray-900 dark:text-white">Loan Activity</h3>
@@ -394,9 +395,9 @@ export default function DashboardPage() {
           </div>
 
           {/* Bar chart */}
-          <div className="h-[200px]">
+          <div>
             {filteredActivity.some(d => d.amount > 0) ? (
-              <ResponsiveContainer width="100%" height="100%">
+              <ResponsiveContainer width="100%" height={200} minWidth={0}>
                 <BarChart
                   data={filteredActivity}
                   margin={{ top: 4, right: 4, left: -24, bottom: 0 }}
@@ -442,16 +443,16 @@ export default function DashboardPage() {
                 </BarChart>
               </ResponsiveContainer>
             ) : (
-              <div className="h-full flex flex-col items-center justify-center text-gray-200 dark:text-gray-700 gap-2">
+              <div className="h-[200px] flex flex-col items-center justify-center text-gray-200 dark:text-gray-700 gap-2">
                 <BarChart2 className="h-10 w-10" />
                 <p className="text-sm text-gray-400 dark:text-gray-500">No loan activity in this period</p>
               </div>
             )}
           </div>
-        </div>
+        </DashCard>
 
         {/* Portfolio Mix */}
-        <div className="bg-white dark:bg-[#22262f] border border-gray-200/80 dark:border-white/[0.07] rounded-2xl shadow-sm p-5 flex flex-col">
+        <DashCard className="p-5 flex flex-col">
           <h3 className="text-[14px] font-semibold text-gray-900 dark:text-white">Portfolio Mix</h3>
           <p className="text-[11px] text-gray-400 dark:text-gray-500 mt-0.5 mb-4">
             {totalLoans} loans by status
@@ -506,14 +507,14 @@ export default function DashboardPage() {
               </div>
             ))}
           </div>
-        </div>
+        </DashCard>
       </div>
 
       {/* ── Row 4: Top Borrowers + Upcoming & Overdue ── */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
 
         {/* Top Borrowers */}
-        <div className="bg-white dark:bg-[#22262f] border border-gray-200/80 dark:border-white/[0.07] rounded-2xl shadow-sm p-5">
+        <DashCard className="p-5">
           <div className="flex items-center justify-between mb-0.5">
             <h3 className="text-[14px] font-semibold text-gray-900 dark:text-white">Top Borrowers</h3>
             <Link
@@ -560,10 +561,10 @@ export default function DashboardPage() {
               </div>
             )}
           </div>
-        </div>
+        </DashCard>
 
         {/* Upcoming & Overdue */}
-        <div className="bg-white dark:bg-[#22262f] border border-gray-200/80 dark:border-white/[0.07] rounded-2xl shadow-sm p-5">
+        <DashCard className="p-5">
           <div className="flex items-center justify-between mb-0.5">
             <div className="flex items-center gap-2">
               <Calendar className="h-4 w-4 text-gray-400 dark:text-gray-500" />
@@ -627,7 +628,7 @@ export default function DashboardPage() {
               </div>
             )}
           </div>
-        </div>
+        </DashCard>
       </div>
 
       </div>

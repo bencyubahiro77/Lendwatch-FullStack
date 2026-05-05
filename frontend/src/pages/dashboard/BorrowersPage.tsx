@@ -6,6 +6,7 @@ import {
 } from '@/store/slices/borrowersSlice';
 import { BorrowerForm } from '@/features/borrowers/BorrowerForm';
 import { DeleteConfirmDialog } from '@/components/shared/DeleteConfirmDialog';
+import { DashCard } from '@/components/shared/DashCard';
 import axiosInstance from '@/config/axios';
 import { API_ENDPOINTS } from '@/config/api';
 import type { Borrower } from '@/types';
@@ -320,7 +321,7 @@ export default function BorrowersPage() {
             <div className="p-6 space-y-4">
 
               {/* ── Borrower header card ── */}
-              <div className="bg-white dark:bg-[#22262f] border border-gray-200/80 dark:border-white/[0.07] rounded-2xl shadow-sm p-5 sm:p-6">
+              <DashCard className="p-5 sm:p-6">
 
                 {/* Row 1: avatar + name + action buttons */}
                 <div className="flex items-start gap-3 mb-3">
@@ -425,13 +426,13 @@ export default function BorrowersPage() {
                     </div>
                   ))}
                 </div>
-              </div>
+              </DashCard>
 
               {/* ── Loan history + AI insights ── */}
               <div className="grid grid-cols-1 lg:grid-cols-5 gap-4">
 
                 {/* Loan history */}
-                <div className="lg:col-span-3 bg-white dark:bg-[#22262f] border border-gray-200/80 dark:border-white/[0.07] rounded-2xl shadow-sm p-5">
+                <DashCard className="lg:col-span-3 p-5">
                   <h3 className="text-[14px] font-semibold text-gray-900 dark:text-white mb-4">
                     Loan history
                   </h3>
@@ -489,10 +490,10 @@ export default function BorrowersPage() {
                       No loans yet
                     </div>
                   )}
-                </div>
+                </DashCard>
 
                 {/* AI insights */}
-                <div className="lg:col-span-2 bg-white dark:bg-[#22262f] border border-gray-200/80 dark:border-white/[0.07] rounded-2xl shadow-sm p-5">
+                <DashCard className="lg:col-span-2 p-5">
                   <h3 className="text-[14px] font-semibold text-gray-900 dark:text-white mb-0.5">
                     AI insights
                   </h3>
@@ -526,7 +527,7 @@ export default function BorrowersPage() {
                       No insights available yet
                     </div>
                   )}
-                </div>
+                </DashCard>
               </div>
             </div>
           )}
