@@ -8,7 +8,28 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { InfoTooltip } from '@/components/shared/InfoTooltip';
-import type { FormFieldProps } from '@/types';
+
+interface SelectOption { value: string; label: string; }
+
+export interface FormFieldProps {
+  id: string;
+  label: string;
+  type?: 'text' | 'email' | 'password' | 'number' | 'select' | 'date' | 'tel';
+  value?: string | number;
+  onChange: (value: string) => void;
+  error?: string;
+  placeholder?: string;
+  required?: boolean;
+  disabled?: boolean;
+  className?: string;
+  selectOptions?: SelectOption[];
+  selectPlaceholder?: string;
+  step?: string | number;
+  min?: string | number;
+  max?: string | number;
+  info?: string;
+  hideLabel?: boolean;
+}
 
 export function FormField({
   id,
