@@ -8,6 +8,7 @@ import { fetchBorrowers, isCacheValid as isBorrowersCacheValid } from '@/store/s
 import type { Loan, LoanFormData } from '@/types';
 import { LoanForm } from '@/features/loans/LoanForm';
 import { DeleteConfirmDialog } from '@/components/shared/DeleteConfirmDialog';
+import { DashCard } from '@/components/shared/DashCard';
 import { ExportButton } from '@/components/shared/ExportButton';
 import DarkMode from '@/utils/darkmode';
 import {
@@ -286,7 +287,7 @@ export default function LoansPage() {
             <RefreshCw className="h-6 w-6 text-gray-300 dark:text-gray-600 animate-spin" />
           </div>
         ) : (
-          <div className="hidden md:block bg-white dark:bg-[#1a1d27] border border-gray-200/80 dark:border-white/[0.07] rounded-2xl overflow-hidden shadow-sm">
+          <DashCard className="hidden md:block overflow-hidden">
             <table className="w-full">
               <thead>
                 <tr className="border-b border-gray-100 dark:border-white/[0.06]">
@@ -370,7 +371,7 @@ export default function LoansPage() {
                 </div>
               </div>
             </div>
-          </div>
+          </DashCard>
         )}
 
         {/* ── Mobile card list ── */}

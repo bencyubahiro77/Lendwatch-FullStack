@@ -1,3 +1,4 @@
+import type { ReactNode, FormEvent } from 'react';
 import {
   Dialog,
   DialogContent,
@@ -7,7 +8,20 @@ import {
   DialogFooter,
 } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
-import type { GenericFormDialogProps } from '@/types';
+
+interface GenericFormDialogProps {
+  open: boolean;
+  onClose: () => void;
+  onSubmit: (e: FormEvent) => void;
+  title: string;
+  description?: string;
+  loading?: boolean;
+  submitText?: string;
+  cancelText?: string;
+  children: ReactNode;
+  maxWidth?: string;
+  isEditing?: boolean;
+}
 
 export function GenericFormDialog({
   open,

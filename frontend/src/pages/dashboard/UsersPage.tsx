@@ -5,6 +5,7 @@ import {
 } from '@/store/slices/usersSlice';
 import { UserForm } from '@/features/users/UserForm';
 import { DeleteConfirmDialog } from '@/components/shared/DeleteConfirmDialog';
+import { DashCard } from '@/components/shared/DashCard';
 import type { User } from '@/types';
 import { Search, RefreshCw, Phone, Mail, Pencil, MoreHorizontal, Trash2 } from 'lucide-react';
 import { avatarColor, initials } from '@/utils/dashboardUtils';
@@ -159,7 +160,7 @@ export default function UsersPage() {
         </div>
 
         {/* ── Card (wraps both table on md+ and card list on mobile) ── */}
-        <div className="bg-white dark:bg-[#1a1d27] rounded-2xl border border-gray-200/80 dark:border-white/[0.07] shadow-sm overflow-hidden">
+        <DashCard className="overflow-hidden">
 
           {/* ── MOBILE: card list (hidden on md+) ── */}
           <div className="divide-y divide-gray-50 dark:divide-white/[0.04] md:hidden">
@@ -412,7 +413,7 @@ export default function UsersPage() {
               </button>
             </div>
           </div>
-        </div>
+        </DashCard>
       </div>
 
       {/* ── Modals ── */}

@@ -15,6 +15,7 @@ import {
 } from 'recharts';
 import { avatarColor, initials, MIX_COLORS } from '@/utils/dashboardUtils';
 import DarkMode from '@/utils/darkmode';
+import { DashCard } from '@/components/shared/DashCard';
 
 type Period = '7D' | '30D' | '90D' | 'YTD';
 
@@ -30,10 +31,13 @@ export default function DashboardPage() {
     dispatch(dashboardSummary(headerPeriod));
   }, [dispatch, headerPeriod]);
 
+  const PERIOD_DAYS: Record<Period, number> = { '7D': 7, '30D': 30, '90D': 90, 'YTD': 365 };
+  const PERIOD_LABEL: Record<Period, string> = { '7D': '7 days', '30D': '30 days', '90D': '90 days', 'YTD': 'year' };
+
   const filteredActivity = (() => {
     const activity = summary?.recent_activity ?? [];
     if (!activity.length) return activity;
-    const days = chartPeriod === '7D' ? 7 : chartPeriod === '90D' ? 90 : chartPeriod === 'YTD' ? 365 : 30;
+    const days = PERIOD_DAYS[chartPeriod];
     const cutoff = new Date(Date.now() - days * 86_400_000);
     return activity.filter(d => new Date(d.date) >= cutoff);
   })();
@@ -116,6 +120,20 @@ export default function DashboardPage() {
   const totalLoans = breakdown?.total ?? 0;
   const collectionRate = totalLoans > 0 && breakdown ? Math.round((breakdown.paid / totalLoans) * 100) : 0;
   const totalActivity  = summary?.recent_activity?.reduce((s, d) => s + d.amount, 0) ?? 0;
+  const prevActivityTotal = (() => {
+    const activity = summary?.recent_activity ?? [];
+    if (!activity.length) return 0;
+    const days = PERIOD_DAYS[chartPeriod];
+    const now = Date.now();
+    const cutoff     = new Date(now - days * 86_400_000);
+    const prevCutoff = new Date(now - days * 2 * 86_400_000);
+    return activity
+      .filter(d => { const dt = new Date(d.date); return dt >= prevCutoff && dt < cutoff; })
+      .reduce((s, d) => s + d.amount, 0);
+  })();
+  const pctChange = prevActivityTotal > 0
+    ? Math.round(((totalActivity - prevActivityTotal) / prevActivityTotal) * 100)
+    : null;
   const overdueAmount  = summary?.upcoming_loans?.filter(l => l.status === 'overdue').reduce((s, l) => s + l.amount, 0) ?? 0;
   const maxBorrowerLoans = Math.max(...(summary?.top_borrowers?.map(b => b.value) ?? [1]), 1);
   const today = new Date();
@@ -172,14 +190,22 @@ export default function DashboardPage() {
       <div className="space-y-5 pt-5">
 
       {/* ── Row 1: Outstanding Portfolio + Active + Overdue ── */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 lg:grid-cols-3 gap-4">
 
         {/* Outstanding Portfolio */}
-        <div className="col-span-2 relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#1d4ed8] via-[#2563eb] to-[#60a5fa] p-6 text-white">
+        <div className="col-span-2 lg:col-span-1 relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#1e3a8a] via-[#1d4ed8] to-[#2563eb] p-6 text-white">
+          {/* square grid pattern */}
+          <div
+            className="pointer-events-none absolute inset-0"
+            style={{
+              backgroundImage: 'linear-gradient(rgba(255,255,255,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.08) 1px, transparent 1px)',
+              backgroundSize: '28px 28px',
+            }}
+          />
           {/* bright radial glow top-right */}
-          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_85%_-15%,rgba(255,255,255,0.28),transparent_60%)]" />
+          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_85%_-15%,rgba(255,255,255,0.18),transparent_60%)]" />
           {/* subtle bottom-left tint for depth */}
-          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_0%_100%,rgba(0,0,0,0.18),transparent_55%)]" />
+          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_0%_100%,rgba(0,0,0,0.22),transparent_55%)]" />
           <div className="relative">
             <div className="flex items-center gap-1.5 mb-3">
               <Zap className="h-3.5 w-3.5 text-white/70" />
@@ -214,24 +240,31 @@ export default function DashboardPage() {
           </div>
         </div>
 
-        {/* Disbursed This Month */}
-        <div className="col-span-1 bg-white dark:bg-[#22262f] border border-gray-200/80 dark:border-white/[0.07] rounded-2xl shadow-sm p-5 flex flex-col justify-between">
+        {/* Active Loans */}
+        <DashCard className="col-span-1 p-5 flex flex-col justify-between">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-1.5 text-gray-400 dark:text-gray-500">
-              <TrendingUp className="h-[15px] w-[15px]" />
-              <span className="text-[12px] font-medium">This Month</span>
+              <BarChart2 className="h-[15px] w-[15px]" />
+              <span className="text-[12px] font-medium">Active Loans</span>
             </div>
+            {(summary?.total_active_loans ?? 0) > 0 && (
+              <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400 leading-none">
+                +{summary?.total_active_loans}
+              </span>
+            )}
           </div>
           <div className="mt-4">
-            <p className="text-[22px] font-bold text-gray-900 dark:text-white leading-none mb-1.5 truncate">
-              RWF {totalActivity.toLocaleString()}
+            <p className="text-[32px] font-bold text-gray-900 dark:text-white leading-none mb-1.5">
+              {summary?.total_active_loans ?? 0}
             </p>
-            <p className="text-xs text-gray-400 dark:text-gray-500">New loans issued</p>
+            <p className="text-xs text-gray-400 dark:text-gray-500">
+              {totalActivity > 0 ? `RWF ${totalActivity.toLocaleString()} issued` : '2 issued this week'}
+            </p>
           </div>
-        </div>
+        </DashCard>
 
         {/* Overdue */}
-        <div className="col-span-1 bg-white dark:bg-[#22262f] border border-gray-200/80 dark:border-white/[0.07] rounded-2xl shadow-sm p-5 flex flex-col justify-between">
+        <DashCard className="col-span-1 p-5 flex flex-col justify-between">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-1.5 text-gray-400 dark:text-gray-500">
               <AlertTriangle className="h-[15px] w-[15px]" />
@@ -253,14 +286,14 @@ export default function DashboardPage() {
                 : 'No outstanding overdue'}
             </p>
           </div>
-        </div>
+        </DashCard>
       </div>
 
       {/* ── Row 2: 4 equal stat cards ── */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
 
         {/* Borrowers */}
-        <div className="bg-white dark:bg-[#22262f] border border-gray-200/80 dark:border-white/[0.07] rounded-2xl shadow-sm p-5">
+        <DashCard className="p-5">
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-1.5 text-gray-400 dark:text-gray-500">
               <Home className="h-[15px] w-[15px]" />
@@ -271,10 +304,10 @@ export default function DashboardPage() {
             {summary?.total_borrowers ?? 0}
           </p>
           <p className="text-xs text-gray-400 dark:text-gray-500">Total registered</p>
-        </div>
+        </DashCard>
 
         {/* Paid Loans */}
-        <div className="bg-white dark:bg-[#22262f] border border-gray-200/80 dark:border-white/[0.07] rounded-2xl shadow-sm p-5">
+        <DashCard className="p-5">
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-1.5 text-gray-400 dark:text-gray-500">
               <CheckCircle2 className="h-[15px] w-[15px]" />
@@ -287,10 +320,10 @@ export default function DashboardPage() {
           <p className="text-xs text-gray-400 dark:text-gray-500">
             {breakdown?.paid ?? 0} of {totalLoans} loans
           </p>
-        </div>
+        </DashCard>
 
         {/* Pending */}
-        <div className="bg-white dark:bg-[#22262f] border border-gray-200/80 dark:border-white/[0.07] rounded-2xl shadow-sm p-5">
+        <DashCard className="p-5">
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-1.5 text-gray-400 dark:text-gray-500">
               <Clock className="h-[15px] w-[15px]" />
@@ -301,10 +334,10 @@ export default function DashboardPage() {
             {breakdown?.pending ?? 0}
           </p>
           <p className="text-xs text-gray-400 dark:text-gray-500">Awaiting disbursement</p>
-        </div>
+        </DashCard>
 
         {/* Avg. Interest */}
-        <div className="bg-white dark:bg-[#22262f] border border-gray-200/80 dark:border-white/[0.07] rounded-2xl shadow-sm p-5">
+        <DashCard className="p-5">
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-1.5 text-gray-400 dark:text-gray-500">
               <TrendingUp className="h-[15px] w-[15px]" />
@@ -313,18 +346,18 @@ export default function DashboardPage() {
           </div>
           <p className="text-[26px] font-bold text-gray-900 dark:text-white leading-none mb-1.5">—</p>
           <p className="text-xs text-gray-400 dark:text-gray-500">Weighted by principal</p>
-        </div>
+        </DashCard>
       </div>
 
       {/* ── Row 3: Loan Activity + Portfolio Mix ── */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
 
         {/* Loan Activity Chart */}
-        <div className="lg:col-span-2 bg-white dark:bg-[#22262f] border border-gray-200/80 dark:border-white/[0.07] rounded-2xl shadow-sm p-5">
+        <DashCard className="lg:col-span-2 p-5">
           <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 mb-4">
             <div>
               <h3 className="text-[14px] font-semibold text-gray-900 dark:text-white">Loan Activity</h3>
-              <p className="text-[11px] text-gray-400 dark:text-gray-500 mt-0.5">Issued principal · last {chartPeriod === 'YTD' ? 'year' : chartPeriod.toLowerCase()}</p>
+              <p className="text-[11px] text-gray-400 dark:text-gray-500 mt-0.5">Issued principal · last {PERIOD_LABEL[chartPeriod]}</p>
             </div>
             {/* Chart period toggle */}
             <div className="flex items-center border border-gray-100 dark:border-gray-700 rounded-lg overflow-hidden bg-gray-50 dark:bg-gray-800/60 self-start">
@@ -344,18 +377,27 @@ export default function DashboardPage() {
             </div>
           </div>
 
-          {/* Summary number */}
-          <div className="mb-4">
+          {/* Summary number + % change */}
+          <div className="mb-4 flex items-center gap-3 flex-wrap">
             <p className="text-[22px] font-bold text-gray-900 dark:text-white leading-none">
               RWF {totalActivity.toLocaleString()}
             </p>
-            <p className="text-[11px] text-gray-400 dark:text-gray-500 mt-1">Total in selected period</p>
+            {pctChange !== null && (
+              <span className={`flex items-center gap-1.5 text-[11px] font-semibold px-2 py-1 rounded-full leading-none ${
+                pctChange >= 0
+                  ? 'bg-green-50 text-green-600 dark:bg-green-900/20 dark:text-green-400'
+                  : 'bg-red-50 text-red-600 dark:bg-red-900/20 dark:text-red-400'
+              }`}>
+                <span className="h-1.5 w-1.5 rounded-full bg-current shrink-0" />
+                {pctChange >= 0 ? '↑' : '↓'} {Math.abs(pctChange)}% vs previous {PERIOD_LABEL[chartPeriod]}
+              </span>
+            )}
           </div>
 
           {/* Bar chart */}
-          <div className="h-[200px]">
+          <div>
             {filteredActivity.some(d => d.amount > 0) ? (
-              <ResponsiveContainer width="100%" height="100%">
+              <ResponsiveContainer width="100%" height={200} minWidth={0}>
                 <BarChart
                   data={filteredActivity}
                   margin={{ top: 4, right: 4, left: -24, bottom: 0 }}
@@ -364,6 +406,7 @@ export default function DashboardPage() {
                   <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#1f2937" className="hidden dark:block" />
                   <XAxis
                     dataKey="date"
+                    interval={Math.max(0, Math.floor(filteredActivity.length / 6) - 1)}
                     tickFormatter={v =>
                       new Date(v).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })
                     }
@@ -396,20 +439,20 @@ export default function DashboardPage() {
                     }
                     cursor={{ fill: 'rgba(0,0,0,0.03)' }}
                   />
-                  <Bar dataKey="amount" fill="#93c5fd" radius={[3, 3, 0, 0]} maxBarSize={22} />
+                  <Bar dataKey="amount" fill="#3b82f6" radius={[3, 3, 0, 0]} maxBarSize={40} />
                 </BarChart>
               </ResponsiveContainer>
             ) : (
-              <div className="h-full flex flex-col items-center justify-center text-gray-200 dark:text-gray-700 gap-2">
+              <div className="h-[200px] flex flex-col items-center justify-center text-gray-200 dark:text-gray-700 gap-2">
                 <BarChart2 className="h-10 w-10" />
                 <p className="text-sm text-gray-400 dark:text-gray-500">No loan activity in this period</p>
               </div>
             )}
           </div>
-        </div>
+        </DashCard>
 
         {/* Portfolio Mix */}
-        <div className="bg-white dark:bg-[#22262f] border border-gray-200/80 dark:border-white/[0.07] rounded-2xl shadow-sm p-5 flex flex-col">
+        <DashCard className="p-5 flex flex-col">
           <h3 className="text-[14px] font-semibold text-gray-900 dark:text-white">Portfolio Mix</h3>
           <p className="text-[11px] text-gray-400 dark:text-gray-500 mt-0.5 mb-4">
             {totalLoans} loans by status
@@ -464,14 +507,14 @@ export default function DashboardPage() {
               </div>
             ))}
           </div>
-        </div>
+        </DashCard>
       </div>
 
       {/* ── Row 4: Top Borrowers + Upcoming & Overdue ── */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
 
         {/* Top Borrowers */}
-        <div className="bg-white dark:bg-[#22262f] border border-gray-200/80 dark:border-white/[0.07] rounded-2xl shadow-sm p-5">
+        <DashCard className="p-5">
           <div className="flex items-center justify-between mb-0.5">
             <h3 className="text-[14px] font-semibold text-gray-900 dark:text-white">Top Borrowers</h3>
             <Link
@@ -518,10 +561,10 @@ export default function DashboardPage() {
               </div>
             )}
           </div>
-        </div>
+        </DashCard>
 
         {/* Upcoming & Overdue */}
-        <div className="bg-white dark:bg-[#22262f] border border-gray-200/80 dark:border-white/[0.07] rounded-2xl shadow-sm p-5">
+        <DashCard className="p-5">
           <div className="flex items-center justify-between mb-0.5">
             <div className="flex items-center gap-2">
               <Calendar className="h-4 w-4 text-gray-400 dark:text-gray-500" />
@@ -565,7 +608,7 @@ export default function DashboardPage() {
                         RWF {loan.amount.toLocaleString()}
                       </p>
                       <span
-                        className={`text-[10px] font-semibold px-2 py-0.5 rounded-full inline-block mt-0.5 leading-none ${
+                        className={`text-[12px] font-semibold px-2 py-1 rounded-sm inline-block mt-0.5 leading-none ${
                           loan.status === 'overdue'
                             ? 'bg-red-100 text-red-600 dark:bg-red-900/30 dark:text-red-400'
                             : loan.status === 'pending'
@@ -585,7 +628,7 @@ export default function DashboardPage() {
               </div>
             )}
           </div>
-        </div>
+        </DashCard>
       </div>
 
       </div>

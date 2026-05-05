@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { Edit, Trash2, ArrowUpDown } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
@@ -9,9 +10,29 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { Skeleton } from '@/components/ui/skeleton';
-import type { GenericDataTableProps, ColumnDef } from '@/types';
 
-export type { ColumnDef };
+export interface ColumnDef<T> {
+  key: string;
+  label: string;
+  sortable?: boolean;
+  className?: string;
+  render?: (item: T) => ReactNode;
+}
+
+interface GenericDataTableProps<T> {
+  data: T[];
+  columns: ColumnDef<T>[];
+  onEdit?: (item: T) => void;
+  onDelete?: (id: string | number) => void;
+  loading?: boolean;
+  onSort?: (field: string) => void;
+  sortField?: string;
+  emptyMessage?: string;
+  getItemId: (item: T) => string | number;
+  showActions?: boolean;
+  customActions?: (item: T) => ReactNode;
+  disableRowActions?: (item: T) => boolean;
+}
 
 export function GenericDataTable<T>({
   data,
