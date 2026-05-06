@@ -61,6 +61,6 @@ async def delete_loan(request: Request, loan_id: int = Path(..., gt=0)):
     return await LoanController.delete_loan(request, loan_id)
 
 
-@router.post("/update-statuses", dependencies=[Depends(verify_api_key)])
-async def update_statuses():
-    return await LoanController.update_statuses()
+@router.post("/send-due-reminders", dependencies=[Depends(verify_api_key)])
+async def send_due_reminders():
+    return await LoanController.send_due_reminders()

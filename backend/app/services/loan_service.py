@@ -4,10 +4,12 @@ from app.db.models.borrower import Borrower
 from app.db.models.loan import Loan
 from app.db.models.user import User
 from app.schemas.loan import LoanCreate, LoanResponse, LoanUpdate, BorrowerLoansResponse
-from datetime import date
+from datetime import date, timedelta
 from app.db.models.loanStatus import LoanStatus
 from tortoise.expressions import Q
 from decimal import Decimal
+from collections import defaultdict
+from app.utils.email_sender import send_due_reminder_email
 
 
 class LoanService:
@@ -235,13 +237,50 @@ class LoanService:
     
     @staticmethod
     async def delete_loan(user_id: int, loan_id: int) -> Dict[str, str]:
-        # Get loan and verify it belongs to user
         loan = await Loan.get_or_none(id=loan_id, borrower__user_id=user_id).prefetch_related("borrower")
         if not loan:
             raise HTTPException(
                 status_code=status.HTTP_404_NOT_FOUND,
                 detail="Loan not found"
             )
-        
+
         await loan.delete()
         return {"message": "Loan deleted successfully"}
+
+    @staticmethod
+    async def send_due_date_reminders() -> dict:
+        target_date = date.today() + timedelta(days=2)
+
+        loans = await Loan.filter(
+            due_date=target_date,
+            status=LoanStatus.PENDING,
+        ).prefetch_related("borrower", "borrower__user")
+
+        if not loans:
+            return {"emails_sent": 0, "loans_found": 0}
+
+        user_loans: dict[int, dict] = defaultdict(lambda: {"user": None, "loans": []})
+        for loan in loans:
+            user = loan.borrower.user
+            entry = user_loans[user.id]
+            entry["user"] = user
+            entry["loans"].append(
+                {
+                    "borrower_name": loan.borrower.name,
+                    "borrower_phone": loan.borrower.phone,
+                    "amount": float(loan.total_payable),
+                    "due_date": loan.due_date.strftime("%B %d, %Y"),
+                }
+            )
+
+        emails_sent = 0
+        for entry in user_loans.values():
+            user = entry["user"]
+            await send_due_reminder_email(
+                recipient=user.email,
+                full_name=user.full_name,
+                due_loans=entry["loans"],
+            )
+            emails_sent += 1
+
+        return {"emails_sent": emails_sent, "loans_found": len(loans)}
