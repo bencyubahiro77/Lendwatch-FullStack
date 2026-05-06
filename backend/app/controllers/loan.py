@@ -1,6 +1,5 @@
 from fastapi import Request
 from app.services.loan_service import LoanService
-from app.services.loan_status_update_service import LoanStatusUpdateService
 
 class LoanController:
 
@@ -56,9 +55,9 @@ class LoanController:
         return await LoanService.delete_loan(user_id=user_id, loan_id=loan_id)
 
     @staticmethod
-    async def update_statuses():
-        updated_count = await LoanStatusUpdateService.update_overdue_loans()
+    async def send_due_reminders():
+        result = await LoanService.send_due_date_reminders()
         return {
-            "message": f"Successfully updated {updated_count} loans to overdue status",
-            "updated_count": updated_count,
+            "message": f"Due date reminders sent to {result['emails_sent']} lender(s) covering {result['loans_found']} loan(s)",
+            **result,
         }

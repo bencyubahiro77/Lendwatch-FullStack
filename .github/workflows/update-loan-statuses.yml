@@ -1,4 +1,4 @@
-name: Update Loan Statuses
+name: Send Due Date Reminder Emails
 
 on:
   schedule:
@@ -8,11 +8,11 @@ on:
     # Allow manual triggering
 
 jobs:
-  update-status:
+  send-reminders:
     runs-on: ubuntu-latest
     steps:
-      - name: Trigger Loan Status Update
+      - name: Send Due Date Reminder Emails
         run: |
-          curl -X POST "https://credoraapi-beta.vercel.app/loan/update-statuses" \
+          curl -X POST "https://credoraapi-beta.vercel.app/loan/send-due-reminders" \
           -H "X-API-Key: ${{ secrets.CRON_API_KEY }}" \
           -H "Content-Type: application/json"

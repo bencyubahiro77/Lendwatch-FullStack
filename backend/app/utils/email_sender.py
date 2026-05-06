@@ -53,3 +53,12 @@ async def send_otp_email(recipient: str, otp: str):
 async def send_welcome_email(recipient: str, full_name: str):
     html_content = render_template("welcome.html", full_name=full_name)
     await _send_email(recipient, "Welcome to Credora!", html_content, raise_on_error=False)
+
+
+async def send_due_reminder_email(recipient: str, full_name: str, due_loans: list[dict]):
+    html_content = render_template("due_reminder.html", full_name=full_name, due_loans=due_loans)
+    loan_count = len(due_loans)
+    subject = (
+        f"Reminder: {loan_count} loan{'s' if loan_count > 1 else ''} due in 2 days"
+    )
+    await _send_email(recipient, subject, html_content, raise_on_error=False)
