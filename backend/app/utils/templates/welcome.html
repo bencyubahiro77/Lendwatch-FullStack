@@ -1,134 +1,116 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Welcome to Credora</title>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="x-apple-disable-message-reformatting"/>
+<meta name="color-scheme" content="light"/>
+<meta name="supported-color-schemes" content="light"/>
+<title>Welcome to Credora</title>
+<!--[if mso]><style>* { font-family: Arial, sans-serif !important; }</style><![endif]-->
 </head>
-<body style="margin:0; padding:0; background-color:#f0f4ff; font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;">
+<body style="margin:0;padding:0;background-color:#fafaf7;font-family:'Geist',-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;color:#0B1220;-webkit-font-smoothing:antialiased;">
+<div style="display:none;font-size:1px;color:#fafaf7;line-height:1px;max-height:0;max-width:0;opacity:0;overflow:hidden;">Welcome to Credora, {{ full_name }} — your account is ready.</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#fafaf7;padding:64px 16px;">
+<tr><td align="center">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;">
 
-  <table width="100%" cellpadding="0" cellspacing="0" style="background-color:#f0f4ff; padding: 40px 16px;">
-    <tr>
-      <td align="center">
+    <!-- Brand mark, left-aligned (letter style) -->
+    <tr><td style="padding:0 0 56px;">
+      <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+        <tr>
+          <td valign="middle" style="padding-right:12px;">
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MCA2MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzFFNUFFOCIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzBCM0FBOCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSI2MCIgaGVpZ2h0PSI2MCIgcng9IjE0IiBmaWxsPSJ1cmwoI2cpIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTgsMTYpIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMi40IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Im0xMiAwIDEyIDYuNkwxMiAxMy4yIDAgNi42IDEyIDBaIi8+PHBhdGggZD0iTTAgMTRsMTIgNi42TDI0IDE0Ii8+PHBhdGggZD0iTTAgMjFsMTIgNi42TDI0IDIxIi8+PC9nPjwvc3ZnPg==" width="32" height="32" alt="Credora" style="display:block;width:32px;height:32px;border:0;border-radius:8px;"/>
+          </td>
+          <td valign="middle" style="font-family:'Instrument Serif',Georgia,serif;font-size:28px;color:#0B1220;letter-spacing:-0.01em;line-height:1;">Credora</td>
+        </tr>
+      </table>
+    </td></tr>
 
-        <!-- Card -->
-        <table width="100%" cellpadding="0" cellspacing="0" style="max-width:560px; background:#ffffff; border-radius:12px; overflow:hidden; box-shadow:0 1px 4px rgba(11,58,168,0.08);">
+    <!-- Eyebrow + serif welcome headline -->
+    <tr><td style="padding:0 0 18px;">
+      <p style="margin:0 0 14px;font-size:11.5px;color:#1E5AE8;letter-spacing:0.12em;text-transform:uppercase;font-weight:500;">— Welcome</p>
+      <p style="margin:0;font-family:'Instrument Serif',Georgia,serif;font-size:44px;color:#0B1220;line-height:1.08;letter-spacing:-0.015em;">
+        Hello, {{ full_name }}.<br/>
+        <em style="font-style:italic;color:#1E5AE8;">Refined lending</em> starts here.
+      </p>
+    </td></tr>
 
-          <!-- Header -->
-          <tr>
-            <td style="background: linear-gradient(135deg, #0b3aa8 0%, #1d6dd4 100%); padding: 32px 40px 40px;">
-              <p style="margin:0 0 24px; font-size:22px; font-weight:700; color:#ffffff; letter-spacing:-0.3px;">Credora</p>
-              <p style="margin:0 0 6px; font-size:26px; font-weight:700; color:#ffffff; letter-spacing:-0.4px; line-height:1.2;">
-                Welcome aboard, {{ full_name }}! &#127881;
-              </p>
-              <p style="margin:0; font-size:14px; color:#a8c4f0; line-height:1.6;">
-                Your account is ready. Here's everything you can do with Credora.
-              </p>
-            </td>
-          </tr>
+    <!-- Letter body -->
+    <tr><td style="padding:24px 0 0;">
+      <p style="margin:0 0 18px;font-size:15.5px;color:#334155;line-height:1.7;">Your Credora account is ready. We built this product so you'd never have to chase another payment from a spreadsheet again — every loan, every borrower, every reminder, in one quiet place.</p>
+      <p style="margin:0;font-size:15.5px;color:#334155;line-height:1.7;">Here's what you can do from today:</p>
+    </td></tr>
 
-          <!-- Body -->
-          <tr>
-            <td style="padding: 36px 40px 0;">
+    <!-- Feature rows: hairline-separated, no card chrome -->
+    <tr><td style="padding:32px 0 0;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
 
-              <p style="margin:0 0 24px; font-size:15px; color:#334155; line-height:1.7;">
-                Credora is your personal lending dashboard — built to help you stay on top of every loan, every borrower, and every payment, without the spreadsheet chaos.
-              </p>
+        <tr><td style="padding:18px 0;border-top:1px solid #e8e6dd;">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+            <tr>
+              <td valign="top" style="width:48px;padding-right:18px;">
+                <div style="font-family:'Geist Mono',ui-monospace,monospace;font-size:12px;color:#94a3b8;letter-spacing:0.06em;font-weight:500;">01</div>
+              </td>
+              <td valign="top">
+                <p style="margin:0 0 4px;font-size:15px;font-weight:600;color:#0B1220;letter-spacing:-0.01em;">Track every loan</p>
+                <p style="margin:0;font-size:13.5px;color:#64748b;line-height:1.6;">Active, paid, overdue — all in one view. Filter by borrower, status, or due date in seconds.</p>
+              </td>
+            </tr>
+          </table>
+        </td></tr>
 
-              <!-- Features -->
-              <table width="100%" cellpadding="0" cellspacing="0">
+        <tr><td style="padding:18px 0;border-top:1px solid #e8e6dd;">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+            <tr>
+              <td valign="top" style="width:48px;padding-right:18px;">
+                <div style="font-family:'Geist Mono',ui-monospace,monospace;font-size:12px;color:#94a3b8;letter-spacing:0.06em;font-weight:500;">02</div>
+              </td>
+              <td valign="top">
+                <p style="margin:0 0 4px;font-size:15px;font-weight:600;color:#0B1220;letter-spacing:-0.01em;">Manage borrowers</p>
+                <p style="margin:0;font-size:13.5px;color:#64748b;line-height:1.6;">A clean record of every borrower's history — phone, loans, repayment patterns. No more lost notes.</p>
+              </td>
+            </tr>
+          </table>
+        </td></tr>
 
-                <tr>
-                  <td style="padding: 0 0 16px;">
-                    <table width="100%" cellpadding="0" cellspacing="0" style="background:#f8faff; border:1px solid #e2eaf8; border-radius:10px; padding:16px;">
-                      <tr>
-                        <td width="40" valign="top" style="padding-right:14px;">
-                          <div style="width:36px; height:36px; background:#eff4ff; border-radius:8px; text-align:center; line-height:36px; font-size:18px;">&#128200;</div>
-                        </td>
-                        <td>
-                          <p style="margin:0 0 3px; font-size:14px; font-weight:600; color:#0f172a;">Track Loans</p>
-                          <p style="margin:0; font-size:13px; color:#64748b; line-height:1.5;">Monitor every active, paid, and overdue loan in one place.</p>
-                        </td>
-                      </tr>
-                    </table>
-                  </td>
-                </tr>
+        <tr><td style="padding:18px 0;border-top:1px solid #e8e6dd;border-bottom:1px solid #e8e6dd;">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+            <tr>
+              <td valign="top" style="width:48px;padding-right:18px;">
+                <div style="font-family:'Geist Mono',ui-monospace,monospace;font-size:12px;color:#94a3b8;letter-spacing:0.06em;font-weight:500;">03</div>
+              </td>
+              <td valign="top">
+                <p style="margin:0 0 4px;font-size:15px;font-weight:600;color:#0B1220;letter-spacing:-0.01em;">AI insights, on demand</p>
+                <p style="margin:0;font-size:13.5px;color:#64748b;line-height:1.6;">Ask Credora AI to draft reminders, flag at-risk loans, or summarize your portfolio in plain English.</p>
+              </td>
+            </tr>
+          </table>
+        </td></tr>
 
-                <tr>
-                  <td style="padding: 0 0 16px;">
-                    <table width="100%" cellpadding="0" cellspacing="0" style="background:#f8faff; border:1px solid #e2eaf8; border-radius:10px; padding:16px;">
-                      <tr>
-                        <td width="40" valign="top" style="padding-right:14px;">
-                          <div style="width:36px; height:36px; background:#eff4ff; border-radius:8px; text-align:center; line-height:36px; font-size:18px;">&#128101;</div>
-                        </td>
-                        <td>
-                          <p style="margin:0 0 3px; font-size:14px; font-weight:600; color:#0f172a;">Manage Borrowers</p>
-                          <p style="margin:0; font-size:13px; color:#64748b; line-height:1.5;">Keep a clean record of every borrower and their loan history.</p>
-                        </td>
-                      </tr>
-                    </table>
-                  </td>
-                </tr>
+      </table>
+    </td></tr>
 
-                <tr>
-                  <td style="padding: 0 0 4px;">
-                    <table width="100%" cellpadding="0" cellspacing="0" style="background:#f8faff; border:1px solid #e2eaf8; border-radius:10px; padding:16px;">
-                      <tr>
-                        <td width="40" valign="top" style="padding-right:14px;">
-                          <div style="width:36px; height:36px; background:#eff4ff; border-radius:8px; text-align:center; line-height:36px; font-size:18px;">&#129302;</div>
-                        </td>
-                        <td>
-                          <p style="margin:0 0 3px; font-size:14px; font-weight:600; color:#0f172a;">AI-Powered Insights</p>
-                          <p style="margin:0; font-size:13px; color:#64748b; line-height:1.5;">Get smart summaries and lending insights powered by AI.</p>
-                        </td>
-                      </tr>
-                    </table>
-                  </td>
-                </tr>
+    <!-- Sign-off -->
+    <tr><td style="padding:48px 0 0;">
+      <p style="margin:0 0 4px;font-size:14px;color:#475569;line-height:1.7;">If you ever get stuck, reply to this thread or email <a href="mailto:bencyubahiro77@gmail.com" style="color:#1E5AE8;text-decoration:none;">bencyubahiro77@gmail.com</a> — a real person will read it.</p>
+      <p style="margin:18px 0 0;font-family:'Instrument Serif',Georgia,serif;font-size:18px;color:#0B1220;line-height:1.4;font-style:italic;">— The Credora team</p>
+    </td></tr>
 
-              </table>
-            </td>
-          </tr>
+    <!-- Footer -->
+    <tr><td style="padding:56px 0 0;border-top:1px solid #e8e6dd;margin-top:48px;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="padding-top:20px;">
+        <tr>
+          <td style="font-size:11.5px;color:#94a3b8;line-height:1.6;">© {{ current_year }} Credora&nbsp;·&nbsp;Refined lending<br/>You received this because an account was created with this address.<br/>This is an automated message — replies aren't monitored.</td>
+          <td align="right" valign="top" style="font-size:11.5px;color:#94a3b8;">
+            <a href="#" style="color:#1E5AE8;text-decoration:none;">Help</a>&nbsp;·&nbsp;<a href="#" style="color:#1E5AE8;text-decoration:none;">Privacy</a>
+          </td>
+        </tr>
+      </table>
+    </td></tr>
 
-          <!-- CTA -->
-          <tr>
-            <td style="padding: 32px 40px;">
-              <table cellpadding="0" cellspacing="0">
-                <tr>
-                  <td style="background: linear-gradient(135deg, #0b3aa8 0%, #1d6dd4 100%); border-radius:8px;">
-                    <a href="#" style="display:inline-block; padding:13px 28px; font-size:14px; font-weight:600; color:#ffffff; text-decoration:none; letter-spacing:0.1px;">
-                      Go to Dashboard &rarr;
-                    </a>
-                  </td>
-                </tr>
-              </table>
-            </td>
-          </tr>
-
-          <!-- Divider -->
-          <tr>
-            <td style="padding: 0 40px;">
-              <hr style="border:none; border-top:1px solid #e8edf8; margin:0;" />
-            </td>
-          </tr>
-
-          <!-- Footer -->
-          <tr>
-            <td style="padding: 20px 40px 28px;">
-              <p style="margin:0; font-size:12px; color:#94a3b8; line-height:1.7;">
-                &copy; 2025 Credora. All rights reserved.<br />
-                You received this email because an account was created with this address.<br />
-                This is an automated message — please do not reply.
-              </p>
-            </td>
-          </tr>
-
-        </table>
-        <!-- /Card -->
-
-      </td>
-    </tr>
   </table>
-
+</td></tr>
+</table>
 </body>
 </html>
