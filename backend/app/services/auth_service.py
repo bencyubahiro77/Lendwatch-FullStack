@@ -4,6 +4,7 @@ from app.core.security import hash_password, verify_password
 from fastapi import HTTPException, status
 from app.core.security import generate_and_send_otp
 from app.utils.validator import validate_password
+from app.utils.email_sender import send_password_reset_confirmation_email
 
 class AuthService:
     @staticmethod    
@@ -51,13 +52,10 @@ class AuthService:
     @staticmethod
     async def request_password_reset(email: str):
         user = await User.get_or_none(email=email)
-        if not user:
-            raise HTTPException(
-                status_code=status.HTTP_404_NOT_FOUND,
-                detail="If the email exists, an OTP has been sent",
-            )
-
-        return await generate_and_send_otp(email, OTPPurpose.PASSWORD_RESET)
+        if user:
+            await generate_and_send_otp(email, OTPPurpose.PASSWORD_RESET)
+        # Always return the same response to prevent email enumeration
+        return {"message": "If that email is registered, a reset code has been sent"}
 
     @staticmethod
     async def reset_password(email: str, new_password: str):
@@ -70,5 +68,10 @@ class AuthService:
 
         user.password = hash_password(new_password)
         await user.save()
+
+        await send_password_reset_confirmation_email(
+            recipient=email,
+            full_name=user.full_name,
+        )
 
         return {"message": "Password reset successful"}

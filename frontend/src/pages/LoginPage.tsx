@@ -220,13 +220,23 @@ export default function LoginPage() {
               </form>
             )}
 
-            {/* Footer link */}
-            <p className="text-center text-sm text-muted-foreground">
-              Don't have an account?{' '}
-              <button onClick={() => navigate('/signup')} className="text-primary font-semibold hover:underline">
-                Create one
+            {/* Footer links */}
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-sm">
+              <button
+                type="button"
+                onClick={() => navigate('/forgot-password')}
+                className="text-muted-foreground hover:text-foreground transition-colors text-left sm:text-left"
+              >
+                Forgot password?
               </button>
-            </p>
+              <button
+                type="button"
+                onClick={() => navigate('/signup')}
+                className="text-primary font-semibold hover:underline text-left sm:text-right"
+              >
+                Don't have an account?
+              </button>
+            </div>
           </div>
         </div>
       </div>

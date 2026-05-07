@@ -106,6 +106,45 @@ export const checkAuth = createAsyncThunk(
   }
 );
 
+// Request OTP for password reset
+export const requestResetOTP = createAsyncThunk(
+  'auth/requestResetOTP',
+  async (email: string, { rejectWithValue }) => {
+    try {
+      const response = await axiosInstance.post(API_ENDPOINTS.REQUEST_RESET_OTP, { email });
+      return response.data;
+    } catch (error: any) {
+      return rejectWithValue(error.response?.data?.detail || 'Failed to send reset code');
+    }
+  }
+);
+
+// Verify password reset OTP, returns reset token
+export const verifyResetOTP = createAsyncThunk(
+  'auth/verifyResetOTP',
+  async (data: { email: string; otp: number }, { rejectWithValue }) => {
+    try {
+      const response = await axiosInstance.post(API_ENDPOINTS.VERIFY_RESET_OTP, data);
+      return response.data as { reset_token: string };
+    } catch (error: any) {
+      return rejectWithValue(error.response?.data?.detail || 'Invalid or expired OTP');
+    }
+  }
+);
+
+// Reset password using the reset token
+export const resetPassword = createAsyncThunk(
+  'auth/resetPassword',
+  async (data: { reset_token: string; new_password: string }, { rejectWithValue }) => {
+    try {
+      const response = await axiosInstance.post(API_ENDPOINTS.RESET_PASSWORD, data);
+      return response.data;
+    } catch (error: any) {
+      return rejectWithValue(error.response?.data?.detail || 'Failed to reset password');
+    }
+  }
+);
+
 // Logout
 export const logout = createAsyncThunk(
   'auth/logout',

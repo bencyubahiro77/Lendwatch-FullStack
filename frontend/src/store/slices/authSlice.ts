@@ -1,6 +1,6 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
 import type { User, AuthState } from '@/types';
-import { requestLoginOTP, login, register, logout, checkAuth, fetchCurrentUser } from '@/store/actions/authActions';
+import { requestLoginOTP, login, register, logout, checkAuth, fetchCurrentUser, requestResetOTP, verifyResetOTP, resetPassword } from '@/store/actions/authActions';
 
 // Initialize state
 const getInitialState = (): AuthState => {
@@ -15,7 +15,7 @@ const getInitialState = (): AuthState => {
 const initialState: AuthState = getInitialState();
 
 // Export actions for use in components
-export { requestLoginOTP, login, register, logout, checkAuth, fetchCurrentUser };
+export { requestLoginOTP, login, register, logout, checkAuth, fetchCurrentUser, requestResetOTP, verifyResetOTP, resetPassword };
 
 const authSlice = createSlice({
   name: 'auth',
@@ -107,6 +107,48 @@ const authSlice = createSlice({
       state.user = action.payload;
       state.isAuthenticated = true;
     });
+
+    // Request Reset OTP
+    builder
+      .addCase(requestResetOTP.pending, (state) => {
+        state.isLoading = true;
+        state.error = null;
+      })
+      .addCase(requestResetOTP.fulfilled, (state) => {
+        state.isLoading = false;
+      })
+      .addCase(requestResetOTP.rejected, (state, action) => {
+        state.isLoading = false;
+        state.error = action.payload as string;
+      });
+
+    // Verify Reset OTP
+    builder
+      .addCase(verifyResetOTP.pending, (state) => {
+        state.isLoading = true;
+        state.error = null;
+      })
+      .addCase(verifyResetOTP.fulfilled, (state) => {
+        state.isLoading = false;
+      })
+      .addCase(verifyResetOTP.rejected, (state, action) => {
+        state.isLoading = false;
+        state.error = action.payload as string;
+      });
+
+    // Reset Password
+    builder
+      .addCase(resetPassword.pending, (state) => {
+        state.isLoading = true;
+        state.error = null;
+      })
+      .addCase(resetPassword.fulfilled, (state) => {
+        state.isLoading = false;
+      })
+      .addCase(resetPassword.rejected, (state, action) => {
+        state.isLoading = false;
+        state.error = action.payload as string;
+      });
   },
 });
 
