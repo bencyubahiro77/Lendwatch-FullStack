@@ -97,5 +97,5 @@ async def generate_and_send_otp(
         email=email,
     )
 
-    await send_otp_email(email, otp)
+    await send_otp_email(email, str(otp))
     return {"message": "OTP sent successfully"}

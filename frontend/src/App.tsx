@@ -8,6 +8,7 @@ import { Toaster } from './components/ui/toaster';
 const LandingPage = lazy(() => import('./pages/LandingPage'));
 const LoginPage = lazy(() => import('./pages/LoginPage'));
 const SignupPage = lazy(() => import('./pages/SignupPage'));
+const ForgotPasswordPage = lazy(() => import('./pages/ForgotPasswordPage'));
 const DashboardLayout = lazy(() => import('./features/DashboardLayout'));
 const BorrowersPage = lazy(() => import('./pages/dashboard/BorrowersPage'));
 const LoansPage = lazy(() => import('./pages/dashboard/LoansPage'));
@@ -33,6 +34,7 @@ function App() {
           <Route path="/" element={<LandingPage />} />
           <Route path="/login" element={<LoginPage />} />
           <Route path="/signup" element={<SignupPage />} />
+          <Route path="/forgot-password" element={<ForgotPasswordPage />} />
 
           {/* Protected Routes */}
           <Route

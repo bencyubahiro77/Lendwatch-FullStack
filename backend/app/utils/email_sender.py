@@ -62,3 +62,8 @@ async def send_due_reminder_email(recipient: str, full_name: str, due_loans: lis
         f"Reminder: {loan_count} loan{'s' if loan_count > 1 else ''} due in 2 days"
     )
     await _send_email(recipient, subject, html_content, raise_on_error=False)
+
+
+async def send_password_reset_confirmation_email(recipient: str, full_name: str):
+    html_content = render_template("password_reset_confirmation.html", full_name=full_name)
+    await _send_email(recipient, "Your Credora password has been updated", html_content, raise_on_error=False)
