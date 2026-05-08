@@ -43,4 +43,10 @@ async def init_db():
             ]
         },
     )
-    await Tortoise.generate_schemas()
+    # generate_schemas() is intentionally omitted here — run migrations via Aerich instead.
+    # Calling it on every cold start adds latency and risks race conditions in serverless.
+
+
+async def close_db():
+    """Close all database connections — must be called on shutdown in serverless environments."""
+    await Tortoise.close_connections()
