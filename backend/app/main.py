@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 from contextlib import asynccontextmanager
-from app.db.init_db import init_db
+from app.db.init_db import init_db, close_db
 from app.core.cors import setup_cors
 from app.core.middleware import setup_middlewares
 from app.core.exceptions import setup_exception_handlers
@@ -17,6 +17,7 @@ from app.routers.ai import router as ai_router
 async def lifespan(app: FastAPI):
     await init_db()
     yield
+    await close_db()
 
 
 app = FastAPI(
