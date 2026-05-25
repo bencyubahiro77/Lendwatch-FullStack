@@ -8,8 +8,21 @@
 }
 
 @tailwind base;
+
+html {
+  zoom: 0.9;
+}
+
 @tailwind components;
 @tailwind utilities;
+
+/* Compensate for zoom: 100vh at zoom 0.9 fills only 90% of the visual
+   viewport. Divide by 0.9 so min-h-screen still fills the full screen. */
+@layer utilities {
+  .min-h-screen {
+    min-height: calc(100vh / 0.9);
+  }
+}
 
 /* ─── Landing page animations ─────────────────────────────────── */
 @keyframes float {
