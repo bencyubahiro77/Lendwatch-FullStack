@@ -170,15 +170,14 @@ export default function BorrowersPage() {
 
       {/* ── Two-panel body ── */}
       {/* Mobile: one panel at a time. md+: side-by-side with fixed height */}
-      <div className="flex flex-col md:flex-row md:overflow-hidden md:h-[calc(100vh-130px)] lg:h-[calc(100vh-74px)]">
+      <div className="flex flex-col md:flex-row md:overflow-hidden md:h-[calc(100vh/0.9-130px)] lg:h-[calc(100vh/0.9-74px)]">
 
         {/* ── Left panel — full width on mobile, card on md+ ── */}
         <div className={`
           flex flex-col bg-white dark:bg-[#1a1d27] overflow-hidden
           ${selected ? 'hidden md:flex' : 'flex'}
           w-full md:w-[300px] lg:w-[340px] md:shrink-0
-          md:m-6 md:rounded-2xl md:border md:border-gray-200/80 md:dark:border-white/[0.07] md:shadow-sm
-          border-b border-gray-100 dark:border-white/[0.06] md:border-b-0
+          m-4 md:m-6 rounded-2xl border border-gray-200/80 dark:border-white/[0.07] shadow-sm
         `}>
 
           {/* Search + Add */}

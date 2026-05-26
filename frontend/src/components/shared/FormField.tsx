@@ -8,13 +8,14 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { InfoTooltip } from '@/components/shared/InfoTooltip';
+import { SearchableSelect } from '@/components/shared/SearchableSelect';
 
 interface SelectOption { value: string; label: string; }
 
 export interface FormFieldProps {
   id: string;
   label: string;
-  type?: 'text' | 'email' | 'password' | 'number' | 'select' | 'date' | 'tel';
+  type?: 'text' | 'email' | 'password' | 'number' | 'select' | 'combobox' | 'date' | 'tel';
   value?: string | number;
   onChange: (value: string) => void;
   error?: string;
@@ -64,7 +65,16 @@ export function FormField({
         </div>
       )}
 
-      {type === 'select' ? (
+      {type === 'combobox' ? (
+        <SearchableSelect
+          options={selectOptions}
+          value={value ? String(value) : undefined}
+          onChange={onChange}
+          placeholder={selectPlaceholder}
+          hasError={hasError}
+          disabled={disabled}
+        />
+      ) : type === 'select' ? (
         <Select
           defaultValue={value ? String(value) : undefined}
           value={value ? String(value) : undefined}

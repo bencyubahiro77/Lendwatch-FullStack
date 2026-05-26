@@ -58,7 +58,7 @@ export default function ModernChat() {
   // ── Render ────────────────────────────────────────────────────────────────
 
   return (
-    <div className="flex flex-col h-[calc(100vh-130px)] lg:h-[calc(100vh-74px)]">
+    <div className="flex flex-col h-[calc(100vh/0.9-130px)] lg:h-[calc(100vh/0.9-74px)]">
 
       {/* ── Messages ── */}
       <div className="flex-1 overflow-y-auto">

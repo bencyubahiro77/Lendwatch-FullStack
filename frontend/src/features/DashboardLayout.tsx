@@ -210,7 +210,7 @@ export default function DashboardLayout() {
           </div>
         </header>
 
-        <main className="px-4 md:px-6 pb-6 h-[calc(100vh-56px)] lg:h-screen overflow-y-auto">
+        <main className="px-4 md:px-6 pb-6 h-[calc(100vh/0.9-56px)] lg:h-screen overflow-y-auto">
           <div className="max-w-[1600px] mx-auto">
             <Outlet />
           </div>

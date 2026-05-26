@@ -111,7 +111,7 @@ export function LoanForm({
       <FormField
         id="borrower"
         label="Borrower"
-        type="select"
+        type="combobox"
         value={formData.borrower_id}
         onChange={(value) => updateField('borrower_id', value)}
         error={errors.borrower_id}

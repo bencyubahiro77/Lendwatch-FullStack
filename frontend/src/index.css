@@ -22,6 +22,9 @@ html {
   .min-h-screen {
     min-height: calc(100vh / 0.9);
   }
+  .h-screen {
+    height: calc(100vh / 0.9);
+  }
 }
 
 /* ─── Landing page animations ─────────────────────────────────── */
