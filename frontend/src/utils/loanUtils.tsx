@@ -19,27 +19,27 @@ export const LOAN_STATUS_FILTERS: { key: LoanStatusKey; label: string }[] = [
 ];
 
 export const LOAN_STATUS_DOT: Record<string, string> = {
-  overdue: 'bg-red-500',
-  pending: 'bg-gray-400',
-  paid:    'bg-emerald-500',
+  overdue: 'bg-[#B42318]',
+  pending: 'bg-[#B7791F]',
+  paid:    'bg-[#0F8F6A]',
 };
 
 export const LOAN_STATUS_TEXT: Record<string, string> = {
-  overdue: 'text-red-600 dark:text-red-400',
-  pending: 'text-gray-500 dark:text-gray-400',
-  paid:    'text-emerald-600 dark:text-emerald-400',
+  overdue: 'text-[#B42318] dark:text-[#F87171]',
+  pending: 'text-[#B7791F] dark:text-[#F59E0B]',
+  paid:    'text-[#0F8F6A] dark:text-[#34D399]',
 };
 
 export const LOAN_STATUS_BG: Record<string, string> = {
-  overdue: 'bg-red-50 dark:bg-red-900/20',
-  pending: 'bg-gray-100 dark:bg-white/[0.06]',
-  paid:    'bg-emerald-50 dark:bg-emerald-900/20',
+  overdue: 'bg-[#FEECEB] dark:bg-[#2B1513]',
+  pending: 'bg-[#FBF1DD] dark:bg-[#2A2013]',
+  paid:    'bg-[#E6F4EE] dark:bg-[#0E2A22]',
 };
 
 export const LOAN_PROGRESS_BAR: Record<string, string> = {
-  overdue: 'bg-red-500',
-  paid:    'bg-emerald-500',
-  pending: 'bg-gray-300 dark:bg-white/[0.12]',
+  overdue: 'bg-[#B42318]',
+  paid:    'bg-[#0F8F6A]',
+  pending: 'bg-[#B7791F] dark:bg-[#92400E]',
 };
 
 export const PAGE_SIZES = [10, 25, 50];
@@ -149,16 +149,16 @@ export function loanId(id: string): string {
 }
 
 export function loanStatusStyle(status: string): string {
-  if (status === 'paid')    return 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400';
-  if (status === 'overdue') return 'bg-red-100 text-red-600 dark:bg-red-900/30 dark:text-red-400';
-  return 'bg-gray-100 text-gray-500 dark:bg-white/[0.08] dark:text-gray-400';
+  if (status === 'paid')    return 'bg-[#E6F4EE] text-[#0F8F6A] dark:bg-[#0E2A22] dark:text-[#34D399]';
+  if (status === 'overdue') return 'bg-[#FEECEB] text-[#B42318] dark:bg-[#2B1513] dark:text-[#F87171]';
+  return 'bg-[#FBF1DD] text-[#B7791F] dark:bg-[#2A2013] dark:text-[#F59E0B]';
 }
 
 // ── Reusable UI components ────────────────────────────────────────────────────
 
 export function SummaryCard({ label, value, sub }: { label: string; value: string; sub: string }) {
   return (
-    <div className="bg-white dark:bg-[#1a1d27] border border-gray-200/80 dark:border-white/[0.07] rounded-xl px-5 py-4">
+    <div className="bg-white dark:bg-[#11151D] border border-[#ECECE7] dark:border-[#1C2230] rounded-[14px] px-5 py-4 shadow-[0_1px_2px_rgba(11,18,32,0.04)]">
       <p className="text-[10px] font-bold tracking-[0.1em] uppercase text-gray-400 dark:text-gray-500 mb-1">{label}</p>
       <p className="text-[22px] font-bold text-gray-900 dark:text-white leading-tight">{value}</p>
       <p className="text-[11px] text-gray-400 dark:text-gray-500 mt-0.5">{sub}</p>
@@ -411,7 +411,7 @@ export function LoanCard({
   const days     = loanDaysLabel(loan.due_date);
 
   return (
-    <div className="bg-white dark:bg-[#1a1d27] border border-gray-200/80 dark:border-white/[0.07] rounded-xl overflow-hidden">
+    <div className="bg-white dark:bg-[#11151D] border border-[#ECECE7] dark:border-[#1C2230] rounded-[14px] overflow-hidden shadow-[0_1px_2px_rgba(11,18,32,0.04)]">
       <div
         className="flex items-center gap-3 px-4 py-3.5 cursor-pointer"
         onClick={() => onToggle(loan.id)}

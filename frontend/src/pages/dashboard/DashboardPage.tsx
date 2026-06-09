@@ -151,11 +151,11 @@ export default function DashboardPage() {
   // ── render ──
   return (
     <>
-      <div className="sticky top-0 z-20 -mx-4 md:-mx-6 px-4 md:px-6 pt-5 pb-4 bg-[#f0ede8] dark:bg-[#111318] border-b border-black/[0.06] dark:border-white/[0.05]">
+      <div className="sticky top-0 z-20 -mx-4 md:-mx-6 px-4 md:px-6 pt-5 pb-4 bg-[#FAFAF7] dark:bg-[#0B0E14] border-b border-black/[0.06] dark:border-white/[0.05]">
         <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 max-w-[1600px] mx-auto">
           <div>
             <p className="text-[12px] text-gray-400 dark:text-gray-500 mb-0.5">Overview · Kigali Desk</p>
-            <h1 className="text-2xl font-bold text-gray-900 dark:text-white tracking-tight">Dashboard</h1>
+            <h1 className="text-[26px] font-semibold tracking-[-0.025em] text-gray-900 dark:text-white">Dashboard</h1>
           </div>
           <div className="flex items-center gap-2">
             {/* Period toggle */}
@@ -193,7 +193,7 @@ export default function DashboardPage() {
       <div className="grid grid-cols-2 lg:grid-cols-3 gap-4">
 
         {/* Outstanding Portfolio */}
-        <div className="col-span-2 lg:col-span-1 relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#1e3a8a] via-[#1d4ed8] to-[#2563eb] p-6 text-white">
+        <div className="col-span-2 lg:col-span-1 relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#0E2A73] via-[#1E5AE8] to-[#3D7CEC] p-6 text-white">
           {/* square grid pattern */}
           <div
             className="pointer-events-none absolute inset-0"
@@ -213,7 +213,7 @@ export default function DashboardPage() {
                 Outstanding Portfolio
               </span>
             </div>
-            <p className="text-[36px] font-bold tracking-tight leading-none mb-2">
+            <p className="text-[44px] font-semibold tracking-[-0.03em] leading-none mb-2 tabular-nums">
               RWF {(summary?.total_loan_amount ?? 0).toLocaleString()}
             </p>
             <p className="text-sm text-white/60">
@@ -222,11 +222,11 @@ export default function DashboardPage() {
             <div className="mt-5 pt-4 border-t border-white/20 grid grid-cols-3 gap-2">
               <div>
                 <p className="text-[9px] font-semibold uppercase tracking-[0.12em] text-white/50 mb-1">Collected</p>
-                <p className="text-sm font-bold">{breakdown?.paid ?? 0} loans</p>
+                <p className="text-[18px] font-semibold tracking-[-0.02em] tabular-nums">{breakdown?.paid ?? 0} loans</p>
               </div>
               <div>
                 <p className="text-[9px] font-semibold uppercase tracking-[0.12em] text-white/50 mb-1">Overdue</p>
-                <p className="text-sm font-bold">
+                <p className="text-[18px] font-semibold tracking-[-0.02em] tabular-nums">
                   {overdueAmount > 0
                     ? `RWF ${overdueAmount.toLocaleString()}`
                     : `${breakdown?.overdue ?? 0} loans`}
@@ -234,7 +234,7 @@ export default function DashboardPage() {
               </div>
               <div>
                 <p className="text-[9px] font-semibold uppercase tracking-[0.12em] text-white/50 mb-1">Collection Rate</p>
-                <p className="text-sm font-bold">{collectionRate}%</p>
+                <p className="text-[18px] font-semibold tracking-[-0.02em] tabular-nums">{collectionRate}%</p>
               </div>
             </div>
           </div>
@@ -254,7 +254,7 @@ export default function DashboardPage() {
             )}
           </div>
           <div className="mt-4">
-            <p className="text-[32px] font-bold text-gray-900 dark:text-white leading-none mb-1.5">
+            <p className="text-[32px] font-semibold tracking-[-0.02em] text-gray-900 dark:text-white leading-none mb-1.5 tabular-nums">
               {summary?.total_active_loans ?? 0}
             </p>
             <p className="text-xs text-gray-400 dark:text-gray-500">
@@ -277,7 +277,7 @@ export default function DashboardPage() {
             )}
           </div>
           <div className="mt-4">
-            <p className="text-[32px] font-bold text-gray-900 dark:text-white leading-none mb-1.5">
+            <p className="text-[32px] font-semibold tracking-[-0.02em] text-gray-900 dark:text-white leading-none mb-1.5 tabular-nums">
               {summary?.total_overdue_loans ?? 0}
             </p>
             <p className="text-xs text-gray-400 dark:text-gray-500">
@@ -300,7 +300,7 @@ export default function DashboardPage() {
               <span className="text-[12px] font-medium">Borrowers</span>
             </div>
           </div>
-          <p className="text-[26px] font-bold text-gray-900 dark:text-white leading-none mb-1.5">
+          <p className="text-[26px] font-semibold tracking-[-0.015em] text-gray-900 dark:text-white leading-none mb-1.5 tabular-nums">
             {summary?.total_borrowers ?? 0}
           </p>
           <p className="text-xs text-gray-400 dark:text-gray-500">Total registered</p>
@@ -314,7 +314,7 @@ export default function DashboardPage() {
               <span className="text-[12px] font-medium">Paid Loans</span>
             </div>
           </div>
-          <p className="text-[26px] font-bold text-gray-900 dark:text-white leading-none mb-1.5">
+          <p className="text-[26px] font-semibold tracking-[-0.015em] text-gray-900 dark:text-white leading-none mb-1.5 tabular-nums">
             {breakdown?.paid ?? 0}
           </p>
           <p className="text-xs text-gray-400 dark:text-gray-500">
@@ -330,7 +330,7 @@ export default function DashboardPage() {
               <span className="text-[12px] font-medium">Pending</span>
             </div>
           </div>
-          <p className="text-[26px] font-bold text-gray-900 dark:text-white leading-none mb-1.5">
+          <p className="text-[26px] font-semibold tracking-[-0.015em] text-gray-900 dark:text-white leading-none mb-1.5 tabular-nums">
             {breakdown?.pending ?? 0}
           </p>
           <p className="text-xs text-gray-400 dark:text-gray-500">Awaiting disbursement</p>
@@ -344,7 +344,7 @@ export default function DashboardPage() {
               <span className="text-[12px] font-medium">Avg. Interest</span>
             </div>
           </div>
-          <p className="text-[26px] font-bold text-gray-900 dark:text-white leading-none mb-1.5">—</p>
+          <p className="text-[26px] font-semibold tracking-[-0.015em] text-gray-900 dark:text-white leading-none mb-1.5 tabular-nums">—</p>
           <p className="text-xs text-gray-400 dark:text-gray-500">Weighted by principal</p>
         </DashCard>
       </div>
@@ -379,14 +379,14 @@ export default function DashboardPage() {
 
           {/* Summary number + % change */}
           <div className="mb-4 flex items-center gap-3 flex-wrap">
-            <p className="text-[22px] font-bold text-gray-900 dark:text-white leading-none">
+            <p className="text-[22px] font-semibold tracking-[-0.02em] text-gray-900 dark:text-white leading-none tabular-nums">
               RWF {totalActivity.toLocaleString()}
             </p>
             {pctChange !== null && (
               <span className={`flex items-center gap-1.5 text-[11px] font-semibold px-2 py-1 rounded-full leading-none ${
                 pctChange >= 0
-                  ? 'bg-green-50 text-green-600 dark:bg-green-900/20 dark:text-green-400'
-                  : 'bg-red-50 text-red-600 dark:bg-red-900/20 dark:text-red-400'
+                  ? 'bg-[#E6F4EE] text-[#0F8F6A] dark:bg-[#0E2A22] dark:text-[#34D399]'
+                  : 'bg-[#FEECEB] text-[#B42318] dark:bg-[#2B1513] dark:text-[#F87171]'
               }`}>
                 <span className="h-1.5 w-1.5 rounded-full bg-current shrink-0" />
                 {pctChange >= 0 ? '↑' : '↓'} {Math.abs(pctChange)}% vs previous {PERIOD_LABEL[chartPeriod]}
@@ -481,7 +481,7 @@ export default function DashboardPage() {
               </PieChart>
               {/* Center label */}
               <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                <span className="text-[22px] font-bold text-gray-900 dark:text-white leading-none">
+                <span className="text-[22px] font-semibold tracking-[-0.02em] text-gray-900 dark:text-white leading-none tabular-nums">
                   {collectionRate}%
                 </span>
                 <span className="text-[9px] font-semibold uppercase tracking-[0.1em] text-gray-400 dark:text-gray-500 mt-0.5">
@@ -610,10 +610,10 @@ export default function DashboardPage() {
                       <span
                         className={`text-[12px] font-semibold px-2 py-1 rounded-sm inline-block mt-0.5 leading-none ${
                           loan.status === 'overdue'
-                            ? 'bg-red-100 text-red-600 dark:bg-red-900/30 dark:text-red-400'
+                            ? 'bg-[#FEECEB] text-[#B42318] dark:bg-[#2B1513] dark:text-[#F87171]'
                             : loan.status === 'pending'
-                            ? 'bg-gray-100 text-gray-500 dark:bg-gray-700 dark:text-gray-400'
-                            : 'bg-blue-100 text-blue-600 dark:bg-blue-900/30 dark:text-blue-400'
+                            ? 'bg-[#FBF1DD] text-[#B7791F] dark:bg-[#2A2013] dark:text-[#F59E0B]'
+                            : 'bg-[#E6F4EE] text-[#0F8F6A] dark:bg-[#0E2A22] dark:text-[#34D399]'
                         }`}
                       >
                         {loan.status}
