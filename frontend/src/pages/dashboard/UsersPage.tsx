@@ -101,13 +101,13 @@ export default function UsersPage() {
     <div className="-mx-4 md:-mx-6">
 
       {/* ── Sticky page header ── */}
-      <div className="sticky top-0 z-20 px-4 md:px-6 pt-5 pb-4 bg-[#f0ede8] dark:bg-[#111318] border-b border-black/[0.06] dark:border-white/[0.05]">
+      <div className="sticky top-0 z-20 px-4 md:px-6 pt-5 pb-4 bg-[#FAFAF7] dark:bg-[#0B0E14] border-b border-black/[0.06] dark:border-white/[0.05]">
         <div className="flex items-center justify-between">
           <div>
             <p className="text-[12px] text-gray-400 dark:text-gray-500 mb-0.5">
               Workspace · Access &amp; roles
             </p>
-            <h1 className="text-2xl font-bold text-gray-900 dark:text-white tracking-tight">
+            <h1 className="text-[26px] font-semibold tracking-[-0.025em] text-gray-900 dark:text-white">
               Users
             </h1>
           </div>
@@ -205,10 +205,10 @@ export default function UsersPage() {
                         </span>
                         <span className={`inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full ${
                           active
-                            ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400'
+                            ? 'bg-[#E6F4EE] text-[#0F8F6A] dark:bg-[#0E2A22] dark:text-[#34D399]'
                             : 'bg-gray-100 text-gray-500 dark:bg-white/[0.08] dark:text-gray-400'
                         }`}>
-                          <span className={`h-1.5 w-1.5 rounded-full shrink-0 ${active ? 'bg-emerald-500' : 'bg-gray-400'}`} />
+                          <span className={`h-1.5 w-1.5 rounded-full shrink-0 ${active ? 'bg-[#0F8F6A]' : 'bg-gray-400'}`} />
                           {active ? 'Active' : 'Inactive'}
                         </span>
                       </div>
@@ -331,10 +331,10 @@ export default function UsersPage() {
                       <td className="px-5 py-4">
                         <span className={`inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-1 rounded-full ${
                           active
-                            ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400'
+                            ? 'bg-[#E6F4EE] text-[#0F8F6A] dark:bg-[#0E2A22] dark:text-[#34D399]'
                             : 'bg-gray-100 text-gray-500 dark:bg-white/[0.08] dark:text-gray-400'
                         }`}>
-                          <span className={`h-1.5 w-1.5 rounded-full shrink-0 ${active ? 'bg-emerald-500' : 'bg-gray-400'}`} />
+                          <span className={`h-1.5 w-1.5 rounded-full shrink-0 ${active ? 'bg-[#0F8F6A]' : 'bg-gray-400'}`} />
                           {active ? 'Active' : 'Inactive'}
                         </span>
                       </td>
@@ -359,7 +359,7 @@ export default function UsersPage() {
                             {menuOpenId === user.id && (
                               <>
                                 <div className="fixed inset-0 z-10" onClick={() => setMenuOpenId(null)} />
-                                <div className="absolute right-0 top-full mt-1.5 z-20 w-40 bg-white dark:bg-[#1a1d27] border border-gray-200 dark:border-white/[0.1] rounded-xl shadow-lg py-1.5 overflow-hidden">
+                                <div className="absolute right-0 top-full mt-1.5 z-20 w-40 bg-white dark:bg-[#11151D] border border-gray-200 dark:border-white/[0.1] rounded-xl shadow-lg py-1.5 overflow-hidden">
                                   <button
                                     onClick={() => openEdit(user)}
                                     className="w-full flex items-center gap-2.5 px-3.5 py-2 text-[13px] text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-white/[0.05] transition-colors"

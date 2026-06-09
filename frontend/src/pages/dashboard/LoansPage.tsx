@@ -165,13 +165,13 @@ export default function LoansPage() {
     <div className="-mx-4 md:-mx-6">
 
       {/* ── Sticky header ── */}
-      <div className="sticky top-0 z-20 px-4 md:px-6 pt-5 pb-4 bg-[#f0ede8] dark:bg-[#111318] border-b border-black/[0.06] dark:border-white/[0.05]">
+      <div className="sticky top-0 z-20 px-4 md:px-6 pt-5 pb-4 bg-[#FAFAF7] dark:bg-[#0B0E14] border-b border-black/[0.06] dark:border-white/[0.05]">
         <div className="flex items-center justify-between">
           <div>
             <p className="text-[12px] text-gray-400 dark:text-gray-500 mb-0.5">
               Portfolio · {loans.length} total records
             </p>
-            <h1 className="text-2xl font-bold text-gray-900 dark:text-white tracking-tight">Loans</h1>
+            <h1 className="text-[26px] font-semibold tracking-[-0.025em] text-gray-900 dark:text-white">Loans</h1>
           </div>
           <span className="hidden lg:flex"><DarkMode /></span>
         </div>
@@ -218,7 +218,7 @@ export default function LoansPage() {
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search loans, borrowers, ID..."
-                className="w-full pl-9 pr-3 py-2 text-[13px] bg-white dark:bg-[#1a1d27] border border-gray-200 dark:border-white/[0.08] rounded-lg text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-400 transition-colors"
+                className="w-full pl-9 pr-3 py-2 text-[13px] bg-white dark:bg-[#11151D] border border-gray-200 dark:border-white/[0.08] rounded-lg text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-400 transition-colors"
               />
             </div>
 
@@ -226,7 +226,7 @@ export default function LoansPage() {
             <button
               disabled
               title="Advanced filters coming soon"
-              className="p-2 rounded-lg border border-gray-200 dark:border-white/[0.08] bg-white dark:bg-[#1a1d27] text-gray-500 dark:text-gray-400 opacity-40 cursor-not-allowed"
+              className="p-2 rounded-lg border border-gray-200 dark:border-white/[0.08] bg-white dark:bg-[#11151D] text-gray-500 dark:text-gray-400 opacity-40 cursor-not-allowed"
             >
               <Filter className="h-3.5 w-3.5" />
             </button>
@@ -235,7 +235,7 @@ export default function LoansPage() {
               onClick={handleRefresh}
               disabled={isLoading}
               title="Refresh"
-              className="p-2 rounded-lg border border-gray-200 dark:border-white/[0.08] bg-white dark:bg-[#1a1d27] text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-white/[0.05] disabled:opacity-40 transition-colors"
+              className="p-2 rounded-lg border border-gray-200 dark:border-white/[0.08] bg-white dark:bg-[#11151D] text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-white/[0.05] disabled:opacity-40 transition-colors"
             >
               <RefreshCw className={`h-3.5 w-3.5 ${isLoading ? 'animate-spin' : ''}`} />
             </button>
@@ -344,7 +344,7 @@ export default function LoansPage() {
                 <select
                   value={pageSize}
                   onChange={(e) => { setPageSize(Number(e.target.value)); setPage(1); }}
-                  className="text-[12px] bg-white dark:bg-[#1a1d27] border border-gray-200 dark:border-white/[0.08] rounded-lg px-2 py-1 text-gray-700 dark:text-gray-200 focus:outline-none"
+                  className="text-[12px] bg-white dark:bg-[#11151D] border border-gray-200 dark:border-white/[0.08] rounded-lg px-2 py-1 text-gray-700 dark:text-gray-200 focus:outline-none"
                 >
                   {PAGE_SIZES.map((s) => (
                     <option key={s} value={s}>{s} / p</option>

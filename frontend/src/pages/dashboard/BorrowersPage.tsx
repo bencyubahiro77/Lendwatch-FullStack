@@ -142,7 +142,7 @@ export default function BorrowersPage() {
     <div className="-mx-4 md:-mx-6">
 
       {/* ── Sticky page header ── */}
-      <div className="sticky top-0 z-20 px-4 md:px-6 pt-5 pb-4 bg-[#f0ede8] dark:bg-[#111318] border-b border-black/[0.06] dark:border-white/[0.05]">
+      <div className="sticky top-0 z-20 px-4 md:px-6 pt-5 pb-4 bg-[#FAFAF7] dark:bg-[#0B0E14] border-b border-black/[0.06] dark:border-white/[0.05]">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
             {/* Mobile back button — visible only when borrower selected */}
@@ -159,7 +159,7 @@ export default function BorrowersPage() {
               <p className="text-[12px] text-gray-400 dark:text-gray-500 mb-0.5">
                 People · {borrowers.length} active
               </p>
-              <h1 className="text-2xl font-bold text-gray-900 dark:text-white tracking-tight">
+              <h1 className="text-[26px] font-semibold tracking-[-0.025em] text-gray-900 dark:text-white">
                 Borrowers
               </h1>
             </div>
@@ -174,7 +174,7 @@ export default function BorrowersPage() {
 
         {/* ── Left panel — full width on mobile, card on md+ ── */}
         <div className={`
-          flex flex-col bg-white dark:bg-[#1a1d27] overflow-hidden
+          flex flex-col bg-white dark:bg-[#11151D] overflow-hidden
           ${selected ? 'hidden md:flex' : 'flex'}
           w-full md:w-[300px] lg:w-[340px] md:shrink-0
           m-4 md:m-6 rounded-2xl border border-gray-200/80 dark:border-white/[0.07] shadow-sm
@@ -303,7 +303,7 @@ export default function BorrowersPage() {
         </div>
 
         {/* ── Right panel — hidden on mobile until borrower selected ── */}
-        <div className={`min-w-0 overflow-y-auto bg-[#f0ede8] dark:bg-[#111318] ${selected ? 'flex-1' : 'hidden md:flex md:flex-1 md:items-center md:justify-center'}`}>
+        <div className={`min-w-0 overflow-y-auto bg-[#FAFAF7] dark:bg-[#0B0E14] ${selected ? 'flex-1' : 'hidden md:flex md:flex-1 md:items-center md:justify-center'}`}>
           {!selected ? (
             <div className="text-center px-8">
               <div className="h-14 w-14 mx-auto rounded-2xl bg-white dark:bg-white/[0.06] border border-gray-200 dark:border-white/[0.08] flex items-center justify-center mb-4 shadow-sm">
@@ -334,7 +334,7 @@ export default function BorrowersPage() {
 
                   {/* Name + risk badge */}
                   <div className="flex-1 min-w-0 pt-0.5">
-                    <h2 className="text-[16px] sm:text-[19px] font-bold text-gray-900 dark:text-white leading-tight">
+                    <h2 className="text-[20px] sm:text-[22px] font-semibold tracking-[-0.025em] text-gray-900 dark:text-white leading-tight">
                       {selected.name}
                     </h2>
                     {detailRisk && (
@@ -371,7 +371,7 @@ export default function BorrowersPage() {
                       {menuOpen && (
                         <>
                           <div className="fixed inset-0 z-10" onClick={() => setMenuOpen(false)} />
-                          <div className="absolute right-0 top-full mt-1.5 z-20 w-44 bg-white dark:bg-[#1a1d27] border border-gray-200 dark:border-white/[0.1] rounded-xl shadow-lg py-1.5 overflow-hidden">
+                          <div className="absolute right-0 top-full mt-1.5 z-20 w-44 bg-white dark:bg-[#11151D] border border-gray-200 dark:border-white/[0.1] rounded-xl shadow-lg py-1.5 overflow-hidden">
                             <button
                               onClick={() => { setEditingBorrower(selected); setFormOpen(true); setMenuOpen(false); }}
                               className="w-full flex items-center gap-2.5 px-3.5 py-2 text-[13px] text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-white/[0.05] transition-colors"
@@ -412,13 +412,13 @@ export default function BorrowersPage() {
                     { label: 'On-Time Rate',   value: `${onTimeRate}%`                        },
                   ].map((stat) => (
                     <div key={stat.label}>
-                      <p className="text-[10px] font-bold tracking-[0.1em] uppercase text-gray-400 dark:text-gray-500 mb-1.5">
+                      <p className="text-[10px] font-semibold tracking-[0.08em] uppercase text-gray-400 dark:text-gray-500 mb-1.5">
                         {stat.label}
                       </p>
                       {detailLoading ? (
                         <div className="h-5 w-20 bg-gray-100 dark:bg-white/[0.08] rounded-lg animate-pulse" />
                       ) : (
-                        <p className="text-[16px] sm:text-[18px] font-bold text-gray-900 dark:text-white leading-tight">
+                        <p className="text-[22px] font-semibold tracking-[-0.02em] tabular-nums text-gray-900 dark:text-white leading-tight">
                           {stat.value}
                         </p>
                       )}

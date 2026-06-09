@@ -113,7 +113,7 @@ export default function ModernChat() {
       </div>
 
       {/* ── Input area ── */}
-      <div className="shrink-0 border-t border-gray-100 dark:border-white/[0.06] bg-[#f0ede8] dark:bg-[#111318]">
+      <div className="shrink-0 border-t border-[#ECECE7] dark:border-[#1C2230] bg-[#FAFAF7] dark:bg-[#0B0E14]">
         <div className="max-w-3xl mx-auto px-4 md:px-6 py-4">
 
         {/* Quick suggestions */}
@@ -130,7 +130,7 @@ export default function ModernChat() {
         </div>
 
         {/* Input box */}
-        <div className="bg-white dark:bg-[#1a1d27] border border-gray-200 dark:border-white/[0.08] rounded-2xl px-4 py-3 flex items-end gap-2 focus-within:border-blue-400 dark:focus-within:border-blue-500 focus-within:ring-2 focus-within:ring-blue-500/20 transition-all">
+        <div className="bg-white dark:bg-[#11151D] border border-[#ECECE7] dark:border-[#1C2230] rounded-[14px] px-4 py-3 flex items-end gap-2 focus-within:border-[#1E5AE8] dark:focus-within:border-[#1E5AE8] focus-within:ring-2 focus-within:ring-[#1E5AE8]/20 transition-all">
           <textarea
             ref={textareaRef}
             value={inputText}

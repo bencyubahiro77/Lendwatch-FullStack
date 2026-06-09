@@ -7,7 +7,7 @@ interface DashCardProps {
 
 export function DashCard({ children, className = '' }: DashCardProps) {
   return (
-    <div className={`bg-white dark:bg-[#1a1d27] border border-gray-200/80 dark:border-white/[0.07] rounded-2xl shadow-sm ${className}`}>
+    <div className={`bg-white dark:bg-[#11151D] border border-[#ECECE7] dark:border-[#1C2230] rounded-[14px] shadow-[0_1px_2px_rgba(11,18,32,0.04),0_1px_1px_rgba(11,18,32,0.03)] ${className}`}>
       {children}
     </div>
   );
