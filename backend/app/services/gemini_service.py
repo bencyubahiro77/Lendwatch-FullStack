@@ -1,6 +1,7 @@
+import asyncio
 from typing import AsyncGenerator
 from google import genai
-from google.genai.types import Content, Part, FunctionCall, FunctionResponse
+from google.genai.types import Content, Part, FunctionResponse
 from app.utils.gemini_tools import (
     tool_get_borrowers,
     get_borrowers_tool,
@@ -12,6 +13,31 @@ from app.utils.gemini_tools import (
 from app.utils.config_env import settings
 
 client = genai.Client(api_key=settings.gemini_key)
+
+MODEL_NAME = "gemini-2.5-flash-lite"
+
+# How many times tools can be run for one user message. After the last round the
+# model gets one more call to answer; if it still asks for tools, we stop there.
+MAX_TOOL_ROUNDS = 5
+
+# Maps each tool name the model can ask for to the function that runs it
+TOOL_HANDLERS = {
+    "get_borrowers": tool_get_borrowers,
+    "get_loans": tool_get_loans,
+    "get_users": tool_get_users,
+}
+
+# Tools that only admins may run, even if the model asks for them
+ADMIN_ONLY_TOOLS = {"get_users"}
+
+NO_ACCESS_MESSAGE = (
+    "You don't have access to user information. "
+    "Only administrators can view user data."
+)
+FALLBACK_MESSAGE = "I'm not sure how to help with that. Could you rephrase your question?"
+TOO_MANY_ROUNDS_MESSAGE = (
+    "I couldn't finish looking that up. Could you ask a more specific question?"
+)
 
 SYSTEM_INSTRUCTION_TEMPLATE = """You are a helpful assistant for a lending application called Credora.
 The current user's role is: {role}
@@ -38,6 +64,65 @@ REASONING RULES for loan/borrower questions:
 - Be precise and consistent — do not contradict yourself in the same answer."""
 
 
+def _normalize_role(user_role) -> str:
+    """Return the role as lowercase text, e.g. "admin" or "user".
+
+    The auth middleware passes the UserRole enum, whose values are "Admin" and
+    "User", so a plain comparison with "admin" would never match.
+    """
+    role = getattr(user_role, "value", user_role)
+    return str(role).lower() if role else "user"
+
+
+def _get_parts(response) -> list:
+    """Return the parts of the first candidate, or an empty list."""
+    if (
+        response.candidates
+        and len(response.candidates) > 0
+        and response.candidates[0].content
+        and response.candidates[0].content.parts
+    ):
+        return response.candidates[0].content.parts
+    return []
+
+
+async def _run_tool(function_call, token: str, is_admin: bool):
+    """Run one tool the model asked for, enforcing the role check."""
+    if function_call.name in ADMIN_ONLY_TOOLS and not is_admin:
+        return {"error": NO_ACCESS_MESSAGE}
+
+    handler = TOOL_HANDLERS.get(function_call.name)
+    if handler is None:
+        return {"error": f"Unknown tool: {function_call.name}"}
+
+    return await handler(token=token)
+
+
+async def _run_tools(function_call_parts: list, token: str, is_admin: bool) -> Content:
+    """Run every function call from one model turn and return all the results
+    as a single user turn, in the same order as the calls."""
+    results = await asyncio.gather(
+        *[
+            _run_tool(part.function_call, token=token, is_admin=is_admin)
+            for part in function_call_parts
+        ]
+    )
+
+    return Content(
+        role="user",
+        parts=[
+            Part(
+                function_response=FunctionResponse(
+                    id=part.function_call.id,
+                    name=part.function_call.name,
+                    response={"result": result},
+                )
+            )
+            for part, result in zip(function_call_parts, results)
+        ],
+    )
+
+
 async def get_gemini_response(
     user_message: str,
     token: str,
@@ -45,20 +130,19 @@ async def get_gemini_response(
     history: list = None,
 ) -> AsyncGenerator[str, None]:
     try:
-        is_admin = user_role == "admin"
+        role = _normalize_role(user_role)
+        is_admin = role == "admin"
 
         # Inject current user role into system instruction
-        system_instruction = SYSTEM_INSTRUCTION_TEMPLATE.format(
-            role=user_role if user_role else "user"
-        )
+        system_instruction = SYSTEM_INSTRUCTION_TEMPLATE.format(role=role)
 
         # Build conversation history from previous messages
         conversation_history = []
         if history:
             for msg in history:
-                role = "model" if msg.get("role") == "assistant" else "user"
+                msg_role = "model" if msg.get("role") == "assistant" else "user"
                 conversation_history.append(
-                    Content(role=role, parts=[Part(text=msg.get("content", ""))])
+                    Content(role=msg_role, parts=[Part(text=msg.get("content", ""))])
                 )
 
         # Append current user message
@@ -69,76 +153,61 @@ async def get_gemini_response(
         if is_admin:
             tools.append(get_users_tool)
 
-        # First call to Gemini with tools
+        # Every call uses the same config, so the role, scope and reasoning
+        # rules also apply to the streamed answer the user sees
+        config = {
+            "tools": tools,
+            "temperature": 0.7,
+            "system_instruction": system_instruction,
+        }
+
+        # First call: the model either answers directly or asks for tools
         response = client.models.generate_content(
-            model="gemini-2.5-flash-lite",
+            model=MODEL_NAME,
             contents=conversation_history,
-            config={
-                "tools": tools,
-                "temperature": 0.7,
-                "system_instruction": system_instruction,
-            },
+            config=config,
         )
+        model_parts = _get_parts(response)
 
-        # Check if the model wants to call a function
-        if response.candidates[0].content.parts:
-            for part in response.candidates[0].content.parts:
-                if hasattr(part, "function_call") and part.function_call:
-                    function_call = part.function_call
+        if not any(part.function_call for part in model_parts):
+            answer = "".join(part.text for part in model_parts if part.text)
+            yield answer or FALLBACK_MESSAGE
+            return
 
-                    conversation_history.append(
-                        Content(role="model", parts=[Part(function_call=function_call)])
-                    )
+        # Tool loop: run every function call in the model's turn, send all the
+        # results back, and stream the next reply. Stop when the model answers
+        # without asking for more tools.
+        for _ in range(MAX_TOOL_ROUNDS):
+            function_call_parts = [part for part in model_parts if part.function_call]
+            conversation_history.append(Content(role="model", parts=model_parts))
+            conversation_history.append(
+                await _run_tools(function_call_parts, token=token, is_admin=is_admin)
+            )
 
-                    function_result = None
-                    if function_call.name == "get_borrowers":
-                        function_result = await tool_get_borrowers(token=token)
-                    elif function_call.name == "get_loans":
-                        function_result = await tool_get_loans(token=token)
-                    elif function_call.name == "get_users":
-                        function_result = await tool_get_users(token=token)
+            stream = client.models.generate_content_stream(
+                model=MODEL_NAME,
+                contents=conversation_history,
+                config=config,
+            )
 
-                    if function_result is not None:
-                        conversation_history.append(
-                            Content(
-                                role="user",
-                                parts=[
-                                    Part(
-                                        function_response=FunctionResponse(
-                                            name=function_call.name,
-                                            response={"result": function_result},
-                                        )
-                                    )
-                                ],
-                            )
-                        )
+            model_parts = []
+            has_text = False
+            for chunk in stream:
+                for part in _get_parts(chunk):
+                    if part.function_call:
+                        model_parts.append(part)
+                    elif part.text:
+                        model_parts.append(part)
+                        has_text = True
+                        yield part.text
 
-                        final_response_stream = client.models.generate_content_stream(
-                            model="gemini-2.5-flash-lite",
-                            contents=conversation_history,
-                            config={
-                                "tools": tools,
-                                "temperature": 0.7,
-                            },
-                        )
+            if not any(part.function_call for part in model_parts):
+                if not has_text:
+                    yield FALLBACK_MESSAGE
+                return
 
-                        for chunk in final_response_stream:
-                            if (
-                                chunk.candidates
-                                and len(chunk.candidates) > 0
-                                and chunk.candidates[0].content
-                                and chunk.candidates[0].content.parts
-                            ):
-                                for chunk_part in chunk.candidates[0].content.parts:
-                                    if hasattr(chunk_part, "text") and chunk_part.text:
-                                        yield chunk_part.text
-                        return
-
-                elif hasattr(part, "text") and part.text:
-                    yield part.text
-                    return
-
-        yield "I'm not sure how to help with that. Could you rephrase your question?"
+        # The model was still asking for tools after MAX_TOOL_ROUNDS rounds
+        yield TOO_MANY_ROUNDS_MESSAGE
 
     except Exception as e:
         import traceback
