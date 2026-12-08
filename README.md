@@ -2,15 +2,7 @@
 
 Credora helps people who lend money informally track who owes them, how much and when, instead of keeping it in notes apps, and lets them ask an AI assistant questions like *"How much does X owe me?"* or *"Who paid me back most recently?"*
 
-Live demo: <add link>
-
-Demo video: <add link>
-
-## Screenshots
-
-| Dashboard | AI assistant | Mobile app |
-|---|---|---|
-| ![Dashboard](docs/screenshots/dashboard.png) | ![AI assistant chat](docs/screenshots/chat.png) | ![Mobile app](docs/screenshots/mobile.png) |
+Live demo: [https://credora-sable.vercel.app/](https://credora-sable.vercel.app/)
 
 ## Features
 
